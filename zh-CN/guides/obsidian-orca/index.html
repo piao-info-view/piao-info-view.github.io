@@ -1,0 +1,420 @@
+<!doctype html><html lang="zh-CN"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Obsidian + Orca 完整教程：打造能与 AI 智能体协作的第二大脑 · MUZHILI</title><meta name="description" content="从仓库、Markdown、链接、关系图谱、属性、数据库和白板入门，再学日记、插件、同步、Publish 和网页剪藏。接着配置免费的桌面应用 Orca，让 Claude Code、Codex 等 AI 智能体并行工作。每项任务使用独立的 Git 工作树，智能体负责整理笔记、写摘要和建立链接，修改由你逐项审阅。"><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Obsidian + Orca 完整教程：打造能与 AI 智能体协作的第二大脑"><meta property="og:description" content="从仓库、Markdown、链接、关系图谱、属性、数据库和白板入门，再学日记、插件、同步、Publish 和网页剪藏。接着配置免费的桌面应用 Orca，让 Claude Code、Codex 等 AI 智能体并行工作。每项任务使用独立的 Git 工作树，智能体负责整理笔记、写摘要和建立链接，修改由你逐项审阅。"><meta property="og:type" content="website"><meta property="og:url" content="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/obsidian-orca/"><meta property="og:image" content="/assets/img/obsidian-orca/cover/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/assets/img/obsidian-orca/cover/og.jpg">
+<meta name="author" content="小佛爷"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="MUZHILI"><meta name="application-name" content="MUZHILI">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/h3-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/h3-cover-motion-v1.css?v=paper4"><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/obsidian-orca/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/obsidian-orca/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/obsidian-orca/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/obsidian-orca/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/zh-CN/" aria-label="木智利 首页"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a>
+<nav class="topnav" id="topnav"><a href="/zh-CN/">首页</a><a href="/zh-CN/guides/virtual-card/">虚拟卡教程</a><a href="/zh-CN/#guides">全部教程</a><a href="/zh-CN/guides/claude/">Claude</a><a href="/zh-CN/guides/more/">路线</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">语言</span><select id="site-language" aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>简体中文</option></select></label><span class="sys"><i></i>28 篇在线</span><a class="btn btn-primary btn-sm mag" href="/zh-CN/#guides">开始阅读</a><button class="menu-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide h3-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/zh-CN/">首页</a><span>/</span><a href="/zh-CN/#guides">全部教程</a><span>/</span><span>Obsidian + Orca</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>Obsidian · Orca · Claude Code · Codex</span><h1 data-scramble>Obsidian + Orca<br>打造能与 AI 智能体协作的第二大脑</h1><p class="hero-desc">Obsidian 把笔记保存为你自己文件夹里的纯 Markdown 文件。Orca 是一款免费的桌面应用，可以并行运行 Claude Code、Codex 等 AI 编程智能体。在 Git 项目中，每项任务可以有自己的工作树，也就是独立的项目副本。本教程从 Obsidian 的第一篇笔记讲起，涵盖链接、数据库、白板、插件和同步，再介绍 Orca 从安装到审阅的流程。最后把两者用在同一个仓库里，让智能体并行起草和整理笔记，由你逐项审阅后合并。</p><div class="meta"><span class="author-chip">作者：Xiao Foye (小佛爷) · <span class="author-tag">智能体先锋队成员</span></span><span><b>17</b> 步</span><span>笔记 · 智能体 · 工作流</span><span>核对日期 2026 年 11 月 30 日</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>图 28 · 笔记仓库与智能体</span><span class="live-dot">教程</span></div><div class="cover h3-cover" aria-hidden="true"><img src="/assets/img/obsidian-orca/cover/cover.webp" alt="" width="1600" height="1000" style="width:100%;height:100%;object-fit:cover"></div><div class="gf-bot"><span>仓库 · 链接 · 智能体</span><span>Obsidian + Orca</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section><div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>目录</span><span class="side-count"><b class="cur">1</b> / 17</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-what" data-step="what"><span class="n">01</span><span class="t">两款工具各做什么</span></a></li>
+<li><a href="#step-install" data-step="install"><span class="n">02</span><span class="t">安装 Obsidian</span></a></li>
+<li><a href="#step-vault" data-step="vault"><span class="n">03</span><span class="t">创建仓库和笔记</span></a></li>
+<li><a href="#step-markdown" data-step="markdown"><span class="n">04</span><span class="t">用 Markdown 写作</span></a></li>
+<li><a href="#step-links" data-step="links"><span class="n">05</span><span class="t">链接、反向链接和关系图谱</span></a></li>
+<li><a href="#step-organise" data-step="organise"><span class="n">06</span><span class="t">文件夹、标签和属性</span></a></li>
+<li><a href="#step-bases" data-step="bases"><span class="n">07</span><span class="t">数据库和白板</span></a></li>
+<li><a href="#step-daily" data-step="daily"><span class="n">08</span><span class="t">日记、模板和搜索</span></a></li>
+<li><a href="#step-plugins" data-step="plugins"><span class="n">09</span><span class="t">主题和插件</span></a></li>
+<li><a href="#step-sync" data-step="sync"><span class="n">10</span><span class="t">同步、备份和发布</span></a></li>
+<li><a href="#step-capture" data-step="capture"><span class="n">11</span><span class="t">网页剪藏、导入和导出</span></a></li>
+<li><a href="#step-orca" data-step="orca"><span class="n">12</span><span class="t">安装 Orca 和智能体</span></a></li>
+<li><a href="#step-worktrees" data-step="worktrees"><span class="n">13</span><span class="t">工作树、窗格和差异</span></a></li>
+<li><a href="#step-vault-agents" data-step="vault-agents"><span class="n">14</span><span class="t">让智能体处理仓库</span></a></li>
+<li><a href="#step-remote" data-step="remote"><span class="n">15</span><span class="t">手机、远程运行和安全</span></a></li>
+<li><a href="#step-ideas" data-step="ideas"><span class="n">16</span><span class="t">工作流与应用示例</span></a></li>
+<li><a href="#step-keys" data-step="keys"><span class="n">17</span><span class="t">快捷键和检查清单</span></a></li>
+</ol><a class="side-faq" href="#faq">常见问题</a></div></aside><div class="steps">
+
+<section class="step" id="step-what" data-step="what"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 17</p><h2>开始前，先了解两款工具各自的用途</h2></header><div class="step-body prose">
+<p class="lead">Obsidian 用来存放你的知识。每篇笔记都是普通文件夹中的 <code>.md</code> 文本文件。这个文件夹叫作 <b>仓库</b>。Orca 则为 AI 智能体提供工作环境。它打开项目并启动 Claude Code、Codex 或其他智能体工具。在 Git 项目中，每项任务各有一棵工作树。决定保留前，Orca 会以差异的形式展示每处改动。Obsidian 仓库以 Markdown 文件保存笔记，智能体可以像编辑其他文本文件一样编辑这些笔记。</p>
+<div class="h3-table"><table><thead><tr><th></th><th>Obsidian</th><th>Orca</th></tr></thead><tbody>
+<tr><td>是什么</td><td>以本地 Markdown 文件夹为基础的笔记应用</td><td>可以同时运行多个 AI 智能体的桌面工作区</td></tr>
+<tr><td>开发方</td><td>Obsidian (obsidian.md)</td><td>Stably AI (orca.dev)</td></tr>
+<tr><td>最新版本</td><td><code>1.15.1</code>，2026 年 11 月 12 日（桌面端和移动端）</td><td><code>v1.4.284</code>，2026 年 11 月 30 日（桌面端）</td></tr>
+<tr><td>价格</td><td>个人和商用均免费，可选购 Sync 和 Publish</td><td>免费。智能体的使用资格和费用取决于你配置的账号，例如 Claude 或 ChatGPT 的订阅方案</td></tr>
+<tr><td>支持平台</td><td>Windows、macOS、Linux、iOS、iPadOS、Android</td><td>Windows、macOS、Linux，另有 iOS / Android 配套应用</td></tr>
+<tr><td>擅长场景</td><td>撰写、链接、整理和查找笔记</td><td>并行运行智能体、审阅改动差异并选出最佳结果合并</td></tr>
+</tbody></table></div>
+<div class="h3-chain"><span>01 收集<br><small>网页剪藏 · 日记</small></span><b>→</b><span>02 整理<br><small>链接 · 标签 · 属性</small></span><b>→</b><span>03 智能体协作<br><small>Orca 工作树</small></span><b>→</b><span>04 审阅<br><small>差异 · 关系图谱 · 数据库</small></span><b>→</b><span>05 输出<br><small>写作 · Publish · PDF</small></span></div>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：工作流程一览"><img src="/assets/img/obsidian-orca/a-daily-workflow.webp" alt="工作流程一览" width="1440" height="800" loading="lazy"></div><figcaption><strong>工作流程一览</strong><span>先在 Obsidian 收集资料，用链接和属性整理，再让 Orca 中的智能体协助处理。审阅后，把笔记变成可交付的成果。</span></figcaption></figure>
+<aside class="callout"><strong>两款工具都可以独立使用</strong><p>步骤 02 至 11 是完整的 Obsidian 教程，整个过程都可以单独在 Obsidian 完成。步骤 12 和 13 专讲 Orca，步骤 14 至 16 再把两者结合起来。关闭两款应用后，笔记仍是普通文本文件，可以随处打开。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/" rel="noopener noreferrer" target="_blank">Obsidian 官网</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/" rel="noopener noreferrer" target="_blank">Orca 官网</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs" rel="noopener noreferrer" target="_blank">Orca 是什么？</a></div>
+</div></section>
+
+<section class="step" id="step-install" data-step="install"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 17</p><h2>安装 Obsidian，了解哪些功能免费</h2></header><div class="step-body prose">
+<p class="lead">Obsidian 可以免费使用，无需账号，适用于个人、商业、非营利和学校场景。只有使用 Obsidian 自带的云同步、网站发布服务，或自愿支持开发时才需付费。</p>
+<ol class="nt-steps">
+<li><h3>从官网下载</h3><p>打开 <a href="https://obsidian.md/download" rel="noopener noreferrer" target="_blank">obsidian.md/download</a>。在 <b>Windows</b> 上选择 <b>Universal</b>，下载<code>.exe</code> 安装程序。在 <b>macOS</b> 上选择 <b>Universal</b>，下载<code>.dmg</code>，然后把 Obsidian 拖到 <b>应用程序 (Applications)</b>文件夹。在 <b>Linux</b> 上可选择 <b>AppImage</b> （x64 或 ARM64）、 <b>Snap</b> 或 <b>Deb</b>。下载页也列出了社区维护的 Flatpak 软件包<code>md.obsidian.Obsidian</code>。</p></li>
+<li><h3>按需安装手机应用</h3><p><b>iPhone / iPad：</b> 从 App Store 下载，系统需为 iOS / iPadOS 15.6 或更高版本。 <b>Android：</b> 从 Google Play 下载，也可使用下载页上的 <b>APK</b>，系统需为 Android 6.0 或更高版本。</p></li>
+<li><h3>保持更新</h3><p><b>设置 → 关于 (Settings → General)</b> 会分别显示应用版本和安装程序版本。你可以在这里检查更新，也可开启自动检查更新。要应用安装程序层面的修复，请运行当前的安装程序（1.15.1 安装程序使用 Electron 43.8.9）。请把仓库放在应用安装目录之外。</p></li>
+</ol>
+<div class="h3-table"><table><thead><tr><th>选项</th><th>价格（USD）</th><th>包含内容</th></tr></thead><tbody>
+<tr><td><b>Obsidian 应用</b></td><td>免费</td><td>步骤 03 至 11 涵盖的功能，下列付费服务除外</td></tr>
+<tr><td><b>Sync Standard</b></td><td>$4/用户/月，按年付费，或 $5 按月付费</td><td>1 个远程仓库，1 GB，单个文件最大 5 MB，1 个月版本历史，设备数量不限，端到端加密</td></tr>
+<tr><td><b>Sync Plus</b></td><td>$8/用户/月，按年付费，或 $10 按月付费</td><td>10 个远程仓库，10 GB（可扩至 100 GB），单个文件最大 200 MB，12 个月版本历史</td></tr>
+<tr><td><b>Publish</b></td><td>$8/站点/月，按年付费，或 $10 按月付费</td><td>将选中的笔记发布为网站，支持搜索、关系图谱、反向链接、自定义域名和可选密码</td></tr>
+<tr><td><b>Catalyst</b></td><td>$25 / $50 / $100 一次性付费</td><td>提前体验测试版并获得社区徽章</td></tr>
+<tr><td><b>商业许可证</b></td><td>$50/用户/年，自愿购买</td><td>供企业支持开发。商业使用本身免费。</td></tr>
+</tbody></table></div>
+<p>学生、教师和非营利组织工作人员可享 Sync 和 Publish 40% 折扣。价格于 2026 年 11 月 30 日核对自官方定价页。</p>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/download" rel="noopener noreferrer" target="_blank">下载 Obsidian</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/pricing" rel="noopener noreferrer" target="_blank">Obsidian 定价</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/install" rel="noopener noreferrer" target="_blank">安装指南</a></div>
+</div></section>
+
+<section class="step" id="step-vault" data-step="vault"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 17</p><h2>创建仓库，写下第一篇笔记</h2></header><div class="step-body prose">
+<p class="lead">仓库是 Obsidian 监视的文件夹。每篇笔记都是其中的 <code>.md</code> 文件，图片和 PDF 也放在仓库里。Obsidian 把该仓库的快捷键、主题、插件和布局设置保存在隐藏的 <code>.obsidian</code> 文件夹中。</p>
+<ol class="nt-steps">
+<li><h3>新建仓库</h3><p>在欢迎界面选择 <b>新建仓库 → 创建 (Create new vault → Create)</b>。填写 <b>仓库名称 (Vault name)</b>，点击 <b>浏览 (Browse)</b> 选择文件夹位置，然后点击 <b>创建</b>。选一个普通的本地文件夹，比如<code>Documents/Notes</code>。如果打算同步，请参阅步骤 10，了解仓库该放在哪里。</p></li>
+<li><h3>也可以打开已有文件夹</h3><p>选择 <b>打开本地仓库 → 打开 (Open folder as vault → Open)</b>，选中已有的 Markdown 文件夹。避免在一个仓库里嵌套另一个仓库。以后要切换或添加仓库，点击左下角的仓库名称，再选择 <b>管理仓库… (Manage Vaults…)</b>。</p></li>
+<li><h3>新建笔记</h3><p>按<code>Ctrl+N</code> （Windows）或<code>Cmd+N</code> （Mac），输入标题即可开始写作。标题就是文件名。</p></li>
+<li><h3>选择编辑方式</h3><p><b>实时预览 (Live Preview)</b> 会边输入边显示排版效果。 <b>源码模式 (Source mode)</b> 显示原始文本。 <b>阅读视图 (Reading view)</b> 显示排版完成的页面。按<code>Ctrl/Cmd+E</code> 可以在编辑和阅读之间切换。</p></li>
+<li><h3>按需显示功能区</h3><p>在 1.15.1 中新建的仓库默认隐藏左侧图标栏。可通过 <b>设置 → 界面 → 显示功能区 (Settings → Interface → Show ribbon)</b>开启。</p></li>
+</ol>
+<div class="h3-table"><table><thead><tr><th>仓库文件夹中的内容</th><th>用途</th></tr></thead><tbody>
+<tr><td><code>Notes/Idea.md</code></td><td>一篇笔记，任何编辑器都能打开的纯文本文件</td></tr>
+<tr><td><code>Attachments/photo.png</code></td><td>可嵌入的图片、PDF、音频等文件</td></tr>
+<tr><td><code>Projects.base</code> / <code>Map.canvas</code></td><td><code>.base</code> 文件保存笔记视图。<code>.canvas</code> 文件保存白板及其卡片、布局和连线（步骤 07）</td></tr>
+<tr><td><code>.obsidian/</code></td><td>当前仓库的设置、插件和主题，大多数文件管理器默认隐藏此文件夹</td></tr>
+</tbody></table></div>
+<aside class="callout"><strong>笔记就是普通文件</strong><p>当文件在应用外部发生变化时，Obsidian 会自动刷新，所以其他编辑器、脚本和步骤 14 中的 AI 智能体都能处理同一批笔记。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/vault" rel="noopener noreferrer" target="_blank">创建仓库</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/data-storage" rel="noopener noreferrer" target="_blank">Obsidian 如何保存数据</a></div>
+</div></section>
+
+<section class="step" id="step-markdown" data-step="markdown"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 17</p><h2>用 Markdown 和 Obsidian 的扩展语法写作</h2></header><div class="step-body prose">
+<p class="lead">Markdown 用几个简单符号来设置格式。花五分钟学会基础语法，再加上 Obsidian 的扩展功能：链接、嵌入、块引用、标注块和属性。</p>
+<div class="h3-table"><table><thead><tr><th>输入</th><th>显示效果</th></tr></thead><tbody>
+<tr><td><code># Heading</code> · <code>## Subheading</code></td><td>标题，也会纳入大纲</td></tr>
+<tr><td><code>**bold**</code> · <code>*italic*</code> · <code>==highlight==</code></td><td>粗体、斜体、高亮</td></tr>
+<tr><td><code>- item</code> · <code>1. item</code> · <code>- [ ] task</code></td><td>无序列表、有序列表、带复选框的任务</td></tr>
+<tr><td><code>[[Project]]</code> · <code>[[Project#Milestones]]</code> · <code>[[Project|overview]]</code></td><td>链接到笔记或标题，也可以自定义链接文字</td></tr>
+<tr><td><code>![[Project]]</code> · <code>![[chart.png]]</code> · <code>![[Report.pdf#page=3]]</code></td><td>嵌入笔记、图片或 PDF 的某一页</td></tr>
+<tr><td><code>^decision</code> 放在段落末尾，再输入 <code>[[Project#^decision]]</code> 或 <code>![[Project#^decision]]</code></td><td>块引用，可单独链接或嵌入该段落</td></tr>
+<tr><td><code>&gt; [!note] Title</code> · <code>&gt; [!note]- Title</code> · <code>&gt; [!note]+ Title</code></td><td>标注块。<code>-</code> 默认折叠，<code>+</code> 可折叠，默认展开</td></tr>
+<tr><td><code>#research</code> · <code>#research/fieldwork</code></td><td>标签和嵌套标签</td></tr>
+<tr><td><code>---</code> 放在文件最上方的区块</td><td>笔记属性（YAML），见步骤 06</td></tr>
+</tbody></table></div>
+<p>将完整示例复制到一篇新笔记，再切换到阅读视图，即可查看各部分的效果。</p>
+<pre><code>---
+status: draft
+tags:
+  - research
+related: "[[Project]]"
+---
+
+# Project notes
+
+Confirm the scope before drafting. ^decision
+
+&gt; [!note] Next step
+&gt; Review [[Project#Milestones]] and update the table.
+
+- [ ] Read the brief
+- [x] Book the call
+</code></pre>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：输入 [[ 时会提示可选笔记和标题"><img src="/assets/img/obsidian-orca/o-02-internal-links.webp" alt="输入 [[ 时会提示可选笔记和标题" width="1440" height="828" loading="lazy"></div><figcaption><strong>输入 [[ 时会提示可选笔记和标题</strong><span>输入<code>[[</code>后，键入笔记名称，再用<code>#</code> 选择标题，或用<code>#^</code> 选择段落块。</span></figcaption></figure>
+<aside class="callout"><strong>Wiki 链接与标准 Markdown 链接</strong><p><b>设置 → 文件与链接 → 使用 Wiki 链接 (Settings → Files and links → Use Wikilinks)</b> 决定 Obsidian 插入哪种链接。关闭后会生成<code>[Project](Project.md)</code>，其他 Markdown 应用也能识别。无论如何设置，Obsidian 都能识别这两种链接。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/syntax" rel="noopener noreferrer" target="_blank">基础格式</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/links" rel="noopener noreferrer" target="_blank">内部链接</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/callouts" rel="noopener noreferrer" target="_blank">标注块</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/embeds" rel="noopener noreferrer" target="_blank">嵌入</a></div>
+</div></section>
+
+<section class="step" id="step-links" data-step="links"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 17</p><h2>把笔记连起来，看关系图谱如何长成</h2></header><div class="step-body prose">
+<p class="lead">链接把一篇篇文件连成第二大脑。每条链接都可以双向查看，被链接的笔记会显示指向引用它的笔记的 <b>反向链接</b>。久而久之，这些联系会形成一张可以探索的知识地图。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：链接如何组成关系图谱"><img src="/assets/img/obsidian-orca/how-links-grow-a-graph.webp" alt="链接如何组成关系图谱" width="1440" height="800" loading="lazy"></div><figcaption><strong>链接如何组成关系图谱</strong><span>在日记里写下<code>[[Field guide]]</code>，Field guide 的反向链接就会显示这篇日记。在关系图谱中，每个点代表一篇笔记，每条线代表一个链接。</span></figcaption></figure>
+<ol class="nt-steps">
+<li><h3>边写边链接</h3><p>输入<code>[[</code> 后选择一篇笔记。笔记还没创建也可以写链接，之后点击链接即可创建。可以先把链接写下来，留待以后补充内容。</p></li>
+<li><h3>查看反向链接</h3><p>打开右侧边栏里的 <b>反向链接 (Backlinks)</b>。 <b>链接当前文件 (Linked mentions)</b> 列出明确链接到本笔记的内容。 <b>提到当前文件名 (Unlinked mentions)</b> 列出以纯文本提到本笔记名称的地方，点击即可将其转为链接。若要在笔记底部显示反向链接，运行 <b>反向链接：在标签页中显示反向链接 (Backlinks: Toggle backlinks in document)</b>即可。</p></li>
+<li><h3>查看出链</h3><p><b>出链 (Outgoing links)</b> 会列出当前笔记指向的所有内容，也会列出提到名称但未建立链接的笔记。</p></li>
+<li><h3>探索关系图谱</h3><p>运行 <b>关系图谱：查看关系图谱 (Graph view: Open graph view)</b> 可查看整个仓库，也可运行 <b>打开局部关系图 (Open local graph)</b> 查看当前笔记周围的联系。用 <b>筛选 (Filters)</b> 隐藏笔记，用 <b>颜色组 (Groups)</b> 按标签或文件夹着色，再用 <b>深度 (Depth)</b> 设置局部关系图向外延伸几层。</p></li>
+</ol>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：反向链接面板"><img src="/assets/img/obsidian-orca/o-03-backlinks.webp" alt="反向链接面板" width="1440" height="701" loading="lazy"></div><figcaption><strong>反向链接面板</strong><span>“链接当前文件”列出实际链接，“提到当前文件名”列出纯文本匹配项，点击即可建立链接。</span></figcaption></figure>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：关系图谱"><img src="/assets/img/obsidian-orca/o-01-graph-view.webp" alt="关系图谱" width="1440" height="964" loading="lazy"></div><figcaption><strong>关系图谱</strong><span>选中的笔记及其直接链接会高亮显示。在 Filters（筛选器）中开启 Orphans（孤立文件）后，没有任何链接的笔记会显示为孤立的点。</span></figcaption></figure>
+<aside class="callout"><strong>在 Obsidian 内重命名</strong><p>在 <b>设置 → 文件与链接 → 始终更新内部链接 (Settings → Files and links → Automatically update internal links)</b> 中开启该选项后，在 Obsidian 内重命名或移动笔记，会自动更新指向它的所有链接。在文件管理器里或由智能体从应用外部重命名时，链接不会自动更新。步骤 14 介绍如何处理。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/plugins/backlinks" rel="noopener noreferrer" target="_blank">反向链接</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/plugins/graph" rel="noopener noreferrer" target="_blank">关系图谱</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/plugins/outgoing-links" rel="noopener noreferrer" target="_blank">出链</a></div>
+</div></section>
+
+<section class="step" id="step-organise" data-step="organise"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 17</p><h2>用文件夹、标签、属性和链接整理笔记</h2></header><div class="step-body prose">
+<p class="lead">一篇笔记可以同时放在文件夹里、带有标签和属性，并链接到其他笔记。这些方式各有用途。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：文件夹、标签、属性和链接各有什么用？"><img src="/assets/img/obsidian-orca/folder-vs-tag-vs-property-vs-link.webp" alt="文件夹、标签、属性和链接各有什么用？" width="1440" height="800" loading="lazy"></div><figcaption><strong>文件夹、标签、属性和链接各有什么用？</strong><span>文件夹决定文件存放在哪。标签把笔记归为一组。属性保存可用于排序和筛选的数据。链接指向相关笔记。</span></figcaption></figure>
+<ol class="nt-steps">
+<li><h3>文件夹层级宜浅</h3><p>少量顶层文件夹就够了，例如<code>Inbox</code>、<code>Notes</code>、<code>Projects</code>、<code>Daily</code>、<code>Attachments</code>、<code>Templates</code>。通过 <b>设置 → 文件与链接 → 新建笔记的存放位置 (Settings → Files and links → Default location for new notes)</b> 和 <b>附件默认存放路径 (Default location for new attachments)</b>设置保存位置，让新文件自动归到合适的位置。</p></li>
+<li><h3>用标签跨文件夹归类</h3><p>在笔记正文中输入 <code>#to-review</code>，或者将 <code>to-review</code> 添加到 <code>tags</code> 属性。也支持<code>#book/fiction</code> 这样的嵌套标签。搜索时用<code>tag:#to-review</code>。</p></li>
+<li><h3>用属性记录数据</h3><p>按<code>Ctrl/Cmd+;</code>，或运行 <b>增加笔记属性 (Add file property)</b>。属性类型有文本、列表、数字、复选框、日期、日期和时间以及标签。属性保存在文件顶部的 YAML 区块中。链接作为属性值时要加引号，例如 <code>related: "[[Project]]"</code>。</p></li>
+<li><h3>给相关想法建立链接</h3><p>遇到彼此相关的想法，就把它们连起来。对较大的主题，可以写一篇简短的内容地图（如<code>Health MOC</code>），集中列出这个主题下的链接。</p></li>
+</ol>
+<div class="nt-pick"><div><b>一套入门属性</b><p><code>type</code> （笔记、书籍、项目、人物、会议）、<code>status</code> （构思、草稿、完成）、<code>created</code> （日期）、<code>source</code> （URL）、<code>rating</code> （数字）。在各篇笔记中统一属性名称，数据库就能把它们展示为表格、看板或卡片。</p></div><div><b>一次重命名所有笔记中的同一属性</b><p>在 <b>所有属性 (All properties)</b> 视图里右键点击属性并重命名，Obsidian 会更新所有使用该属性的笔记。属性以纯文本保存，也可以用脚本或让智能体批量编辑。</p></div></div>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/properties" rel="noopener noreferrer" target="_blank">笔记属性</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/tags" rel="noopener noreferrer" target="_blank">标签</a></div>
+</div></section>
+
+<section class="step" id="step-bases" data-step="bases"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 17</p><h2>用数据库呈现笔记，用白板梳理思路</h2></header><div class="step-body prose">
+<p class="lead"><b>数据库 (Bases)</b> 根据笔记属性生成表格、列表、卡片或看板。 <b>白板 (Canvas)</b> 是一块可无限延伸的画布，可以放入笔记、图片、网页和文本卡片，并用箭头相连。这两项功能都是内置的。</p>
+<ol class="nt-steps">
+<li><h3>创建数据库</h3><p>运行 <b>数据库：新建数据库 (Bases: Create new base)</b>，或右键点击文件夹并选择 <b>新建数据库 (New base)</b>。通过 <b>筛选 (Filter)</b> 添加规则（如<code>type is book</code>），用 <b>属性 (Properties)</b> 选择显示哪些列，再用 <b>排序 (Sort)</b> 排序并设置分组。需要计算值时，可以添加公式列。</p></li>
+<li><h3>切换视图</h3><p>可添加 <b>表格 (Table)</b>、<b>卡片 (Cards)</b>、<b>列表 (List)</b> 或 <b>看板 (Kanban)</b>等视图。在看板中，选择 <b>分组 → 分组依据 (Group → Group by)</b>，再选<code>status</code>之类的属性。把卡片拖到另一列，会修改对应笔记的属性值。在手机上， <b>分组</b> 位于 <b>显示 (Display)</b>设置中。</p></li>
+<li><h3>在笔记中嵌入数据库</h3><p><code>.base</code> 文件保存视图、筛选条件和公式。属性本身仍保存在 Markdown 笔记里。要把数据库嵌入任意笔记，输入 <code>![[Books.base]]</code>。</p></li>
+<li><h3>创建白板</h3><p>运行 <b>白板：新建白板 (Canvas: Create new canvas)</b>。从文件列表把笔记拖进去，为零散想法添加文本卡片，从卡片边缘拖出连线。可以用分组框把相关卡片圈在一起。白板文件采用开放的 JSON Canvas 格式（<code>.canvas</code>）。</p></li>
+</ol>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：用数据库整理阅读清单"><img src="/assets/img/obsidian-orca/o-05-bases.webp" alt="用数据库整理阅读清单" width="1440" height="921" loading="lazy"></div><figcaption><strong>用数据库整理阅读清单</strong><span>每行是一篇笔记，每列是一个属性。右上角可以看到“筛选”、“排序”和“属性”。</span></figcaption></figure>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：白板示例"><img src="/assets/img/obsidian-orca/o-04-canvas-help-map.webp" alt="白板示例" width="1440" height="1058" loading="lazy"></div><figcaption><strong>白板示例</strong><span>用分组、卡片和箭头梳理主题，一眼看清各部分的联系。</span></figcaption></figure>
+<div class="h3-table"><table><thead><tr><th>想做什么</th><th>用法</th></tr></thead><tbody>
+<tr><td>阅读清单</td><td>数据库：筛选<code>type = book</code>，显示 author、year、rating、status 四列</td></tr>
+<tr><td>项目看板</td><td>在数据库中使用看板视图，按以下属性分组： <code>status</code></td></tr>
+<tr><td>会议记录</td><td>将<code>Meetings/</code> 中的笔记放入数据库，按日期排序</td></tr>
+<tr><td>文章提纲</td><td>白板：每个论点一张卡片，用箭头表示顺序</td></tr>
+<tr><td>学习导图</td><td>白板：把课堂笔记、图表和 PDF 并排放置</td></tr>
+</tbody></table></div>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/bases" rel="noopener noreferrer" target="_blank">数据库入门</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/canvas" rel="noopener noreferrer" target="_blank">白板</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/bases/views/kanban" rel="noopener noreferrer" target="_blank">看板视图</a></div>
+</div></section>
+
+<section class="step" id="step-daily" data-step="daily"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 17</p><h2>用日记、模板和快速搜索养成习惯</h2></header><div class="step-body prose">
+<p class="lead">这些内置功能能提高日常使用效率。如果找不到某项功能，请前往 <b>设置 → 核心插件 (Settings → Core plugins)</b>启用。</p>
+<ol class="nt-steps">
+<li><h3>日记</h3><p>运行 <b>打开/创建今天的日记 (Open today’s daily note)</b>，会创建一篇以日期命名的笔记，例如<code>2026-11-30</code>。进入 <b>设置 → 日记 (Settings → Daily notes)</b>，设置 <b>新笔记的存放位置 (New file location)</b> （如<code>Daily</code>）、<b>日期格式 (Date format)</b>及 <b>日记模板位置 (Template file location)</b>。</p></li>
+<li><h3>模板</h3><p>把可重复使用的笔记放入<code>Templates</code> 文件夹，并设置 <b>模板文件夹位置 (Template folder location)</b>。运行 <b>模板：插入模板 (Templates: Insert template)</b>，即可在当前笔记中插入模板。<code>&#123;&#123;title&#125;&#125;</code>、<code>&#123;&#123;date&#125;&#125;</code> 和 <code>&#123;&#123;time&#125;&#125;</code> 会自动填入对应的值。</p></li>
+<li><h3>命令面板与快速切换</h3><p><code>Ctrl/Cmd+P</code> 会打开命令面板，你可按名称查找并运行命令。在 <b>设置 → 命令面板 (Settings → Command palette)</b> 中可以固定常用命令。<code>Ctrl/Cmd+O</code> 可以按名称跳转到任意笔记。笔记不存在时，按 Enter 即可创建。在笔记中输入<code>/</code> 可调出 <b>斜杠命令 (Slash commands)</b>。</p></li>
+<li><h3>熟练使用搜索</h3><p><code>Ctrl/Cmd+Shift+F</code> 可搜索整个仓库。下列运算符可以组合使用。</p></li>
+</ol>
+<div class="h3-table"><table><thead><tr><th>搜索内容</th><th>查找结果</th></tr></thead><tbody>
+<tr><td><code>"draft plan"</code></td><td>完全匹配的短语</td></tr>
+<tr><td><code>file:plan</code> · <code>path:"Projects/2026"</code></td><td>按文件名或文件夹查找</td></tr>
+<tr><td><code>tag:#research</code></td><td>带指定标签的笔记</td></tr>
+<tr><td><code>[status:draft]</code></td><td>带指定属性值的笔记</td></tr>
+<tr><td><code>line:(draft review)</code> · <code>section:(...)</code></td><td>同一行或同一小节中的词</td></tr>
+<tr><td><code>task-todo:review</code></td><td>含有 “review” 的未勾选任务</td></tr>
+<tr><td><code>meeting -draft</code> · <code>cat OR dog</code> · <code>/\d{4}/</code></td><td>排除词、匹配任一词、正则表达式</td></tr>
+</tbody></table></div>
+<div class="h3-table"><table><thead><tr><th>其他内置功能</th><th>作用</th></tr></thead><tbody>
+<tr><td><b>书签 (Bookmarks)</b></td><td>分组收藏笔记、文件夹、搜索、标题、区块和关系图谱</td></tr>
+<tr><td><b>大纲 (Outline)</b></td><td>列出笔记的标题。拖动标题可以移动整个小节</td></tr>
+<tr><td><b>工作区 (Workspaces)</b></td><td>保存和重新加载标签页与窗格布局（<b>管理工作区布局 (Manage workspace layouts)</b>）</td></tr>
+<tr><td><b>页面预览 (Page preview)</b></td><td>悬停在链接上预览目标内容。编辑视图中悬停时按住<code>Ctrl/Cmd</code> 即可预览</td></tr>
+<tr><td><b>笔记重组 (Note composer)</b></td><td>合并两篇笔记，或把选中的内容提取成新笔记</td></tr>
+<tr><td><b>文件恢复 (File recovery)</b></td><td>本地快照间隔至少 5 分钟，默认保留 7 天。前往 <b>Settings → File recovery → Snapshots（设置 → 文件恢复 → 快照）</b>，选择 <b>View（查看）</b>，选好文件和快照，再点 <b>Restore（恢复）</b>。</td></tr>
+<tr><td><b>录音机 (Audio recorder)</b></td><td>将录音保存到当前笔记中</td></tr>
+<tr><td><b>幻灯片 (Slides)</b></td><td>将笔记作为幻灯片播放，用以下分隔符划分每一页： <code>---</code></td></tr>
+<tr><td><b>网页浏览器 (Web viewer)</b></td><td>在标签页中打开网页链接，用 <b>阅读视图 (Reader view)</b>阅读，并可保存到仓库</td></tr>
+</tbody></table></div>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/plugins/daily-notes" rel="noopener noreferrer" target="_blank">日记</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/plugins/templates" rel="noopener noreferrer" target="_blank">模板</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/plugins/search" rel="noopener noreferrer" target="_blank">搜索</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/plugins" rel="noopener noreferrer" target="_blank">全部核心插件</a></div>
+</div></section>
+
+<section class="step" id="step-plugins" data-step="plugins"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 17</p><h2>用主题、CSS 和第三方插件定制 Obsidian</h2></header><div class="step-body prose">
+<p class="lead">Obsidian 的外观和功能都有很大的扩展空间。主题和 CSS 样式代码片段可改变外观。第三方插件能扩展功能，也能访问你的文件和网络，因此只安装你信任的插件。</p>
+<ol class="nt-steps">
+<li><h3>主题</h3><p><b>设置 → 外观 → 主题 → 管理 (Settings → Appearance → Themes → Manage)</b>，选择一个主题，然后点 <b>下载并使用 (Install and use)</b>。通过 <b>主题</b> 下拉菜单切换主题。可在 <b>已安装主题 (Current community themes)</b>下检查主题更新。</p></li>
+<li><h3>CSS 样式代码片段</h3><p><b>进入设置 → 外观 → CSS 样式代码片段 → 打开样式代码片段文件夹 (Settings → Appearance → CSS snippets → Open snippets folder)</b>，将<code>.css</code> 文件放入<code>.obsidian/snippets/</code>，点击 <b>重新加载样式代码片段 (Reload snippets)</b>，再开启该片段。</p></li>
+<li><h3>启用第三方插件</h3><p>Obsidian 初次打开时处于 <b>安全模式 (Restricted mode)</b>。在 <b>设置 → 第三方插件 (Settings → Community plugins)</b>中选择 <b>启用第三方插件 (Turn on community plugins)</b>，然后按 <b>浏览 → [plugin] → 安装 → 启用 (Browse → [plugin] → Install → Enable)</b>操作。更新时用 <b>检查更新 → 全部更新 (Check for updates → Update all)</b>，卸载时点垃圾桶图标。</p></li>
+</ol>
+<aside class="callout warn"><strong>插件拥有 Obsidian 的全部权限</strong><p>插件可以读取和修改文件、访问互联网并安装其他软件。Obsidian 会扫描每个已发布的版本，并在插件目录里以 <b>Scorecard</b> 展示结果。热门和被标记的插件也会经过人工审查。请只安装你信任的插件，控制插件数量，涉及敏感笔记时尤其要仔细核对。若要一次停用所有第三方插件，重新开启 <b>安全模式</b> 即可。</p></aside>
+<p>下面是一些流行的第三方插件，由社区开发者编写，可供参考。</p>
+<div class="h3-table"><table><thead><tr><th>插件</th><th>适用场景</th></tr></thead><tbody>
+<tr><td>Dataview</td><td>按数据查询笔记，显示实时更新的列表和表格</td></tr>
+<tr><td>Templater</td><td>支持变量、日期运算和脚本的模板</td></tr>
+<tr><td>Calendar</td><td>在侧边栏添加日历，可从日历打开日记</td></tr>
+<tr><td>Tasks</td><td>汇总所有笔记中的任务，支持截止日期和重复任务</td></tr>
+<tr><td>Excalidraw</td><td>在仓库里绘制手绘风格的草图和示意图</td></tr>
+<tr><td>Kanban</td><td>基于 Markdown 的看板（数据库现在也内置了看板视图）</td></tr>
+<tr><td>Git</td><td>在 Obsidian 中提交和推送仓库（可配合步骤 14）</td></tr>
+<tr><td>Remotely Save</td><td>通过云存储服务同步</td></tr>
+<tr><td>Omnisearch</td><td>按相关度排序，支持拼写容错的搜索</td></tr>
+<tr><td>Copilot, Smart Connections</td><td>用 AI 与笔记对话或查找相关笔记，使用前确认数据会发往哪里</td></tr>
+</tbody></table></div>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/community-plugins" rel="noopener noreferrer" target="_blank">第三方插件</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/plugin-security" rel="noopener noreferrer" target="_blank">插件安全</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/themes" rel="noopener noreferrer" target="_blank">主题</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/snippets" rel="noopener noreferrer" target="_blank">CSS 样式代码片段</a></div>
+</div></section>
+
+<section class="step" id="step-sync" data-step="sync"><header class="step-head"><span class="step-num">10</span><p class="kicker">STEP 10 / 17</p><h2>同步、备份和发布仓库</h2></header><div class="step-body prose">
+<p class="lead">Obsidian 默认把仓库文件保存在本机。要在其他设备上访问这些文件，每个仓库只选择 <b>一种</b> 同步方式，同时保留一份独立备份。在同一个文件夹上使用两种同步服务，可能会产生重复或冲突文件。</p>
+<div class="h3-table"><table><thead><tr><th>方式</th><th>适用平台</th><th>官方帮助中的说明</th></tr></thead><tbody>
+<tr><td><b>Obsidian Sync</b></td><td>所有平台</td><td>付费，支持端到端加密、版本历史、共享仓库、选择性同步和设置同步。</td></tr>
+<tr><td><b>iCloud</b></td><td>Mac、iPhone、iPad</td><td>在 iCloud Drive 中，把仓库放进带 Obsidian 图标的 <b>Obsidian</b> 文件夹。在 macOS 15+ 上，把该文件夹设为 <b>Keep Downloaded</b>。Windows 上的 iCloud Drive 可能导致仓库文件重复或损坏。</td></tr>
+<tr><td><b>OneDrive</b></td><td>Windows、macOS</td><td>右键点击仓库文件夹，选择 <b>Always keep on this device</b>。Android 上支持有限，iOS 不支持用它同步仓库。</td></tr>
+<tr><td><b>Git</b></td><td>桌面端（iOS 需借助第三方应用）</td><td>手动提交、推送和拉取。排除<code>.obsidian/workspace.json</code> 和 <code>workspaces.json</code>。步骤 14 中的 Orca 工作流程也以此为基础。</td></tr>
+</tbody></table></div>
+<ol class="nt-steps">
+<li><h3>设置 Obsidian Sync</h3><p>前往 <b>设置 → 关于 (Settings → General)</b>登录，在核心插件中启用 <b>同步 (Sync)</b>，再进入 <b>设置 → 同步 → 远程仓库 → 选择 → 新建远程仓库 (Settings → Sync → Remote vault → Choose → Create new vault)</b>。选择一个地区，并设置 <b>自定义加密密码 (Encryption password)</b> 来启用端到端加密。请保管好密码。点击 <b>创建 (Create)</b>，再点 <b>连接 (Connect)</b>，输入加密密码，选择 <b>Unlock vault（解锁仓库）</b>。核对 <b>选择性同步 (Selective Sync)</b> 和 <b>Vault configuration sync（仓库配置同步）</b>，再点 <b>开始同步 (Start Syncing)</b>。</p></li>
+<li><h3>添加手机</h3><p>在移动端的仓库切换器中选择 <b>设置 Obsidian Sync (Setup Obsidian Sync)</b>并登录，选中远程仓库后点 <b>连接</b>，给本地副本命名，再点 <b>创建</b>。</p></li>
+<li><h3>处理冲突</h3><p>如果两台设备在同步前编辑了同一篇笔记，默认的 <b>自动合并 (Automatically merge)</b> 会合并 Markdown 改动。若想分别检查两个副本，可改用 <b>创建冲突文件 (Create conflict file)</b>。</p></li>
+<li><h3>发布网站</h3><p>使用 Publish 时，运行 <b>Publish: Publish changes…（发布：发布更改…）</b> 命令（在命令面板中），检查选中的内容后点击 <b>Publish（发布）</b>。请检查完整列表，因为 Publish 还可能自动选中笔记链接的媒体文件。网站支持搜索、关系图谱和反向链接，还可设置自定义域名和可选密码。</p></li>
+</ol>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：共享已同步的仓库"><img src="/assets/img/obsidian-orca/o-06-sync-sharing.webp" alt="共享已同步的仓库" width="1440" height="747" loading="lazy"></div><figcaption><strong>共享已同步的仓库</strong><span>使用 Sync 可与他人共享远程仓库。每个人都需要各自的 Sync 订阅。</span></figcaption></figure>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：选择要发布的内容"><img src="/assets/img/obsidian-orca/o-07-publish-changes.webp" alt="选择要发布的内容" width="1440" height="1080" loading="lazy"></div><figcaption><strong>选择要发布的内容</strong><span>“发布更改”窗口列出新建、已修改和已删除的笔记。发布前请检查选中的内容。</span></figcaption></figure>
+<aside class="callout"><strong>有同步也要备份</strong><p>误改也会被同步。请另存一份备份，例如放在外置硬盘、压缩包或私有 Git 远程仓库中。文件恢复的快照只保存在生成快照的设备上。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/sync-notes" rel="noopener noreferrer" target="_blank">跨设备同步笔记</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/sync" rel="noopener noreferrer" target="_blank">Obsidian Sync</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/publish" rel="noopener noreferrer" target="_blank">Obsidian Publish</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/backup" rel="noopener noreferrer" target="_blank">备份笔记</a></div>
+</div></section>
+
+<section class="step" id="step-capture" data-step="capture"><header class="step-head"><span class="step-num">11</span><p class="kicker">STEP 11 / 17</p><h2>剪藏网页、导入旧笔记、导出 PDF</h2></header><div class="step-body prose">
+<p class="lead">快速把内容收进仓库，也能方便地导出。Obsidian 提供免费的官方浏览器扩展来保存网页，也提供官方 Importer 插件，用于从其他笔记应用迁移。</p>
+<ol class="nt-steps">
+<li><h3>安装网页剪藏器</h3><p>支持<a href="https://chromewebstore.google.com/detail/obsidian-web-clipper/cnjifjpddelmedmihgijeibhnjfabmlf" rel="noopener noreferrer" target="_blank">Chrome</a> （也支持 Brave、Arc、Vivaldi）、 <a href="https://addons.mozilla.org/en-US/firefox/addon/web-clipper-obsidian/" rel="noopener noreferrer" target="_blank">Firefox</a>、<a href="https://microsoftedge.microsoft.com/addons/detail/obsidian-web-clipper/eigdjhmgnaaeaonimdklocfekkaanfme" rel="noopener noreferrer" target="_blank">Edge</a> 或 <a href="https://apps.apple.com/us/app/obsidian-web-clipper/id6720708363" rel="noopener noreferrer" target="_blank">Safari</a>。</p></li>
+<li><h3>剪藏网页</h3><p>打开扩展，检查模板和提取出的正文，选择 <b>保管库 (Vault)</b> 和 <b>文件夹 (Folder)</b>，再点 <b>添加到 Obsidian (Add to Obsidian)</b>。用 <b>高亮 (Highlighter)</b> 只保存标记过的内容，用 <b>阅读器 (Reader)</b> 查看清爽的页面。模板决定要保存哪些属性（标题、URL、作者、日期）。可选的 <b>解释器 (Interpreter)</b> 可以用你配置的 AI 模型填写字段。</p></li>
+<li><h3>从其他应用导入</h3><p>在 <b>设置 → 第三方插件 → 浏览 (Settings → Community plugins → Browse)</b>中搜索 <b>Importer</b> （由 Obsidian 维护），然后点 <b>安装 → 启用 (Install → Enable)</b>。打开插件，选择 <b>File format</b>，按提示操作。</p></li>
+<li><h3>导出为 PDF</h3><p>运行 <b>导出为 PDF (Export to PDF…)</b>，可从命令面板或笔记的 <b>更多选项 (More options)</b> 菜单中找到这条命令。从 1.15 起，iOS 和 Android 也支持导出。</p></li>
+</ol>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：网页剪藏器"><img src="/assets/img/obsidian-orca/o-08-web-clipper.webp" alt="网页剪藏器" width="1440" height="754" loading="lazy"></div><figcaption><strong>网页剪藏器</strong><span>先预览要剪藏的内容及其属性，再点“添加到 Obsidian”。网页会以 Markdown 笔记的形式保存到所选文件夹中。</span></figcaption></figure>
+<div class="h3-table"><table><thead><tr><th>来源</th><th>Importer 需要什么</th></tr></thead><tbody>
+<tr><td>Notion</td><td><b>Notion (API)</b> 配合集成令牌使用，可将支持的数据库转换成 Obsidian 数据库。也可导入 HTML 格式的<code>.zip</code> 导出包，但不会转换数据库</td></tr>
+<tr><td>Evernote</td><td>笔记本的<code>.enex</code> 导出文件</td></tr>
+<tr><td>Apple 备忘录</td><td>在 macOS 上直接导入</td></tr>
+<tr><td>OneNote</td><td>登录后导入你自己同步到 OneDrive 的笔记本，也可导入离线 <code>.one</code> / <code>.onepkg</code> 文件</td></tr>
+<tr><td>Bear · Roam · Logseq · Google Keep · Craft · CSV · HTML · Markdown</td><td>各应用导出的文件或文件夹</td></tr>
+</tbody></table></div>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/clipper" rel="noopener noreferrer" target="_blank">Obsidian 网页剪藏器</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/import" rel="noopener noreferrer" target="_blank">导入笔记</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/pdf" rel="noopener noreferrer" target="_blank">导出为 PDF</a></div>
+</div></section>
+
+<section class="step" id="step-orca" data-step="orca"><header class="step-head"><span class="step-num">12</span><p class="kicker">STEP 12 / 17</p><h2>安装 Orca，接入你的 AI 智能体</h2></header><div class="step-body prose">
+<p class="lead">Orca 本身免费。AI 能力由你已有的 Claude Code、Codex、OpenCode、Grok、Cursor CLI、Copilot CLI 或 Antigravity 等智能体工具提供，使用你自己的登录账号和方案。装好 Orca 后，在实际运行智能体的电脑上至少配置一个智能体工具。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：桌面端和手机端的 Orca"><img src="/assets/img/obsidian-orca/orca-01-desktop-and-mobile.webp" alt="桌面端和手机端的 Orca" width="1440" height="901" loading="lazy"></div><figcaption><strong>桌面端和手机端的 Orca</strong><span>左侧是项目和工作树，窗格里运行着智能体，底部显示方案用量。配套手机应用显示的是同一个会话。</span></figcaption></figure>
+<ol class="nt-steps">
+<li><h3>下载 Orca</h3><p>访问<a href="https://orca.dev/download" rel="noopener noreferrer" target="_blank">orca.dev/download</a>。<b>Windows 10/11 (x64):</b> <code>orca-windows-setup.exe</code>。<b>Windows 11 on Arm:</b> <code>orca-windows-setup-arm64.exe</code>。<b>macOS 13.4+:</b> <code>orca-macos-arm64.dmg</code> 适用于 Apple 芯片，<code>orca-macos-x64.dmg</code> 适用于 Intel，也可以运行<code>brew install --cask stablyai/orca/orca</code>。<b>Linux:</b> 可选 AppImage、<code>.deb</code> 或<code>.rpm</code>。</p></li>
+<li><h3>安装 Git</h3><p>Orca 要并行运行工作树，存放项目的电脑必须装有 Git。请在终端运行<code>git --version</code> 检查。</p></li>
+<li><h3>安装并登录智能体工具</h3><p>Orca 的选择器对部分智能体提供一键安装。其他工具可自行安装，再回到 Orca 中选用。如果 Orca 找不到已安装的智能体，可以在 <b>Settings → Agents → Command</b>中指定路径。</p></li>
+<li><h3>查看用量</h3><p>点击状态栏中的用量区域，打开 <b>Usage</b>。对于支持的服务商，这里会显示当前账号的用量和额度重置时间，用量达到 80% 时也会提醒。通过状态栏中的 Claude 或 Codex 账号切换器，可以添加和切换账号。</p></li>
+</ol>
+<div class="h3-table"><table><thead><tr><th>智能体</th><th>初次设置</th><th>所需方案或凭据</th></tr></thead><tbody>
+<tr><td><b>Claude Code</b></td><td>安装<code>claude</code>，运行后登录</td><td>Claude Pro、Max、Team 或 Enterprise 方案，或使用 API 计费</td></tr>
+<tr><td><b>Codex</b></td><td>安装<code>codex</code>，运行<code>codex login</code></td><td>ChatGPT 方案，包括有用量限制的 Free 和 Go，也可使用 API 密钥</td></tr>
+<tr><td><b>OpenCode</b></td><td>在那台电脑上配置 OpenCode，或在 Orca 的智能体选择器中完成配置</td><td>你接入的模型提供商</td></tr>
+<tr><td><b>Grok / Cursor / Copilot / Antigravity</b></td><td>安装对应提供商的 CLI 并登录</td><td>对应提供商的方案</td></tr>
+</tbody></table></div>
+<aside class="callout"><strong>先准备好 Claude Code 和 Codex</strong><p>还没安装的话，可参考本站的 Claude 和 Codex 教程完成注册与安装。如果要用终端会话，请先确认智能体能在同一台电脑的普通终端中运行。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://orca.dev/download" rel="noopener noreferrer" target="_blank">下载 Orca</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/install" rel="noopener noreferrer" target="_blank">安装指南</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/agents/claude-code" rel="noopener noreferrer" target="_blank">在 Orca 中使用 Claude Code</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/agents/codex" rel="noopener noreferrer" target="_blank">在 Orca 中使用 Codex</a></div>
+</div></section>
+
+<section class="step" id="step-worktrees" data-step="worktrees"><header class="step-head"><span class="step-num">13</span><p class="kicker">STEP 13 / 17</p><h2>Orca 的核心用法：每个智能体使用独立工作树</h2></header><div class="step-body prose">
+<p class="lead">Git 中的 <b>工作树 (Git worktree)</b> 是同一项目的另一个工作副本，位于独立分支。给每项任务分配一棵工作树，智能体就能在不同副本中工作，而不会同时改同一批文件。之后合并改动时仍可能发生冲突。任务完成后，比较它们的改动，保留最好的结果并删除其他副本。</p>
+<ol class="nt-steps">
+<li><h3>添加项目</h3><p>用侧边栏的添加项目按钮选择一个本地 Git 文件夹，也可以在那里克隆仓库或新建仓库。普通文件夹也能打开，仍可使用编辑器、终端和搜索，但所有会话都会处理同一批文件。</p></li>
+<li><h3>创建工作树</h3><p>点击项目旁的<b>+</b>。在新建工作区窗口中，确认 <b>Project</b> 和 <b>Run on</b> （本机或 SSH 主机），输入任务名称，选择一个智能体，然后创建工作树。Orca 会自动创建文件夹和分支。</p></li>
+<li><h3>给智能体分派任务</h3><p>在智能体的聊天框或终端里输入任务。在 <b>Settings → Agents</b>中，可以为各个智能体选择 <b>Chat</b> 或 <b>CLI</b>。把标签页拖到窗格右侧或底边，就能并排查看多个智能体的进展。</p></li>
+<li><h3>接收通知</h3><p>每个智能体都会显示当前状态：运行中、等待回复、已完成或失败。顶部的铃铛会列出未读事项。通知设置位于 <b>Settings → Notifications</b>。</p></li>
+<li><h3>审阅差异</h3><p>打开 <b>Source Control</b> 查看所有修改过的文件。需要修正时，悬停在相应行，点行号旁的<b>+</b>，写下评论，再点 <b>Send to agent</b>。确认无误后，暂存文件、填写提交说明，然后点 <b>Commit</b>。当焦点在 Source Control 时，按 <code>Ctrl+Enter</code> （Windows/Linux）或 <code>Cmd+Enter</code> （Mac）即可提交。</p></li>
+</ol>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：创建工作树"><img src="/assets/img/obsidian-orca/orca-02-new-worktree.webp" alt="创建工作树" width="1440" height="900" loading="lazy"></div><figcaption><strong>创建工作树</strong><span>选好项目、运行位置、名称和智能体。Orca 会为任务创建独立的副本和分支。</span></figcaption></figure>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：给 AI 改动添加评论"><img src="/assets/img/obsidian-orca/orca-04-diff-review.webp" alt="给 AI 改动添加评论" width="1440" height="900" loading="lazy"></div><figcaption><strong>给 AI 改动添加评论</strong><span>把评论留在具体的行上，再一次性发回给智能体。</span></figcaption></figure>
+<div class="nt-pick"><div><b>让多个智能体做同一项任务</b><p>Orca 官方示例的做法是：从同一起点创建三棵工作树，分别启动不同的智能体（例如 Claude Code、Codex、Cursor CLI），给它们粘贴同一段提示词，把窗格分开，再审阅各自的差异，最后保留最好的版本。不同智能体容易犯不同的错，比较结果有助于发现问题。</p></div><div><b>让一个智能体协调任务</b><p>Orca 的文档还介绍了一种可选的协调智能体，它负责启动执行任务的智能体并汇总结果。步骤 14 的仓库实操是手动启动每个会话。</p></div></div>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://orca.dev/docs/first-session" rel="noopener noreferrer" target="_blank">第一次运行 3 个智能体</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/model/worktrees" rel="noopener noreferrer" target="_blank">工作树</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/recipes/parallel-agents" rel="noopener noreferrer" target="_blank">让三个智能体做同一任务</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/review/annotate-ai-diff" rel="noopener noreferrer" target="_blank">给 AI 改动添加批注</a></div>
+</div></section>
+
+<section class="step" id="step-vault-agents" data-step="vault-agents"><header class="step-head"><span class="step-num">14</span><p class="kicker">STEP 14 / 17</p><h2>让智能体帮你处理 Obsidian 仓库</h2></header><div class="step-body prose">
+<p class="lead">这是我用的一套 Git 工作流程，让智能体在 Obsidian 仓库的独立副本里起草笔记。把仓库设为 Git 项目，在 Orca 里打开，再为每项任务分配一棵工作树。逐项查看差异，把想保留的修改合并到主仓库，再回 Obsidian 检查结果。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：一个仓库，多个智能体"><img src="/assets/img/obsidian-orca/one-vault-many-agents.webp" alt="一个仓库，多个智能体" width="1440" height="800" loading="lazy"></div><figcaption><strong>一个仓库，多个智能体</strong><span>Orca 为每个智能体创建独立工作树。将结果合并回仓库前，先审阅两份差异，再打开 Obsidian 阅读更新后的笔记。</span></figcaption></figure>
+<ol class="nt-steps">
+<li><h3>先备份，再把仓库变成 Git 项目</h3><p>关闭 Obsidian，把仓库复制到安全的位置。在仓库文件夹中新建名为 <code>.gitignore</code> 的文件，写入下面三行。如果文件已存在，就把这三行加进去。这样 Git 会忽略 Obsidian 经常变化的布局文件和仓库内的回收站。</p></li>
+</ol>
+<pre><code>.obsidian/workspace.json
+.obsidian/workspaces.json
+.trash/</code></pre>
+<p>接着在仓库文件夹里打开终端。<code>git add .</code> 会暂存所有未被忽略的文件，包括设置和附件，所以提交前请检查 <code>git status</code> 的输出。</p>
+<pre><code>git init
+git add .
+git status
+git commit -m "Vault snapshot before agents"</code></pre>
+<ol class="nt-steps" start="2">
+<li><h3>让智能体了解 Obsidian 的文件格式（可选）</h3><p>Obsidian 提供官方 <b>Connectors</b> 技能，让智能体了解 Obsidian Markdown、数据库、白板和 Obsidian CLI。使用 Claude Code 时，运行下面的两条命令。从 ChatGPT 插件目录添加 Obsidian 插件后，即可在 ChatGPT 和 Codex 中使用。智能体为任务读取并发送的内容会发给你所配置的模型提供商。</p></li>
+</ol>
+<pre><code>claude plugin marketplace add obsidianmd/obsidian-skills
+claude plugin install obsidian@obsidian-skills</code></pre>
+<ol class="nt-steps" start="3">
+<li><h3>在 Orca 中添加仓库</h3><p>点击侧边栏的添加项目按钮，选择仓库文件夹。</p></li>
+<li><h3>每项任务用一棵工作树</h3><p>从同一个提交为每项任务创建工作树，例如用 Claude Code 处理<code>summaries</code>，用 Codex 处理<code>properties</code>。参考下面的示例，给每个智能体安排清晰、范围明确的任务。避免让不同智能体编辑同一篇笔记。</p></li>
+<li><h3>审阅后再合并</h3><p>打开每棵工作树的 <b>Source Control</b>，阅读 Markdown 差异，必要时将逐行评论发回给智能体。提交通过审阅的修改。接着，在主仓库文件夹打开终端，切换到要接收这些修改的分支，再合并已审阅的分支，例如运行 <code>git merge summaries</code>。如果 Git 报告冲突，打开对应检出目录的 <b>Source Control</b>，查看发生冲突的文件，或选择 <b>Resolve（解决冲突）</b> （启用 AI 操作时可使用 AI 选项），然后选择 <b>Continue（继续）</b>。要取消，请选择 <b>Abort（中止）</b>。该命令位于当前操作的 <b>⋯</b> 菜单中。</p></li>
+<li><h3>打开 Obsidian</h3><p>Obsidian 会自动读入合并后的文件。检查关系图谱和反向链接。若内容看起来没有更新，可使用 <b>设置 → 文件与链接 → 重建仓库缓存 (Settings → Files and links → Rebuild vault cache)</b>。</p></li>
+</ol>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：一个协调智能体和两个执行智能体"><img src="/assets/img/obsidian-orca/orca-03-orchestration.webp" alt="一个协调智能体和两个执行智能体" width="1440" height="900" loading="lazy"></div><figcaption><strong>一个协调智能体和两个执行智能体</strong><span>一个智能体把任务分给两棵工作树，并在每项任务完成时报告结果。</span></figcaption></figure>
+<div class="h3-table"><table><thead><tr><th>给智能体的任务</th><th>提示词示例</th></tr></thead><tbody>
+<tr><td>写摘要</td><td>“检查<code>Notes/Reading/</code> 中的每篇笔记。如果缺少<code>summary</code> 属性，就添加一句话的<code>summary</code>。其余内容保持原样。”</td></tr>
+<tr><td>统一属性</td><td>“让<code>Projects/</code> 中的每篇笔记统一使用以下属性：<code>status</code>、<code>due</code>、<code>owner</code>。替换旧属性名，保留原有的值。”</td></tr>
+<tr><td>制作内容地图</td><td>“新建<code>Maps/Health MOC.md</code>，链接到所有带<code>#health</code>标签的笔记。按标题分组，每篇笔记占一行。”</td></tr>
+<tr><td>提出链接建议</td><td>“找出提到其他笔记标题却没有加链接的笔记，把它们列在<code>Inbox/Link ideas.md</code>中。不要编辑这些笔记。”</td></tr>
+<tr><td>每周回顾</td><td>“阅读<code>Daily/</code> 里本周的日记，在<code>Reviews/2026-W48.md</code> 中总结做成的事、待办事项和下一步。”</td></tr>
+<tr><td>创建数据库</td><td>“创建<code>Books.base</code>，把属性为<code>type: book</code> 的笔记显示为表格和看板，并按以下属性对看板分组：<code>status</code>。”</td></tr>
+</tbody></table></div>
+<aside class="callout warn"><strong>开始前了解这些限制</strong><p>新的工作树会检出所选提交中 <b>已提交</b>的文件，所以请先提交要让智能体看到的笔记。默认不会复制未跟踪或已忽略的文件，不过可以在 Orca 中设置复制或共享指定的忽略路径。直接改文件名不会更新链接。先审阅智能体提出的重命名，再在 Obsidian 中开启 <b>Automatically update internal links（自动更新内部链接）</b> 后操作，或者使用 Obsidian CLI 的 <code>move</code> / <code>rename</code> 命令。Obsidian 运行时，这两个命令遵循同一设置。切勿让 Obsidian Sync 或其他同步服务处理工作树副本。这是我将 Orca 的 Git 工作树与 Obsidian 的纯文件存储结合起来的个人用法，两款应用的官方文档都没有提供这套流程。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/connectors" rel="noopener noreferrer" target="_blank">Obsidian Connectors</a><a class="btn btn-secondary btn-sm" href="https://obsidian.md/help/cli" rel="noopener noreferrer" target="_blank">Obsidian CLI</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/review/diff-viewer" rel="noopener noreferrer" target="_blank">Orca 差异查看器</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/cli/orchestration" rel="noopener noreferrer" target="_blank">Orca 智能体编排</a></div>
+</div></section>
+
+<section class="step" id="step-remote" data-step="remote"><header class="step-head"><span class="step-num">15</span><p class="kicker">STEP 15 / 17</p><h2>在手机上操作，或在服务器上安全运行智能体</h2></header><div class="step-body prose">
+<p class="lead">Orca 可以让智能体继续在电脑上运行，你用手机查看进展。也可以通过 SSH 把智能体放到另一台机器上运行。智能体能修改文件和执行命令，请按任务设置权限。</p>
+<ol class="nt-steps">
+<li><h3>配对手机</h3><p>安装<b>Orca IDE</b>，可从 <a href="https://apps.apple.com/us/app/orca-ide/id6766130217" rel="noopener noreferrer" target="_blank">App Store</a> （iOS 16.4+）或 <a href="https://play.google.com/store/apps/details?id=dev.orca.app" rel="noopener noreferrer" target="_blank">Google Play</a>下载。这是免费的测试版配套应用。在电脑上，从账号或状态菜单打开配对功能，再在手机应用中点 <b>Pair</b> 并输入配对码。实际工作仍由电脑完成。手机和电脑上的应用都更新到最新版本后，你可以在手机上回复智能体、创建工作区、在 <b>Source Control</b> 中审阅和提交，也可以切换账号。</p></li>
+<li><h3>使用 SSH 主机</h3><p><b>Settings → SSH → Add Target</b>中填写主机信息，也可从 SSH 配置导入，然后选择 <b>Test → Save</b>。创建工作树时，在 <b>Run on</b> 中选中它。Git 和智能体会在那台主机上运行。</p></li>
+<li><h3>也可以运行 Orca 服务器</h3><p>在主机上依次选择 <b>Settings → Remote Orca Servers → Advertise this app as a server → New Link → Generate Access Link</b>。在客户端点击 <b>Add Server</b> 并粘贴链接。独立的 Orca 服务端也可以在没有桌面环境的 Linux 主机上运行，请按对应系统的官方服务端指南操作。</p></li>
+</ol>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：智能体在哪里运行"><img src="/assets/img/obsidian-orca/orca-05-remote-runtime.webp" alt="智能体在哪里运行" width="1440" height="1080" loading="lazy"></div><figcaption><strong>智能体在哪里运行</strong><span>每个工作区可以在这台电脑、SSH 主机或远程 Orca 服务器上运行。</span></figcaption></figure>
+<div class="h3-table"><table><thead><tr><th>权限模式</th><th>含义</th><th>适用场景</th></tr></thead><tbody>
+<tr><td><b>Ask（询问）</b></td><td>智能体按自身的权限规则请求批准</td><td>刚开始使用时，或处理敏感笔记时</td></tr>
+<tr><td><b>Accept edits</b></td><td>允许编辑文件，其他操作仍可能需要确认</td><td>整理笔记，之后会逐项审阅差异</td></tr>
+<tr><td><b>Approve for me</b></td><td>自动批准常规操作</td><td>可信且范围明确的任务</td></tr>
+<tr><td><b>Full access</b></td><td>使用智能体的跳过审批模式</td><td>仅在完全信任任务和智能体的情况下使用</td></tr>
+</tbody></table></div>
+<p>可用的模式及其准确名称因智能体和会话类型而异。</p>
+<aside class="callout warn"><strong>工作树隔离的是任务副本，权限由进程决定</strong><p>工作树中的智能体仍可访问其进程能够访问的其他文件和网络。Orca 指南建议使用各智能体自带的审批流程，除非你已明确决定信任该任务。检查 <b>Settings → Agents</b>，默认启动设置可能跳过审批。请妥善保管配对链接和配对码，使用私有网络，避免向互联网暴露端口。在电脑上撤销不再使用的手机配对，并在 <b>Shared Server Access</b>中移除旧的服务器配对。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://orca.dev/docs/mobile" rel="noopener noreferrer" target="_blank">Orca 手机应用</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/ssh" rel="noopener noreferrer" target="_blank">SSH 工作树</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/ways-to-run" rel="noopener noreferrer" target="_blank">Orca 的运行方式</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/privacy" rel="noopener noreferrer" target="_blank">Orca 隐私说明</a></div>
+</div></section>
+
+<section class="step" id="step-ideas" data-step="ideas"><header class="step-head"><span class="step-num">16</span><p class="kicker">STEP 16 / 17</p><h2>选一种工作流，试试这些用法</h2></header><div class="step-body prose">
+<p class="lead">可以从下面任选一种方法试用几周，留下适合自己的做法。每种方法都附有一个可以交给 Orca 智能体的任务。</p>
+<div class="h3-table"><table><thead><tr><th>方法</th><th>在 Obsidian 中怎么做</th><th>可交给智能体的任务</th></tr></thead><tbody>
+<tr><td><b>卡片盒笔记法 (Zettelkasten)</b> （原子笔记）</td><td>每篇笔记只写一个想法，用自己的话表达，再链接到相关想法。关系图谱和反向链接会显示哪些笔记聚在一起。</td><td>把长笔记拆成原子笔记，并提出链接建议</td></tr>
+<tr><td><b>PARA</b></td><td>建四个文件夹：Projects、Areas、Resources、Archive。根据事情的进展移动笔记。</td><td>找出已完成的项目并建议移到 Archive</td></tr>
+<tr><td><b>内容地图</b></td><td>用一篇索引笔记列出并说明某个主题的相关链接</td><td>为拥有 15 篇或以上笔记的标签起草内容地图</td></tr>
+<tr><td><b>每日记录</b></td><td>收集到的内容先放进当天的日记，再建立链接或移到别处</td><td>做每周回顾，汇总成果、待办任务和想法</td></tr>
+<tr><td><b>学习笔记</b></td><td>每堂课一篇笔记，嵌入课件和 PDF，每场考试建一块白板</td><td>根据课堂笔记制作问答复习卡</td></tr>
+<tr><td><b>阅读笔记</b></td><td>用网页剪藏器保存高亮内容，每本书一篇笔记，再建一个 Books 数据库</td><td>补全缺失的<code>author</code> / <code>year</code> 属性并添加摘要</td></tr>
+<tr><td><b>项目</b></td><td>用一篇项目笔记列任务，再用数据库看板按状态分组</td><td>列出所有项目笔记中的逾期任务</td></tr>
+<tr><td><b>写作</b></td><td>在白板上列提纲，用一篇笔记起草，嵌入引用内容，再导出为 PDF 或用 Publish 发布</td><td>让两个智能体根据提纲各写一稿，留下较好的版本</td></tr>
+<tr><td><b>个人维基 / CRM</b></td><td>为每个人、地点或工具建一篇带属性的笔记，再从会议记录链接过去</td><td>更新人物笔记，添加指向提到此人的会议记录的链接</td></tr>
+</tbody></table></div>
+<div class="nt-pick"><div><b>值得养成的习惯</b><p>笔记还没写时，先把链接记下来。先快速收集，再慢慢整理。每周回顾一次日记。保持属性一致。每次让智能体开始工作前，先提交仓库当前改动。</p></div><div><b>容易踩坑的做法</b><p>文件夹层级太深。安装几十个用不上的插件。让两个智能体同时编辑同一篇笔记。没审阅就合并智能体的改动。</p></div></div>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/plugins/canvas" rel="noopener noreferrer" target="_blank">白板帮助</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/recipes/parallel-agents" rel="noopener noreferrer" target="_blank">Orca 工作流示例</a></div>
+</div></section>
+
+<section class="step" id="step-keys" data-step="keys"><header class="step-head"><span class="step-num">17</span><p class="kicker">STEP 17 / 17</p><h2>收藏快捷键，逐项核对设置</h2></header><div class="step-body prose">
+<p class="lead">以下是文档中列出的默认快捷键。Obsidian 的命令快捷键可在 <b>设置 → 快捷键 (Settings → Hotkeys)</b> 中修改，Orca 的快捷键可在 <b>Settings → Shortcuts</b>中修改。</p>
+<div class="h3-table"><table><thead><tr><th>Obsidian 操作</th><th>Windows / Linux</th><th>macOS</th></tr></thead><tbody>
+<tr><td>新建笔记</td><td><code>Ctrl+N</code></td><td><code>Cmd+N</code></td></tr>
+<tr><td>命令面板</td><td><code>Ctrl+P</code></td><td><code>Cmd+P</code></td></tr>
+<tr><td>快速切换</td><td><code>Ctrl+O</code></td><td><code>Cmd+O</code></td></tr>
+<tr><td>搜索整个仓库</td><td><code>Ctrl+Shift+F</code></td><td><code>Cmd+Shift+F</code></td></tr>
+<tr><td>在笔记中查找 / 替换</td><td><code>Ctrl+F</code> / <code>Ctrl+H</code></td><td><code>Cmd+F</code> / <code>Cmd+Option+F</code></td></tr>
+<tr><td>在编辑与阅读之间切换</td><td><code>Ctrl+E</code></td><td><code>Cmd+E</code></td></tr>
+<tr><td>添加属性</td><td><code>Ctrl+;</code></td><td><code>Cmd+;</code></td></tr>
+<tr><td>新建标签页 / 恢复已关闭的标签页</td><td><code>Ctrl+T</code> / <code>Ctrl+Shift+T</code></td><td><code>Cmd+T</code> / <code>Cmd+Shift+T</code></td></tr>
+<tr><td>粘贴为纯文本</td><td><code>Ctrl+Shift+V</code></td><td><code>Cmd+Shift+V</code></td></tr>
+</tbody></table></div>
+<div class="h3-table"><table><thead><tr><th>Orca 操作</th><th>Windows / Linux</th><th>macOS</th></tr></thead><tbody>
+<tr><td>Quick Open（文件）</td><td>见 Settings → Shortcuts</td><td><code>Cmd+P</code></td></tr>
+<tr><td>在工作树和标签页之间跳转</td><td>见 Settings → Shortcuts</td><td><code>Cmd+J</code></td></tr>
+<tr><td>Commit（焦点在 Source Control 时）</td><td><code>Ctrl+Enter</code></td><td><code>Cmd+Enter</code></td></tr>
+<tr><td>在 Chat 与终端之间切换</td><td>右键点击会话标签</td><td>右键点击会话标签</td></tr>
+</tbody></table></div>
+<ol class="nt-steps">
+<li><h3>Obsidian 已设置好</h3><p>仓库放在本地文件夹里，建了几个顶层文件夹，配置了日记和模板，选定一种同步方式，并另有独立备份。</p></li>
+<li><h3>笔记已经相互连通</h3><p>写作时随手加链接，检查反向链接，使用统一的属性，并建立了一两个数据库。</p></li>
+<li><h3>Orca 已就绪</h3><p>装好了 Orca 和 Git，至少一个智能体已登录，熟悉工具期间保持操作前询问。</p></li>
+<li><h3>智能体可在仓库中安全工作</h3><p>仓库是一个带<code>.gitignore</code>的 Git 项目。每次启动会话前先提交，每项任务使用独立的工作树，合并前逐项审阅差异。</p></li>
+</ol>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://obsidian.md/help/hotkeys" rel="noopener noreferrer" target="_blank">Obsidian 快捷键</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/model/quick-open" rel="noopener noreferrer" target="_blank">Orca Quick Open</a><a class="btn btn-secondary btn-sm" href="https://orca.dev/docs/troubleshooting" rel="noopener noreferrer" target="_blank">Orca 故障排查</a></div>
+</div></section>
+
+<div class="guide-outro prose"><p class="h3-version">官方页面核对日期 2026 年 11 月 30 日 · Obsidian 1.15.1 · Orca v1.4.284 · 价格以 USD 计 · 功能、方案及限制可能调整。</p></div>
+<section class="faq" id="faq"><p class="eyebrow">常见问题</p><h2>关于 Obsidian 和 Orca 的常见问题</h2><div class="faq-list">
+<details class="faq-item"><summary>Obsidian 真的免费吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>是的。应用无需账号即可免费使用，工作中也可以免费使用。只有选用增值服务才需付费： <a href="https://obsidian.md/sync" rel="noopener noreferrer" target="_blank">Sync</a> 起价 US$4/月， <a href="https://obsidian.md/publish" rel="noopener noreferrer" target="_blank">Publish</a> 起价 US$8/月，均按年计费。详见 <a href="https://obsidian.md/pricing" rel="noopener noreferrer" target="_blank">定价页</a>。</p></div></details>
+<details class="faq-item"><summary>Orca 收费吗？它用的是哪种 AI？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Orca 免费。它会用你配置的账号运行 Claude Code、Codex 等智能体。使用资格、用量限制和可能产生的费用由各自的服务商决定。参见 <a href="https://orca.dev/docs/agents/claude-code" rel="noopener noreferrer" target="_blank">在 Orca 中使用 Claude Code</a> 和 <a href="https://orca.dev/docs/agents/codex" rel="noopener noreferrer" target="_blank">在 Orca 中使用 Codex</a>。</p></div></details>
+<details class="faq-item"><summary>用 Orca 处理仓库一定要装 Git 吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>需要独立工作树和按分支审阅差异时，就需要 Git。Orca 也能把普通文件夹作为项目打开，不过所有会话都会编辑该文件夹里的同一批文件。步骤 14 介绍如何用几条命令把仓库变成 Git 项目。</p></div></details>
+<details class="faq-item"><summary>智能体会弄坏笔记链接吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>只编辑笔记正文不会有问题。在 Obsidian 外重命名或移动文件时，链接不会自动更新。请先审阅智能体提出的重命名，再在主仓库中开启 <b>Automatically update internal links（自动更新内部链接）</b> 后操作。<a href="https://obsidian.md/help/cli" rel="noopener noreferrer" target="_blank">Obsidian CLI</a> 的 <code>move</code> / <code>rename</code> 命令也遵循这项设置。每次合并前审阅差异，就能发现这类问题。</p></div></details>
+<details class="faq-item"><summary>我的笔记会被发送给 AI 公司吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Obsidian 本身把笔记保存在你的设备上。智能体执行任务时，它发出的笔记正文和其他上下文可能会传给你配置的模型提供商，并适用对方的条款。请把敏感笔记放在智能体无法访问的位置，例如另一个仓库。参见 <a href="https://obsidian.md/help/connectors" rel="noopener noreferrer" target="_blank">Obsidian Connectors</a> 和 <a href="https://orca.dev/privacy" rel="noopener noreferrer" target="_blank">Orca 隐私说明</a>。</p></div></details>
+<details class="faq-item"><summary>可以在 Git 仓库中继续用 Obsidian Sync 吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Obsidian 建议同一组文件只使用一种同步方式。在这套用法里，在电脑上用 Git 管理主仓库和工作树。如果手机上也用 Sync，只连接主仓库，把工作树副本放在同步仓库之外，并在电脑上用 Git 审阅和合并。参见 <a href="https://obsidian.md/help/sync/switch" rel="noopener noreferrer" target="_blank">切换到 Obsidian Sync</a>。</p></div></details>
+<details class="faq-item"><summary>用哪个智能体处理笔记比较好？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>笔记是纯 Markdown，任何能编辑文件的智能体都可以用。可以试试 Orca 的对比方法：让 Claude Code 和 Codex 在两个工作树里做同一项任务，保留较好的改动。添加 Obsidian Connectors 技能有助于智能体正确编写属性、数据库和白板文件。</p></div></details>
+<details class="faq-item"><summary>可以在手机上用吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Obsidian 提供完整的 <a href="https://obsidian.md/download" rel="noopener noreferrer" target="_blank">iOS 和 Android 应用</a>。Orca 的手机应用需与电脑或服务器配对，由配对的电脑或服务器实际运行任务。参见 <a href="https://orca.dev/docs/mobile" rel="noopener noreferrer" target="_blank">Orca 手机应用</a>。</p></div></details>
+<details class="faq-item"><summary>出错了，怎么撤销？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>如果还没合并，确认不需要工作树中的任何改动后，再删除它。如果正在合并，可选择 <b>Abort（中止）</b>。合并之后，Git 历史仍保留之前的提交，可以检查并撤销改动。要恢复单篇笔记，可用 Obsidian 的 <a href="https://obsidian.md/help/plugins/file-recovery" rel="noopener noreferrer" target="_blank">文件恢复</a>，默认在该设备上保留 7 天的快照。</p></div></details>
+</div></section><nav class="pager"><a href="/zh-CN/guides/claude/"><small>相关教程</small><strong>Claude 使用教程</strong></a><a class="next" href="/zh-CN/#guides"><small>返回</small><strong>全部教程</strong></a></nav></div></div></main>
+
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/zh-CN/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a><p class="footer-author">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p><p>按图走完每一步。所有图文均在本站托管，第三方服务以其官方说明为准。</p></div>
+<div class="footer-col"><p class="footer-h">开卡与账号</p><a href="/zh-CN/guides/virtual-card/">美国虚拟卡开卡</a><a href="/zh-CN/guides/smspool/">购买海外手机号</a><a href="/zh-CN/guides/saily-us-number/">Saily 美国号码</a><a href="/zh-CN/guides/claude-network/">Claude 固定 IP 保护</a></div><div class="footer-col"><p class="footer-h">Claude 与 Codex</p><a href="/zh-CN/guides/claude/">Claude 使用</a><a href="/zh-CN/guides/codex-switch/">Codex 账号切换</a><a href="/zh-CN/guides/claude-to-codex/">Claude 迁移到 Codex</a></div><div class="footer-col"><p class="footer-h">更多工具</p><a href="/zh-CN/guides/gemini-proxy/">通过官方 API 连接 Gemini</a><a href="/zh-CN/guides/grok-bot/">Grok Bot 安装使用</a><a href="/zh-CN/guides/openmausbot/">OpenMausBot 实战</a><a href="/zh-CN/guides/rea/">REA 实战</a><a href="/zh-CN/guides/craft-anything/">Craft Anything 实战</a><a href="/zh-CN/guides/chatgpt-plus-virtual-card/">ChatGPT Plus 订阅</a><a href="/zh-CN/guides/ju-zhong-hua/">聚众华 (Ju Zhong Hua) 收件箱</a><a href="/zh-CN/guides/domain-email-feishu/">飞书域名邮箱</a><a href="/zh-CN/guides/yuanqi-ai-bid/">元麒AI标书实战</a><a href="/zh-CN/guides/obsidian-orca/">Obsidian + Orca</a><a href="/zh-CN/guides/muse/">Muse 注册使用</a><a href="/zh-CN/guides/new-tools/">工具推荐</a><a href="/zh-CN/guides/more/">学习路线</a></div><div class="footer-col"><p class="footer-h">本站</p><a href="/zh-CN/">首页</a><a href="/zh-CN/#guides">全部教程</a><a data-top="" href="#top">回到顶部</a></div></div>
+<div class="wordmark" aria-hidden="true">木智利</div>
+<div class="footer-bar"><p>© 2026 木智利 · 图文教程</p><p class="mono-s">BUILD 20261027v3a</p><p>作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="关闭大图">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/zh-CN/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/zh-CN/fx.js?v=paper6" defer></script><script src="/assets/js/vultr-cover.js?v=paper4" defer></script><script src="/assets/js/h3-cover-motion-v1.js?v=paper4" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

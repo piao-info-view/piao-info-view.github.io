@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MUZHILI · Illustrated Guides</title><meta name="description" content="Step-by-step guides to US virtual cards, Claude, Gemini, Codex, Grok Bot and Muse, with annotated screenshots and ready-to-copy commands."><meta name="theme-color" content="#eef0f6">
+<meta property="og:title" content="MUZHILI · Illustrated Guides"><meta property="og:description" content="Step-by-step guides to US virtual cards, Claude, Gemini, Codex, Grok Bot and Muse, with annotated screenshots and ready-to-copy commands."><meta property="og:type" content="website"><meta property="og:image" content="https://muzhili.toolstudio-global.workers.dev/assets/i18n/v1/en/images/og-eb07b520f066.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Xiao Foye"><meta property="og:site_name" content="MUZHILI"><meta name="application-name" content="MUZHILI">
+<link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/">
+<script id="opv-start">(function(){try{var q=/[?&]intro=1/.test(location.search),cn=navigator.connection,s=sessionStorage.getItem('mzl-film');if(!(q||(!s&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(cn&&cn.saveData))))return;var H='https://muzhili-v',D='.toolstudio-global.workers.dev',NH=6,CH=65536;for(var j=0;j<NH;j++){var K=document.createElement('link');K.rel='preconnect';K.href=H+j+D;K.crossOrigin='anonymous';document.head.appendChild(K)}var m=matchMedia('(pointer: coarse)').matches||innerWidth<=820,F={'opening':[2413309,'avc1.640032'],'opening-av1':[1484817,'av01.0.05M.08'],'opening-480':[1324424,'avc1.4d4028'],'opening-480-av1':[897939,'av01.0.04M.08']},A='video/mp4; codecs="av01.0.05M.08"',V=document.createElement('video'),PL=null,play=function(L){ var o=window.__opv;if(!o||o.v||!window.MediaSource||!MediaSource.isTypeSupported(o.mime))return; var v=document.createElement('video'),ms=new MediaSource(),u=URL.createObjectURL(ms),sb=null,k=0,asked=0,dead=0,iv; v.className='op-vid';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto'; o.v=v;o.state='wait'; var end=function(){dead=1;clearInterval(iv);o.on=null;try{v.removeAttribute('src');v.load()}catch(x){}URL.revokeObjectURL(u)}, fail=function(e){if(dead)return;end();o.state='fail';o.err=e;o.onfail&&o.onfail(e)}, pump=function(){if(dead||!sb||sb.updating||ms.readyState!=='open')return;  if(k<o.count&&o.parts[k]){var j=k,n=0,x,w=0,buf;while(j<o.count&&o.parts[j]){n+=o.parts[j].byteLength;j++}  buf=new Uint8Array(n);for(x=k;x<j;x++){buf.set(new Uint8Array(o.parts[x]),w);w+=o.parts[x].byteLength}  try{sb.appendBuffer(buf);k=j}catch(e){fail(e)}}  else if(k>=o.count){try{ms.endOfStream()}catch(e){}}}, check=function(){if(asked||dead||!sb)return;  var b=v.buffered,ah=b.length?b.end(b.length-1)-v.currentTime:0,el=Math.max((performance.now()-o.t0)/1e3,.5),r=o.got/el,eta=r?(o.total-o.got)/(r*.75):1/0;  if(k>=o.count&&b.length||(ah>=1.25&&eta<=o.dur-.75)){asked=1;o.state='asked';o.ta=performance.now();   v.play().then(function(){if(dead)return;o.state='play';o.tp=performance.now();L.classList.add('play');o.onplay&&o.onplay()},fail)}}; o.check=check;o.stop=function(){dead||end();o.state='stop'}; iv=setInterval(function(){asked||dead?clearInterval(iv):check()},250); ms.addEventListener('sourceopen',function(){  try{sb=ms.addSourceBuffer(o.mime);ms.duration=o.dur}catch(e){return fail(e)}  sb.addEventListener('updateend',function(){pump();check()});  sb.addEventListener('error',function(){fail(Error('source buffer error'))});  o.on=pump;pump()},{once:true}); v.src=u;L.insertBefore(v,L.firstChild)},go=function(a){var n='opening'+(m?'-480':'')+(a?'-av1':''),T=F[n][0],C=Math.ceil(T/CH),t=performance.now(),o=window.__opv={n:n,total:T,got:0,t0:t,last:t,ok:[],dur:5.035,count:C,parts:[],mime:'video/mp4; codecs="'+F[n][1]+', mp4a.40.2"',c:new AbortController(),on:null},nx=0,R=[],fl={},bad={},fails={},left=C,res,rej;o.p=new Promise(function(a,b){res=a;rej=b});o.p.catch(function(){});var url=function(h,i){return (h<0?'':H+h+D)+'/assets/video/p/'+n+'-f.mp4.'+i+'?v=5'},host=function(h){if(h>=0&&!bad[h])return h;var g=o.ok.filter(function(x){return!bad[x]});return g.length?g[Math.floor(Math.random()*g.length)]:-1},take=function(){ for(var i=0;i<nx;i++)if(!o.parts[i]){if(fl[i]&&fl[i].n<2&&performance.now()-fl[i].t>2500)return i;break} if(R.length){R.sort(function(x,y){return x-y});return R.shift()} if(nx<C)return nx++; for(i=0;i<C;i++)if(!o.parts[i]&&(!fl[i]||fl[i].n<2))return i; return -1},lane=function(h){ if(o.c.signal.aborted||!left)return; var i=take();if(i<0)return; h=host(h);var f=fl[i]=fl[i]||{n:0,t:0};f.n++;f.t=performance.now(); var c=new AbortController(),hd=setTimeout(function(){c.abort()},5000),all=setTimeout(function(){c.abort()},12000), ab=function(){c.abort()};o.c.signal.addEventListener('abort',ab); fetch(url(h,i),{signal:c.signal,priority:'high'}).then(function(r){clearTimeout(hd);if(!r.ok)throw Error('part '+r.status);  h>=0&&o.ok.indexOf(h)<0&&o.ok.push(h);return r.arrayBuffer()}) .then(function(b){clearTimeout(all);o.c.signal.removeEventListener('abort',ab);f.n--;  if(!o.parts[i]){o.parts[i]=b;o.got+=b.byteLength;o.last=performance.now();left--;   o.on&&o.on(i);   if(!left)res(new Blob(o.parts,{type:'video/mp4'}))}  lane(h)}) .catch(function(e){clearTimeout(hd);clearTimeout(all);o.c.signal.removeEventListener('abort',ab);f.n--;  if(o.c.signal.aborted)return rej(e);  if(h>=0)bad[h]=1;fails[i]=(fails[i]||0)+1;  if(h<0&&fails[i]>2)return o.c.abort(),rej(e);  o.parts[i]||R.indexOf(i)>=0||(f.n>0)||R.push(i);  lane(h>=0?-2:-1)})};for(var k=0;k<NH*2;k++)lane(k%NH);PL&&play(PL);RR()};var RR;window.__opvReady=new Promise(function(r){RR=r});window.__opvPlay=function(L){PL=L;window.__opv&&play(L)};navigator.mediaCapabilities&&V.canPlayType(A)?Promise.race([navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:A,width:m?854:1280,height:m?480:720,bitrate:2500000,framerate:24}}).then(function(i){return!!(i.supported&&i.smooth&&i.powerEfficient)},function(){return!1}),new Promise(function(r){setTimeout(r,300,!1)})]).then(go):go(!1)}catch(e){}})()</script><link rel="stylesheet" href="/assets/lusion/app.css?v=lx75">
+<script type="importmap">{"imports":{"three":"/assets/lusion/three.module.min.js"}}</script><link rel="modulepreload" href="/assets/lusion/three.module.min.js"><link rel="modulepreload" href="/assets/lusion/gl.js?v=lx34"><link rel="modulepreload" href="/assets/lusion/figs.js?v=lx82"><link rel="modulepreload" href="/assets/lusion/pal.js?v=lx63"><link rel="modulepreload" href="/assets/lusion/fx.js?v=lx43"><link rel="modulepreload" href="/assets/lusion/strings.js?v=lx2">
+<script>document.documentElement.classList.add('js')</script>
+<style id="imp-badge-css">.imp-badge{position:absolute;left:14px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:999px;background:#ff8a3d;color:#1a1108;font:600 11px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 14px rgba(255,138,61,.35)}.card.is-imp{border-color:rgba(255,138,61,.55)}</style><style id="route-css">
+.route-strip{position:relative;overflow:hidden;margin:clamp(70px,8vw,120px) 0 0;padding:clamp(20px,2.6vw,32px) clamp(20px,2.6vw,32px) clamp(20px,2.6vw,32px) clamp(24px,3vw,38px);border-radius:22px;background:var(--dbg2);border:1px solid var(--dline)}
+.route-strip:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#f07628}
+.rs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px}
+.rs-h .mono{flex-basis:100%;color:#f07628;font-size:12px;letter-spacing:.08em}
+.rs-h h3{flex:1 1 auto;margin:0;font-size:clamp(20px,2.3vw,30px);line-height:1.2}
+.rs-all{color:var(--acc);font-size:14px;white-space:nowrap}.rs-all:hover{text-decoration:underline}
+.route-strip ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.route-strip li{position:relative;min-width:0}
+.route-strip li+li:before{content:"\279C";position:absolute;left:-8px;top:50%;transform:translate(-50%,-50%);color:#f07628;font-size:13px;line-height:1}
+.route-strip li a{display:flex;flex-direction:column;gap:5px;height:100%;padding:14px 16px 16px;border-radius:14px;border:1px solid var(--dline);background:rgba(240,118,40,.045);transition:border-color .3s,transform .3s,background .3s}
+.route-strip li a:hover{border-color:#f07628;background:rgba(240,118,40,.09);transform:translateY(-2px)}
+.route-strip li em{font-style:normal;color:#f07628;font-size:12px;letter-spacing:.06em}
+.route-strip li b{font-size:17px;line-height:1.3;font-weight:650}
+.route-strip li span{font-size:13.5px;line-height:1.45;opacity:.7}
+.route-strip+.sec-head{padding-top:clamp(44px,5vw,72px)}
+@media (max-width:860px){.route-strip ol{grid-template-columns:repeat(2,minmax(0,1fr))}.route-strip li:nth-child(3):before{display:none}}
+@media (max-width:480px){.route-strip ol{grid-template-columns:1fr}.route-strip li:before{display:none}}
+</style><style id="codex-tip-css">.codex-tip{display:flex;gap:10px;align-items:flex-start;max-width:560px;margin:14px 0 4px;padding:10px 14px;border-radius:14px;background:rgba(240,118,40,.09);border:1px solid rgba(240,118,40,.28);font-size:14px;line-height:1.6;color:inherit}.codex-tip b{color:#d4600f;white-space:nowrap}.codex-offer{background:rgba(32,170,160,.09);border-color:rgba(32,170,160,.32)}.codex-offer b{color:#13867d}.codex-offer a{color:#13867d;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-down" viewBox="0 0 24 24"><path d="M12 4v14m-6-5 6 6 6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="logo" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div id="loader" aria-hidden="true"><div class="film">
+  <i class="fl-bloom"></i><i class="fl-bloom fl-b2"></i><div class="fl-stage"><div class="fl-mark"><i class="fl-drop"></i><i class="fl-ring"></i><i class="fl-ring fl-r2"></i><svg class="fl-logo" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path class="fl-stroke" pathLength="1" d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><div class="fl-pal"></div></div><div class="fl-word"></div></div>
+  <div class="fl-tag">MUZHILI · ILLUSTRATED GUIDES</div><div class="fl-line"><i></i></div>
+</div></div>
+<script>try{var L=document.getElementById('loader'),q=/[?&]intro=1/.test(location.search),c=navigator.connection,s=sessionStorage.getItem('mzl-film');if(q||(!s&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData))){L.classList.add('vid');window.__opvPlay&&__opvPlay(L)}else if(s)L.style.setProperty('--fs','.4')}catch(e){}</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"><span>OPEN</span></div>
+<div id="ring" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="/" aria-label="MUZHILI home"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="brand-name">MUZHILI</span></a>
+  <div class="hdr-r">
+    <label class="language-picker"><span class="sr">Language</span><select id="site-language" aria-label="Language"><option value="en" selected>English</option><option value="zh-CN">简体中文</option></select></label>
+    <button class="ic-btn mag" id="soundBtn" type="button" aria-label="Toggle ambient sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h3l2.5-6 4 11 3.5-9 2.5 4H22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="pill pill-dark mag" href="#guides"><span class="lbl">Start Reading</span><i></i></a>
+    <button class="pill pill-light mag" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="swap"><span>Menu</span><span aria-hidden="true">Close</span></span><span class="dots"><i></i><i></i></span></button>
+  </div>
+</header>
+<div id="menu" role="dialog" aria-label="Navigation">
+  <nav class="topnav" id="topnav">
+    <a href="/" class="on">Home<span>01</span></a>
+    <a href="/guides/virtual-card/">Virtual Cards<span>02</span></a>
+    <a href="/#guides">All Guides<span>03</span></a>
+    <a href="/guides/claude/">Claude<span>04</span></a>
+    <a href="/guides/more/">Paths<span>05</span></a>
+  </nav>
+  <div class="menu-foot"><span class="sys"><i></i>28 guides online</span><span>By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></span></div>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-top">
+    <div class="hero-copy">
+      <p class="hud mono fade" data-scramble><i class="pulse"></i>MUZHILI / ILLUSTRATED GUIDES · 28 GUIDES · 284 STEPS</p>
+      <p class="hero-lead fade" style="--d:200ms">Practical walkthroughs for virtual cards, networking, accounts and subscriptions—plus Claude, Gemini, Codex, Grok Bot and Muse. Follow annotated screenshots and copy commands as you go.</p>
+<p class="codex-tip fade" style="--d:260ms" data-tip="codex-help"><b>Tip</b><span>Stuck on anything? Ask Codex to help you deploy it, using GPT-6.2-Sol with the thinking level set to Extremely High or above.</span></p>
+<p class="codex-tip codex-offer fade" style="--d:290ms" data-tip="shop-offer"><b>Shop</b><span>Xingyao AI Shop: top AI accounts, all in one place! ChatGPT Plus (with Codex already enabled, if you want it), Gemini Pro, Antigravity, aged Google accounts and Gmail, with no sign-up hassle. Pay with Alipay, backed by the platform's escrow. Fees, warranty and after-sales terms are on each product page. <a href="https://www.16688.com.cn/shop/S344754" target="_blank" rel="noopener">Visit the shop →</a></span></p>
+      <div class="hero-cta fade" style="--d:320ms">
+        <a class="btn btn-primary mag" href="#route">Start the Claude Route<svg class="icon"><use href="#t-arrow"/></svg></a>
+<a class="btn btn-ghost mag" href="#guides">Browse All Guides</a>
+      </div>
+      <p class="byline fade" style="--d:420ms">By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p>
+    </div>
+    <div class="hero-space" id="heroSpace" aria-hidden="true"></div>
+  </div>
+  <h1 data-split><span class="ln">Put your tools to work.</span><span class="ln">Every step, <em>illustrated.</em></span></h1>
+  <div class="plus-row" aria-hidden="true"><i>+</i><i>+</i><i>+</i><i>+</i><i>+</i></div>
+  <div class="hero-bar mono">
+    <span class="scroll-ind"><b></b>SCROLL ↓</span>
+    <span>RENDER · WEBGL FLUID FIELD</span>
+    <span>MOVE CURSOR TO DISTORT</span>
+  </div>
+</section>
+
+<!-- ============ REEL / ASTRONAUT ============ -->
+<section class="reel" id="reel" aria-label="Interactive astronaut">
+  <div class="reel-pin" id="reelPin">
+    <div class="tablet" id="tablet"><span class="cam"></span></div>
+    <div class="screen-hit" id="screenHit" aria-label="Drag to rotate the astronaut, click to fire the thrusters" role="img"></div>
+    <div class="reel-tag mono" id="reelTag"><i></i>LIVE · REAL-TIME 3D · ~/MUZHILI — guide-shell</div>
+    <div class="reel-copy" id="reelCopy">
+      <div class="mono"><span>~/MUZHILI — guide-shell</span><span>UTF-8</span></div>
+      <p class="big" data-split>Follow each step with illustrated guidance. All text and images are hosted here; third-party services follow their own official terms and instructions.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="28">28</b><span>guides</span><small>One page per guide</small></div>
+        <div class="stat"><b data-count="284">284</b><span>steps and pages</span><small>Numbered in sequence</small></div>
+        <div class="stat"><b data-count="56">56</b><span>original screenshots</span><small>With boxes and arrows intact</small></div>
+        <div class="stat"><b data-count="0">0</b><span>third-party scripts</span><small>All content hosted here</small></div>
+      </div>
+    </div>
+    <div class="stand" id="stand" aria-hidden="true"></div>
+    <div class="reel-split" id="reelSplit"><span class="rs-l">Every step,</span><button class="rs-btn" id="boostBtn" type="button" aria-label="Fire the astronaut's thrusters">✳</button><span class="rs-r">illustrated.</span></div>
+    <div class="reel-state" id="reelState" aria-hidden="true"><p data-split data-manual>28 guides · 284 steps<br>56 original screenshots<br>0 third-party scripts</p></div>
+    <div class="reel-over" id="reelOver">
+      <div class="reel-hint mono"><span><b>DRAG</b> · ROTATE THE ASTRONAUT</span><span><b>CLICK</b> · FIRE THE THRUSTERS</span><span><b>HOVER</b> · SAY HELLO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee" aria-label="Topics">
+  <div class="mq-row" data-dir="1"><span>Claude</span><span>Gemini</span><span>Codex</span><span>Grok Bot</span><span>Muse</span></div>
+  <div class="mq-row alt" data-dir="-1"><span>Virtual Visa Cards</span><span>Fixed Egress IP</span><span>Gemini Official API</span><span>Account Switching</span><span>3DS Verification</span><span>Migration Guides</span></div>
+</section>
+
+<!-- ============ GUIDES ============ -->
+<section class="dark" id="guides">
+  <div class="wrap">
+    <div class="route-strip fade" id="route"><div class="rs-h"><span class="mono">START HERE · CLAUDE ROUTE</span><h3>Using Claude: 4 key steps, in order</h3><a class="rs-all" href="/guides/more/">All learning paths →</a></div><ol><li><a href="/guides/virtual-card/"><em class="mono">01</em><b>Get the card</b><span>Open a US virtual card</span></a></li><li><a href="/guides/vultr-v2rayn/"><em class="mono">02</em><b>Clean, fixed IP</b><span>Build it with your own self-hosted node</span></a></li><li><a href="/guides/claude/"><em class="mono">03</em><b>Learn Claude</b><span>Read the Claude usage guide</span></a></li><li><a href="/guides/openmausbot/"><em class="mono">04</em><b>Build a bot team</b><span>Run several AI bots together</span></a></li></ol></div>
+    <div class="sec-head">
+      <div><span class="mono" data-scramble>INDEX · 28</span><h2 data-split>All Guides</h2></div>
+      <p class="fade">Choose a guide and start at step one. Each guide has its own page, a contents list that tracks your progress, and images you can click to enlarge.</p>
+    </div>
+    <div class="grid">
+      <a class="card fade is-imp" href="/guides/virtual-card/" data-cursor="OPEN"><div class="fig" data-fig="card"><canvas></canvas><span class="imp-badge"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Important</span><span class="tl mono">FIG 01</span><span class="tr mono">CARD.3D</span></div><div class="card-b"><span class="cat mono">Payments</span><h3>Open a US Virtual Card</h3><p>Open the Enjoy-ⅠⅠ US virtual card in about 30 minutes. The card is valid for five years.</p><div class="card-f mono"><span>20 PAGES</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade is-imp" href="/guides/vultr-v2rayn/" data-cursor="OPEN"><div class="fig" data-fig="node"><canvas></canvas><span class="imp-badge"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Important</span><span class="tl mono">FIG 13</span><span class="tr mono">NODE.RELAY</span></div><div class="card-b"><span class="cat mono">Networking</span><h3>Your Own Vultr Server + v2rayN for Windows and Mac</h3><p>Choose a region, connect to your server, import it into v2rayN and verify the setup on Windows 10/11 or a Mac (Apple chip or Intel). Includes region options and troubleshooting prompts for TUN disconnects and slow WeChat photos and videos.</p><div class="card-f mono"><span>11 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade is-imp" href="/guides/claude/" data-cursor="OPEN"><div class="fig" data-fig="rays"><canvas></canvas><span class="imp-badge"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>Important</span><span class="tl mono">FIG 05</span><span class="tr mono">CORE.RAYS</span></div><div class="card-b"><span class="cat mono">Claude</span><h3>Get Started with Claude</h3><p>Networking, accounts, subscriptions, KYC and troubleshooting. Clear steps, with a path to follow when issues arise.</p><div class="card-f mono"><span>7 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/openmausbot/" data-cursor="OPEN"><div class="fig" data-fig="team"><canvas></canvas><span class="tl mono">FIG 17</span><span class="tr mono">BOT.TEAM</span></div><div class="card-b"><span class="cat mono">Bot Teams</span><h3>OpenMausBot in Practice: Build a Team of Bots to Replace Grok Bot</h3><p>A Grok Bot alternative: a chat app with a whole roster of bots, each with its own model, computer and connected apps. Install, sign in to Claude, Codex or Grok, split the work across a team, add cloud computers, routines and approvals.</p><div class="card-f mono"><span>11 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+<a class="card fade" href="/guides/more/" data-cursor="OPEN"><div class="fig" data-fig="route"><canvas></canvas><span class="tl mono">FIG 15</span><span class="tr mono">ROUTE.MAP</span></div><div class="card-b"><span class="cat mono">Start Here</span><h3>Learning Paths</h3><p>Start with the Claude route: card, your own node, the Claude guide, then a team of AI bots. Five more paths put every guide on this site in order.</p><div class="card-f mono"><span>6 PATHS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/smspool/" data-cursor="OPEN"><div class="fig" data-fig="sms"><canvas></canvas><span class="tl mono">FIG 02</span><span class="tr mono">SMS.RELAY</span></div><div class="card-b"><span class="cat mono">Phone Numbers</span><h3>Get an International Phone Number</h3><p>Use SMSPool to receive verification codes with pay-per-use international numbers. Covers registration, funding, service and country selection, codes, long-term rentals and refunds, with annotated screenshots.</p><div class="card-f mono"><span>6 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/claude-network/" data-cursor="OPEN"><div class="fig" data-fig="exit"><canvas></canvas><span class="tl mono">FIG 06</span><span class="tr mono">EXIT.FIXED</span></div><div class="card-b"><span class="cat mono">Claude</span><h3>Claude Fixed-IP Protection</h3><p>Review local data on Windows and configure fixed-IP egress for the desktop app and browser.</p><div class="card-f mono"><span>7 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/gemini-proxy/" data-cursor="OPEN"><div class="fig" data-fig="proxy"><canvas></canvas><span class="tl mono">FIG 07</span><span class="tr mono">PROXY.FLOW</span></div><div class="card-b"><span class="cat mono">Gemini</span><h3>Connect Gemini through the Official API</h3><p>Use your own Gemini API key and the official endpoint; configure the client and verify a real request.</p><div class="card-f mono"><span>8 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/codex-switch/" data-cursor="OPEN"><div class="fig" data-fig="stack"><canvas></canvas><span class="tl mono">FIG 08</span><span class="tr mono">ACC.STACK</span></div><div class="card-b"><span class="cat mono">Codex</span><h3>Switch Codex Accounts with Official Sign-in</h3><p>Save your work, sign out, sign in to the intended account and verify its identity and usage.</p><div class="card-f mono"><span>7 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/claude-to-codex/" data-cursor="OPEN"><div class="fig" data-fig="morph"><canvas></canvas><span class="tl mono">FIG 09</span><span class="tr mono">MIGRATE.MORPH</span></div><div class="card-b"><span class="cat mono">Codex</span><h3>Move from Claude to Codex</h3><p>Preserve your work, choose how to connect and continue where you left off.</p><div class="card-f mono"><span>7 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/grok-bot/" data-cursor="OPEN"><div class="fig" data-fig="torus"><canvas></canvas><span class="tl mono">FIG 10</span><span class="tr mono">TORUS.ASCII</span></div><div class="card-b"><span class="cat mono">Grok</span><h3>Install and Use Grok Bot</h3><p>Understand Opus 5.5 and automatic model selection, then download, sign in, choose a plan, add a card and complete setup.</p><div class="card-f mono"><span>12 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/muse/" data-cursor="OPEN"><div class="fig" data-fig="wave"><canvas></canvas><span class="tl mono">FIG 11</span><span class="tr mono">WAVE.RIDGE</span></div><div class="card-b"><span class="cat mono">Muse</span><h3>Sign Up for and Use Muse</h3><p>Explore the signed-in interface, choose card verification or the cloud-browser route, then redeem an invitation code and get started.</p><div class="card-f mono"><span>8 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/new-tools/" data-cursor="OPEN"><div class="fig" data-fig="radar"><canvas></canvas><span class="tl mono">FIG 12</span><span class="tr mono">RADAR.CMP</span></div><div class="card-b"><span class="cat mono">Recommended</span><h3>Recommended Tools</h3><p>Compare 15 current AI tools and agents, with official sources, prices and practical starting points.</p><div class="card-f mono"><span>8 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/local-3d-h3/" data-cursor="OPEN"><div class="fig" data-fig="frames"><canvas></canvas><span class="tl mono">FIG 14</span><span class="tr mono">LOCAL.FRAMES</span></div><div class="card-b"><span class="cat mono">Local AI</span><h3>Fully Local 3D Animated Shorts — Windows / Mac</h3><p>Two workflows for Windows with an RTX 4090 and Apple Silicon Macs. Generate text, images and video locally, with model specifications, eight workflows, automatic subtitles, voice mixing and automated 30-second edits.</p><div class="card-f mono"><span>15 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/claude-isolation/" data-cursor="OPEN"><div class="fig" data-fig="vm"><canvas></canvas><span class="tl mono">FIG 16</span><span class="tr mono">VM.ISOLATE</span></div><div class="card-b"><span class="cat mono">Claude</span><h3>Run Claude in Isolation: Local VM or Cloud Server</h3><p>Run Claude in a virtual machine that only sees virtual hardware, or only on a rented server you reach by SSH. Covers Windows Home vs Pro, network isolation, git-only transfers, kept sessions and a self-run isolation test.</p><div class="card-f mono"><span>15 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/rea/" data-cursor="OPEN"><div class="fig" data-fig="lens"><canvas></canvas><span class="tl mono">FIG 18</span><span class="tr mono">REA.TRACE</span></div><div class="card-b"><span class="cat mono">Reverse Engineering</span><h3>REA in Practice: Let Your AI Agent Show How Software Really Works</h3><p>Install REA, the reverse-engineering tool for AI agents, trace a real feature through an Electron app, connect Claude Code or Codex and read the evidence. Tested on Windows with REA 6.7.0, for software you own or may examine.</p><div class="card-f mono"><span>9 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/saily-us-number/" data-cursor="OPEN"><div class="fig" data-fig="globe"><canvas></canvas><span class="tl mono">FIG 19</span><span class="tr mono">PLUS1.ESIM</span></div><div class="card-b"><span class="cat mono">eSIM</span><h3>Saily US Number: a +1 Line for $0.99 a Month, Even Without eSIM</h3><p>Get a real US +1 mobile number in the Saily app for about $0.99 a month and receive texts anywhere. Covers the price, identity check, installing it, and writing it onto a 9eSIM card so a phone without eSIM can use it too.</p><div class="card-f mono"><span>9 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/craft-anything/" data-cursor="OPEN"><div class="fig" data-fig="craft"><canvas></canvas><span class="tl mono">FIG 20</span><span class="tr mono">CRAFT.LOOP</span></div><div class="card-b"><span class="cat mono">Build Tools</span><h3>Craft Anything in Practice: Study Any Software, Then Build Your Own</h3><p>Install Craft Anything on Windows or Mac from this page, connect Claude Code, build a game from a description and rebuild your own website, checked at three screen widths. Covers the 17 toolsets, the command line and staying within the rules.</p><div class="card-f mono"><span>11 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      
+      <a class="card fade" href="/guides/gemini-student-unlock/" data-cursor="OPEN"><div class="fig" data-fig="studentunlock"><canvas></canvas><span class="tl mono">FIG 31</span><span class="tr mono">EDU.UNLOCK</span></div><div class="card-b"><span class="cat mono">AI Plans</span><h3>Force-Enable Gemini Student Discount Access</h3><p>Can’t claim the offer? Open Cloud Shell in Google Cloud, confirm your account on your phone, and refresh the offer page. If the student plan appears, verify your enrollment through SheerID.</p><div class="card-f mono"><span>6 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a><a class="card fade" href="/guides/codex-dot-bot-team/" data-cursor="OPEN"><div class="fig" data-fig="codexdot"><canvas></canvas><span class="tl mono">FIG 32</span><span class="tr mono">DOT.REMOTE</span></div><div class="card-b"><span class="cat mono">Codex · Bot Teams</span><h3>Run Your OpenMausBot Team from Your Phone</h3><p>Call your ChatGPT dot to check your OpenMausBot team on your PC, or send new work to its Claude chief: just the goal, the limits and the deadline.</p><div class="card-f mono"><span>12 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/chatgpt-plus-virtual-card/" data-cursor="OPEN"><div class="fig" data-fig="plus"><canvas></canvas><span class="tl mono">FIG 23</span><span class="tr mono">PLUS.SUB</span></div><div class="card-b"><span class="cat mono">AI Plans</span><h3>ChatGPT Plus with a Virtual Card</h3><p>Pay for ChatGPT Plus (US$20 a month in the US) on the web with a US virtual card. Compare the plans, check your region qualifies, enter the card and real billing address, then manage renewal, cancelling, refunds and declined cards. Lowest price: the Philippines, from ₱999 a month.</p><div class="card-f mono"><span>10 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/ju-zhong-hua/" data-cursor="OPEN"><div class="fig" data-fig="inbox"><canvas></canvas><span class="tl mono">FIG 24</span><span class="tr mono">INBOX.ONE</span></div><div class="card-b"><span class="cat mono">Tools</span><h3>Ju Zhong Hua: Every Chat in One Inbox</h3><p>Free desktop app for Windows and Mac (Apple chip and Intel). Bring Facebook, Instagram, X, Telegram and a dozen more platforms into one inbox and reply directly. Covers download, install, adding accounts, replies, publishing and data privacy. Now version 1.4.23: sign in to Douyin’s website in the app to reply in Video activity and see group chat senders’ names when available. Version 1.4.7 added Studio and Remix with Google Flow, AI writing with your Google or ChatGPT account, fixes for Lead capture and Viral inspiration search, and FFmpeg built into the Mac version.</p><div class="card-f mono"><span>13 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/domain-email-feishu/" data-cursor="OPEN"><div class="fig" data-fig="mailhub"><canvas></canvas><span class="tl mono">FIG 25</span><span class="tr mono">MAIL.HUB</span></div><div class="card-b"><span class="cat mono">Email</span><h3>Your Own Domain Email with Feishu</h3><p>Sign up for Claude and Codex yourself with your own domain email, no Gmail needed. Give each service its own address and read every verification code in one private Feishu inbox. Covers DNS, aliases, account rules and Codex on ChatGPT Free.</p><div class="card-f mono"><span>10 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+      <a class="card fade" href="/guides/yuanqi-ai-bid/" data-cursor="OPEN"><div class="fig" data-fig="yuanqibid"><canvas></canvas><span class="tl mono">FIG 27</span><span class="tr mono">BID.AGENT</span></div><div class="card-b"><span class="cat mono">AI Tools · Engineering Bids</span><h3>Yuanqi AI Bid Tutorial: From Tender Analysis to Blind Bid Submission</h3><p>Map the scoring criteria, draft the technical bid from bills of quantities and drawings, verify evidence for the commercial bid, then check the blind bid, review, check similarity, and export. Includes three copyable checklists and a pricing comparison.</p><div class="card-f mono"><span>10 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a><a class="card fade" href="/guides/obsidian-orca/" data-cursor="OPEN"><div class="fig" data-fig="obsidianorca"><canvas></canvas><span class="tl mono">FIG 28</span><span class="tr mono">VAULT.FLEET</span></div><div class="card-b"><span class="cat mono">Notes · AI Agents</span><h3>Obsidian + Orca: Notes Meet an AI Agent Fleet</h3><p>Learn Obsidian’s links, graph, Bases, Canvas, plugins, Sync and Publish. Then run Claude Code and Codex in parallel with Orca, one worktree each, to summarise, tidy and link your vault while you review every diff.</p><div class="card-f mono"><span>17 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a><a class="card fade" href="/guides/google-account-troubleshooting/" data-cursor="OPEN"><div class="fig" data-fig="acctrescue"><canvas></canvas><span class="tl mono">FIG 29</span><span class="tr mono">ACCT.RESCUE</span></div><div class="card-b"><span class="cat mono">Google · Account</span><h3>Google Account: Fix Verification and Country Settings</h3><p>Get past a QR code or SMS check that won&#x27;t go through, then check your account, payments and Google Play countries when a region or payment error blocks a Google AI plan.</p><div class="card-f mono"><span>15 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a><a class="card fade" href="/guides/google-account-appeal/" data-cursor="OPEN"><div class="fig" data-fig="acctappeal"><canvas></canvas><span class="tl mono">FIG 30</span><span class="tr mono">ACCT.APPEAL</span></div><div class="card-b"><span class="cat mono">Google · Account</span><h3>Google Account Appeal</h3><p>Xiao Foye’s experience: entering “I love Google” restored six of six disabled accounts (results can differ). Plus where to appeal and what to do next.</p><div class="card-f mono"><span>6 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a><a class="card fade" href="/guides/claude-apple-giftcard/" data-cursor="OPEN"><div class="fig" data-fig="claudeapple"><canvas></canvas><span class="tl mono">FIG 33</span><span class="tr mono">APPLE.PAY</span></div><div class="card-b"><span class="cat mono">Claude · Apple Pay</span><h3>Activate Claude via US Apple ID &amp; Gift Card</h3><p>Factory-reset a spare iPhone to match your US IP timezone, top up in the Claude iOS app (72h Apple escalation if declined), uninstall after payment, and install Aegis. Same IP on desktop &amp; phone.</p><div class="card-f mono"><span>8 STEPS</span><span class="arr"><svg class="icon"><use href="#t-arrow"/></svg></span></div></div></a>
+    </div>
+    <div class="see-all"><a class="pill pill-light mag" href="/guides/more/"><i></i><span class="lbl">Learning Paths</span></a></div>
+
+    <!-- LOCAL SKILLS -->
+    <div class="skills" id="skills">
+      <div>
+        <span class="mono" style="color:var(--acc)" data-scramble>LOCAL · SKILLS</span>
+        <h2 data-split style="margin-top:20px">Local Skills</h2>
+        <p class="lead fade">Install the Aegis app on Windows, or download the Mac kit and let Codex build a native Mac version.</p>
+        <div class="skill-card fade">
+          <a class="cover" href="/skills/aegis-network-privacy/" data-cursor="VIEW" aria-label="Aegis Claude IP privacy app for Windows and kit for Mac"><img src="/assets/lusion/aegis-light.svg" alt="" width="640" height="360" loading="lazy"></a>
+          <span class="mono" style="color:var(--acc)">CLAUDE · IP PRIVACY · WIN / MAC</span>
+          <h3>Claude IP privacy. Inspect every layer.</h3>
+          <p>Check your public IP, DNS and WebRTC while you use Claude. Install the Windows app directly, or let Codex build a native Mac version from the kit.</p>
+          <div class="row">
+            <a class="btn btn-primary mag" href="https://pub-5cf32b194266407b84e99b3fb85b593c.r2.dev/aegis/Aegis-Setup-1.0.26.exe" download><svg class="icon"><use href="#t-down"/></svg>Windows · 117 MB</a>
+            <a class="btn btn-primary mag" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/Aegis-Mac-Codex-Kit-1.0.26.zip" download><svg class="icon"><use href="#t-down"/></svg>Mac · 380 KB</a>
+            <a class="btn btn-ghost mag" href="/skills/aegis-network-privacy/">Installation &amp; Usage</a>
+          </div>
+        </div>
+      </div>
+      <div class="term fade" style="--d:150ms">
+        <div class="term-h mono"><i></i><i></i><i></i><span>muzhili / guides / claude-network</span></div>
+        <div class="term-b">
+          <span class="term-step mono">STEP 01 / 07</span>
+          <h4><em>1</em>Review Local Records</h4>
+          <div class="code">
+            <div class="code-h mono"><span>POWERSHELL</span><button class="copy-btn mono" type="button" data-copy-pre aria-label="Copy this content"><svg class="icon"><use href="#t-copy"/></svg><span class="nm">COPY</span><span class="ok">COPIED</span></button></div>
+<pre><span class="c"># 示例 · 每条命令都带复制按钮</span>
+<span class="p">PS&gt;</span> ipconfig /flushdns
+<span class="p">PS&gt;</span> netsh winhttp show proxy
+<span class="g">✓ 照着粘贴，逐条执行</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="light" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="mono" data-scramble>HOW THESE GUIDES WORK</span><h2 data-split>Start at step one.</h2></div>
+      <p class="fade">Every guide opens with a complete contents list. Numbered steps and a highlighted sidebar show exactly where you are as you scroll.</p>
+    </div>
+    <div class="how">
+      <div class="how-vis">
+        <div aria-hidden="true" class="hv-top mono"><span>muzhili / guides</span><span id="hvLbl">CONTENTS</span></div>
+        <div aria-hidden="true" class="hv-num"><span class="roll"><span id="hvRoll">01<br>02<br>03</span></span><small>/ 03</small></div>
+        <div class="hv-stage">
+          <div aria-hidden="true" class="hv-pane on" data-pane="0"><ul class="toc" id="hvToc"><li class="on"><b>01</b>What it is, and why it matters</li><li><b>02</b>Do the math before "free"</li><li><b>03</b>Install: every method</li><li><b>04</b>Sign in to every engine</li><li><b>05</b>Your first bot</li></ul></div>
+          <div aria-hidden="true" class="hv-pane" data-pane="1"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="ln" style="width:60%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:45%"></div><div class="ln" style="width:70%;height:34px;margin-top:24px"></div><div class="anno" style="left:12px;top:118px;width:calc(70% + 8px);height:44px"></div><span class="anno-n" style="left:calc(70% + 10px);top:104px">1</span><div class="anno-arrow" style="left:55%;top:200px;width:80px;transform:rotate(-38deg)"></div><span class="anno-n" style="left:calc(55% + 60px);top:200px">2</span></div></div>
+          <div class="hv-pane" data-pane="2"><ul class="fixes" aria-label="Find a guide by problem"><li><a data-cursor="OPEN" href="/guides/smspool/#step-receive"><b>SMS code not arriving</b><span>Receive codes with SMSPool</span><i aria-hidden="true">→</i></a></li><li><a data-cursor="OPEN" href="/guides/chatgpt-plus-virtual-card/#step-troubleshoot"><b>Card declined at checkout</b><span>Declined-card checklist</span><i aria-hidden="true">→</i></a></li><li><a data-cursor="OPEN" href="/guides/virtual-card/"><b>No card for USD payments</b><span>Get a US virtual card</span><i aria-hidden="true">→</i></a></li><li><a data-cursor="OPEN" href="/guides/google-account-troubleshooting/#step-youtube"><b>Stuck on Google phone check</b><span>Three ways to try</span><i aria-hidden="true">→</i></a></li><li><a data-cursor="OPEN" href="/guides/claude/#step-daily"><b>Claude error or login issue</b><span>Error lookup table</span><i aria-hidden="true">→</i></a></li><li><a data-cursor="OPEN" href="/guides/vultr-v2rayn/#step-troubleshoot"><b>Node is slow or won’t connect</b><span>v2rayN troubleshooting</span><i aria-hidden="true">→</i></a></li></ul></div>
+        </div>
+      </div>
+      <div class="how-steps">
+        <div class="hstep on" data-step="0"><span class="mono">01 / 03</span><h3>Check the contents. Start at step one.</h3><p>Every guide opens with a complete contents list. Numbered steps and a highlighted sidebar show exactly where you are as you scroll.</p></div>
+        <div class="hstep" data-step="1"><span class="mono">02 / 03</span><h3>Screenshots keep their annotations.</h3><p>Boxes, numbers and arrows remain on the original images. Click a screenshot to enlarge it and see exactly where to click.</p></div>
+        <div class="hstep" data-step="2"><span class="mono">03 / 03</span><h3>Stuck? Jump to the fix.</h3><p>Card declined, no SMS code, Google asking for your phone again: pick what happened and go straight to the step that solves it.</p></div>
+      </div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="sec-head" style="padding-top:0">
+      <div><span class="mono" data-scramble>DETAILS</span><h2 data-split>Details that make a difference</h2></div>
+      <p class="fade">Try the controls below. Every example is interactive.</p>
+    </div>
+    <div class="bento">
+      <div class="tile fade"><span class="mono">COPY</span><h3>One click to copy</h3><div class="demo"><div class="copy-demo"><code>mzl open openmausbot</code><button type="button" id="copyDemo">Copy</button></div></div><small>Try it: copy a link to one of our guides.</small></div>
+      <div class="tile fade" style="--d:80ms"><span class="mono">SCROLL SPY</span><h3>Contents that track your progress</h3><div class="demo"><ul class="spy" id="spy"><span class="hl"></span><li class="on"><b>01</b>What it is, and why it matters</li><li><b>02</b>Do the math before "free"</li><li><b>03</b>Install: every method</li><li><b>04</b>Sign in to every engine</li><li><b>05</b>Your first bot</li></ul></div></div>
+      <div class="tile fade" style="--d:160ms"><span class="mono">ZOOM</span><h3>Click to enlarge</h3><div class="demo"><button class="zoom-demo" type="button" id="zoomDemo" aria-label="Example screenshot · Click to enlarge"><div class="zi"><div class="shot" style="inset:10px"><div class="bar"><i></i><i></i><i></i></div><div class="ln" style="width:55%"></div><div class="ln" style="width:75%"></div><div class="anno" style="left:10px;top:70px;width:60%;height:30px"></div><span class="anno-n" style="left:calc(60% + 14px);top:62px">1</span></div></div><span class="lab">Example screenshot · Click to enlarge</span></button></div><small>Numbered boxes and arrows stay on every screenshot.</small></div>
+      <div class="tile fade" style="--d:240ms"><span class="mono">MOBILE</span><h3>Easy to read on your phone</h3><div class="demo"><div class="phone"><div class="steps" id="phoneSteps"><span class="on">01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span></div><div class="pl" style="width:70%"></div><div class="pl" style="width:50%"></div><div class="pimg"></div><div class="pl" style="width:80%"></div><div class="pl" style="width:40%"></div></div></div><small>Step navigation becomes a horizontal bar at the top.</small></div>
+    </div>
+
+    <!-- READY -->
+    <div class="ready">
+      <span class="mono" data-scramble>READY</span>
+      <h2 data-split>Choose a guide. Start at step one.</h2>
+      <div class="row fade">
+        <a class="btn btn-primary mag" href="#guides">Browse All Guides<svg class="icon"><use href="#t-arrow"/></svg></a>
+        <a class="btn btn-ghost mag" href="/guides/more/" style="background:#fff">Learning Paths</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/"><svg class="logo-mark" aria-hidden="true"><use href="#logo"/></svg><span class="brand-name">MUZHILI</span></a><p class="footer-author">By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p><p>Follow each step with illustrated guidance. All text and images are hosted here; third-party services follow their own official terms and instructions.</p></div>
+<div class="footer-col"><p class="footer-h">Cards &amp; Accounts</p><a href="/guides/virtual-card/">Open a US Virtual Card</a><a href="/guides/smspool/">Get an International Phone Number</a><a href="/guides/saily-us-number/">Saily US Number</a><a href="/guides/claude-network/">Claude Fixed-IP Protection</a></div><div class="footer-col"><p class="footer-h">Claude &amp; Codex</p><a href="/guides/claude/">Get Started with Claude</a><a href="/guides/codex-switch/">Switch Codex Accounts</a><a href="/guides/claude-to-codex/">Move from Claude to Codex</a></div><div class="footer-col"><p class="footer-h">More Tools</p><a href="/guides/gemini-proxy/">Connect Gemini through the Official API</a><a href="/guides/grok-bot/">Install and Use Grok Bot</a><a href="/guides/openmausbot/">OpenMausBot in Practice</a><a href="/guides/rea/">REA in Practice</a><a href="/guides/craft-anything/">Craft Anything in Practice</a><a href="/guides/gemini-student-unlock/">Gemini Student Discount Access</a><a href="/guides/codex-dot-bot-team/">OpenMausBot Team from Your Phone</a><a href="/guides/chatgpt-plus-virtual-card/">ChatGPT Plus Subscription</a><a href="/guides/ju-zhong-hua/">Ju Zhong Hua Inbox App</a><a href="/guides/domain-email-feishu/">Feishu Domain Email</a><a href="/guides/yuanqi-ai-bid/">Yuanqi AI Bid Writing</a><a href="/guides/obsidian-orca/">Obsidian + Orca</a><a href="/guides/google-account-troubleshooting/">Google Account Troubleshooting</a><a href="/guides/google-account-appeal/">Google Account Appeal</a><a href="/guides/muse/">Sign Up for and Use Muse</a><a href="/guides/new-tools/">Recommended Tools</a><a href="/guides/more/">Learning Paths</a></div><div class="footer-col"><p class="footer-h">This Site</p><a href="/">Home</a><a href="/#guides">All Guides</a><a href="#top" data-top>Back to Top</a></div></div>
+<div class="wordmark" id="wordmark" aria-hidden="true">MUZHILI</div>
+<div class="footer-bar"><p>© 2026 MUZHILI · Illustrated Guides</p><p class="mono">BUILD 20261029-LX1</p><p>By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p></div></div></footer>
+
+<section class="next" id="next" aria-label="Next guide">
+  <div class="next-pin">
+    <p class="mono">NEXT UP · GUIDE 01</p>
+    <a class="next-title" href="/guides/virtual-card/">Open a US Virtual Card</a>
+    <div class="next-bar"><i id="nextBar"></i></div>
+    <div class="next-act"><a class="btn btn-primary mag" href="/guides/virtual-card/">Open this guide<svg class="icon"><use href="#t-arrow"/></svg></a><a class="btn btn-ghost mag" href="#guides">Back to all guides</a></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><div class="lb-stage" id="lbStage"></div><p class="lb-cap">Example screenshot</p><button class="lb-close" type="button" aria-label="Close enlarged image">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/i18n-selector-v1.js?v=3" defer></script>
+<script type="module" src="/assets/lusion/app.js?v=lx90"></script>
+<script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body>
+</html>

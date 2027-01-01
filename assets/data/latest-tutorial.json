@@ -1,0 +1,22 @@
+{
+  "slug": "claude-apple-giftcard",
+  "date": "2026-12-28",
+  "days": 30,
+  "thumb": "/assets/img/claude-apple-giftcard/cover/cover.webp",
+  "title": {
+    "en": "Activate Claude via US Apple ID & Gift Card (with Aegis)",
+    "zh-CN": "美区 Apple ID 与礼品卡开通 Claude：备用机充值与 Aegis 防泄漏"
+  },
+  "ui": {
+    "en": {
+      "label": "New tutorial",
+      "read": "Read it now",
+      "dismiss": "Dismiss"
+    },
+    "zh-CN": {
+      "label": "新教程",
+      "read": "立即阅读",
+      "dismiss": "关闭通知"
+    }
+  }
+}

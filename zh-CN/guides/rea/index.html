@@ -1,0 +1,302 @@
+<!doctype html><html lang="zh-CN"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REA 实战：让 AI agent 用证据说明软件如何工作 · 木智利</title><meta name="description" content="安装逆向工程工具 REA，在 Electron 应用中实际追踪一项功能，连接 Claude Code 或 Codex，并读懂分析证据。本指南使用 REA 6.7.0 在 Windows 上实测，带你从命令安装走到文件、行号和调用路径，同时说明能力边界；仅用于你拥有或获准检查的软件。"><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="REA 实战：让 AI agent 用证据说明软件如何工作 · 木智利"><meta property="og:description" content="安装逆向工程工具 REA，在 Electron 应用中实际追踪一项功能，连接 Claude Code 或 Codex，并读懂分析证据。本指南使用 REA 6.7.0 在 Windows 上实测，带你从命令安装走到文件、行号和调用路径，同时说明能力边界；仅用于你拥有或获准检查的软件。"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta name="author" content="小佛爷"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="木智利"><meta name="application-name" content="木智利">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/claude-isolation.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/rea/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/rea/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/rea/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/rea/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/zh-CN/" aria-label="木智利 首页"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a>
+<nav class="topnav" id="topnav"><a href="/zh-CN/">首页</a><a href="/zh-CN/guides/virtual-card/">虚拟卡教程</a><a href="/zh-CN/#guides">全部教程</a><a href="/zh-CN/guides/claude/">Claude</a><a href="/zh-CN/guides/more/">路线</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">语言</span><select id="site-language" aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>简体中文</option></select></label><span class="sys"><i></i>28 篇在线</span><a class="btn btn-primary btn-sm mag" href="/zh-CN/#guides">开始阅读</a><button class="menu-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide vultr-guide iso-guide omb-guide rea-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/zh-CN/">首页</a><span>/</span><a href="/zh-CN/#guides">全部教程</a><span>/</span><span>REA 实战</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>逆向工程 · 免费 · 本地运行</span><h1 data-scramble>问问一个应用，<br>它到底在做什么。</h1><p class="hero-desc">REA（Reverse Engineer Anything）让你的 AI agent 有工具可用，真正读懂软件：沿着应用中的某项功能追踪，用文件、行号和证据回答问题。这里带你从本页下载 REA，在安全的示例上完成一次实际追踪，连接 Claude Code 或 Codex，并弄清它能告诉你什么、还有哪些无法确定。仅用于你拥有或获准分析的软件。</p><div class="meta"><span class="author-chip">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></span><span><b>9</b> 步</span><span>所需文件都在本页</span><span>实测运行的真实输出</span><span>每步都有完成检查</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>FIG 18 · REA.TRACE</span><span class="live-dot">GUIDE</span></div><div class="cover" aria-hidden="true"><img src="/assets/img/rea/cover.svg?v=rea1" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div><div class="gf-bot"><span>你的 agent 提问 · REA 用证据回答</span><span>9 步</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section>
+<div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>目录</span><span class="side-count"><b class="cur">1</b> / 9</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-what" data-step="what"><span class="n">01</span><span class="t">REA 是什么</span></a></li>
+<li><a href="#step-rules" data-step="rules"><span class="n">02</span><span class="t">可以分析什么</span></a></li>
+<li><a href="#step-node" data-step="node"><span class="n">03</span><span class="t">检查 Node.js 版本</span></a></li>
+<li><a href="#step-install" data-step="install"><span class="n">04</span><span class="t">安装与第一条命令</span></a></li>
+<li><a href="#step-example" data-step="example"><span class="n">05</span><span class="t">第一次实际分析</span></a></li>
+<li><a href="#step-trace" data-step="trace"><span class="n">06</span><span class="t">追踪一项功能</span></a></li>
+<li><a href="#step-connect" data-step="connect"><span class="n">07</span><span class="t">连接 AI agent</span></a></li>
+<li><a href="#step-targets" data-step="targets"><span class="n">08</span><span class="t">其他目标与引擎</span></a></li>
+<li><a href="#step-maintain" data-step="maintain"><span class="n">09</span><span class="t">更新、移除与排错</span></a></li>
+</ol><a class="side-faq" href="#faq">常见问题</a><a class="side-faq" href="#limits">能力边界</a></div></aside><div class="steps">
+
+<div class="guide-intro prose"><p><b>一句话说明：</b>与其让 AI 猜测程序怎么工作，不如给它一个能读取程序的工具，让它报告找到了什么、在哪里找到，以及哪些仍然未知。</p>
+<div class="nt-pick n3"><div><b>免费使用</b><p>REA 不收费，也不需要 REA 账户；agent 的使用费仍按其提供商的通常方式计收。</p></div><div><b>在你的电脑上运行</b><p>REA 在本地分析目标。分析结果随后会交给你的 agent，因此模型提供商的数据政策仍然适用。</p></div><div><b>结论有证据</b><p>每项发现都带有来源位置，并说明是直接观察、推断得出，还是尚不确定。</p></div></div>
+<aside class="callout"><strong>这篇指南怎么写的</strong><p>依据 REA 6.7.0 的源码、文档，以及 2026-11-06 的实际运行结果编写：在 Windows 11 上，使用 Windows PowerShell 5.1、Node.js 24.14.0 和本页提供的文件。第 04 到 06 步、第 07 步的设置预览，以及第 08 步的 .NET 命令均已实际运行，展示的输出也是真实结果。本指南未在此版本上实际执行应用设置、SQLite 检查、Ghidra、Go 二进制文件分析，以及任何 macOS 和 Linux 命令；这些部分按 REA 文档编写。</p></aside></div>
+
+<section class="step" id="step-what" data-step="what"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 09</p><h2>它是什么：让 agent 用得上的逆向工程工具</h2></header><div class="step-body prose">
+<p class="lead"><b>REA</b> 既是命令行工具，也是 MCP 服务器（MCP 是 AI agent 连接外部工具的标准方式）。你的 agent 向 REA 询问本地目标，REA 检查目标，agent 再根据发现解释行为，或编写并测试实现。</p>
+<h3>为什么不直接问 AI？</h3>
+<p>AI 独自面对打包好的应用时，看到的是一堆文件。REA 会先整理出入口、模块、路由和进程间的联系。因此，“这个按钮最后调用到哪里？”这样的问题，能得到一串实际的源码位置；REA 无法确认的部分会标为未知，不会自行补全。</p>
+<h3>它能读取什么</h3>
+<ul><li><b>无需额外安装：</b>JavaScript 和 Electron 应用、.NET 程序集、Go 和 Rust 构建元数据、SQLite 数据库、Godot PCK 归档、Unity IL2CPP 元数据、Flutter 构建信息。</li>
+<li><b>配合免费或付费引擎：</b>通过 Ghidra、Hopper 或 IDA 分析原生程序（第 08 步）。</li>
+<li><b>配合其他工具：</b>Android 应用、网站、网络抓包、固件等。完整列表见下载文件夹内的 README（第 02 步）。</li></ul>
+<h3>它不是什么</h3>
+<ul><li><b>不能神奇地还原源码。</b>原生程序分析返回伪代码和汇编；JavaScript 分析还原模块及其关系。重建可用程序仍是 agent 的工作，而且必须测试。</li>
+<li><b>不是 AI 模型。</b>REA 没有自带模型，可以单独在终端中使用，也可以连接你选择的 agent。</li>
+<li><b>不是破解工具。</b>见下一步。</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你能用一句话说明 REA 为 AI agent 增加了什么。</li><li>你知道想分析哪类软件，以及它是否需要额外引擎。</li></ul></div></div></section>
+<section class="step" id="step-rules" data-step="rules"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 09</p><h2>开始前：哪些软件可以分析</h2></header><div class="step-body prose">
+<p class="lead">逆向工程在许多用途下合法，在另一些用途下受限。这取决于你所在地区和软件许可证；手里有一个文件，并不意味着你有权分析它。</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>REA 面向的用途</th><th>REA 不支持的用途</th></tr></thead><tbody>
+<tr><td>调试或审计你拥有或获准检查的软件</td><td>绕过 DRM、许可证检查、反作弊或其他保护措施</td></tr>
+<tr><td>安全研究、漏洞研究和协调披露</td><td>制作游戏外挂或篡改在线服务</td></tr>
+<tr><td>恶意软件分析和安全事件分析</td><td>绕过未经授权测试的登录、机器人防护或访问控制</td></tr>
+<tr><td>CTF 和教学</td><td>复制专有软件，或复刻其受保护的代码和素材</td></tr>
+<tr><td>互操作性和软件保存</td><td>规避 AI 提供商的使用政策，或转售、共享 AI 账户</td></tr>
+</tbody></table></div>
+<p>这份列表来自 REA 自己的免责声明，即下方可下载文件夹中的 <code>DISCLAIMER.md</code> 文件。你需要为运行的命令和交给 agent 的任务负责。本指南不构成法律建议，本站也不会协助右栏中的用途。</p>
+<aside class="callout"><strong>本指南采用的安全做法</strong><p>先用第 05 步的示例练习，再分析自己写的代码。只有具备相应权利或得到许可，才转向其他目标。</p></aside>
+<h3>本指南用到的文件</h3>
+<p>需要的文件都在本页，不必前往其他网站获取 REA：</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>文件</th><th>内容</th><th>使用位置</th></tr></thead><tbody>
+<tr><td><code>rea-agents-6.7.0.tgz</code></td><td>可直接安装的 REA 程序（6 MB）</td><td>第 04 步</td></tr>
+<tr><td><code>notes-example.zip</code></td><td>用于练习的小型应用（2 KB）</td><td>第 05 步</td></tr>
+<tr><td><code>rea-6.7.0-folder.zip</code></td><td>REA 文件夹第 1 部分：源码、文档、许可证和免责声明（17 MB）</td><td>可选，见下方</td></tr>
+<tr><td><code>rea-6.7.0-git.zip</code></td><td>REA 文件夹第 2 部分：隐藏的 <code>.git</code> 文件夹（15 MB）</td><td>可选，见下方</td></tr>
+</tbody></table></div>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn btn-primary" style="height:auto;min-height:40px;padding:8px 18px;white-space:normal" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/rea-6.7.0-folder.zip" download>下载 REA 文件夹第 1 部分（17 MB）</a><code>rea-6.7.0-folder.zip</code></p>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn btn-primary" style="height:auto;min-height:40px;padding:8px 18px;white-space:normal" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/rea-6.7.0-git.zip" download>下载 REA 文件夹第 2 部分（15 MB）</a><code>rea-6.7.0-git.zip</code></p>
+<p>这个文件夹解压后有 75 MB，所以分成两部分下载。第 1 部分包含所有可见文件，如果只想阅读，下载它就够了。第 2 部分补上隐藏的 <code>.git</code> 文件夹，里面是 6.7.0 版本的 Git 数据，只有一次提交，不是项目的完整历史，也不含本地日志文件夹。想要完整的文件夹，就把两个压缩包解压到同一个位置，它们会合并成一个 <code>rea-6.7.0</code> 文件夹。</p>
+<p>跟随本指南操作不需要这个文件夹。它供你阅读，不用于安装 REA：我们在 Windows 电脑上从源码构建时未能完成，因为 REA 的 Windows 部分只能在 Linux 上构建。请使用第 04 步的程序文件。</p>
+<aside class="callout"><strong>这些是未经修改的副本，并非官方分发</strong><p>REA 是独立的项目，本站不属于该项目。这些文件是未经修改的 REA 6.7.0（提交 <code>4668cea</code>），其中的原始声明文件都保留在内。项目提醒：名称相似或照搬了 README，都不代表下载来源是官方，请自行判断是否使用这份副本。下方校验值只能确认文件在传输中没有损坏。</p></aside>
+<pre data-copy-label="SHA-256 校验值"><code>rea-agents-6.7.0.tgz   20958a66dba1a011e50a486beb9463a343128ed368c984f94065362c13f51f90
+notes-example.zip      3b567ca6c614a81aedde27adc0cfc32f163a966dccf107e53e1f16febc5efcee
+rea-6.7.0-folder.zip   90396f3ef2cc06b9a478a015c0d78b13611a1d0b0d5ba3da3b502a115258475a
+rea-6.7.0-git.zip      584ac15f13af64920d456395252f926f0a19aeff0f892617445545776c63f355</code></pre>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你已经选好一个有权分析的初始目标。</li><li>你知道文件的来源，以及自己需要哪些文件。</li></ul></div></div></section>
+<section class="step" id="step-node" data-step="node"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 09</p><h2>先检查 Node.js：这是最容易卡住的一步</h2></header><div class="step-body prose">
+<p class="lead">REA 运行在 Node.js 上，只接受特定版本，所以先查版本，再做其他事。</p>
+<pre data-copy-label="检查版本"><code>node --version
+npm --version</code></pre>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>REA 6.7.0 接受的版本</th><th>最低版本</th></tr></thead><tbody>
+<tr><td>Node.js 22</td><td>22.19.0</td></tr><tr><td>Node.js 24</td><td>24.11.0</td></tr><tr><td>Node.js 26 及以上</td><td>26.0.0</td></tr>
+</tbody></table></div>
+<p>如果版本太旧，从 Node.js 网站安装当前的 LTS 版，然后重新打开终端窗口。若使用 nvm 等版本管理器，就通过它安装并切换到符合要求的版本。</p>
+<aside class="callout"><strong>我们的测试环境</strong><p>本指南的运行环境是 Node.js 24.14.0，<code>rea doctor</code> 的 Node.js 检查结果为健康。唯一的例外是 REA 的 SQLite 检查，它需要更新的 Node.js（第 08 步）。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>node --version</code> 输出的版本符合上表要求。Node.js 23 和 25 不受支持。</li><li><code>npm --version</code> 能输出版本号。</li></ul></div></div></section>
+<section class="step" id="step-install" data-step="install"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 09</p><h2>安装 REA，运行第一条命令</h2></header><div class="step-body prose">
+<p class="lead">REA 以一个程序文件提供。从本页下载后，用 npm（随 Node.js 一起安装）安装，再运行第一条命令。</p>
+<h3>1. 下载程序文件</h3>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn btn-primary" style="height:auto;min-height:40px;padding:8px 18px;white-space:normal" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/rea-agents-6.7.0.tgz" download>下载 REA 6.7.0（6 MB）</a><code>rea-agents-6.7.0.tgz</code></p>
+<p>下方命令假定文件在“下载”文件夹中。如果浏览器保存到了别处，请修改路径。</p>
+<h3>2. 检查文件是否完整（可选）</h3>
+<p>Windows PowerShell：</p>
+<pre data-copy-label="检查文件（PowerShell）"><code>Get-FileHash "$HOME\Downloads\rea-agents-6.7.0.tgz" -Algorithm SHA256</code></pre>
+<p>macOS 或 Linux：</p>
+<pre data-copy-label="检查文件（macOS / Linux）"><code>shasum -a 256 ~/Downloads/rea-agents-6.7.0.tgz</code></pre>
+<p>结果应与第 02 步校验值的第一行一致。Windows 会用大写字母显示，不影响比对。</p>
+<h3>3. 安装</h3>
+<p>Windows PowerShell：</p>
+<pre data-copy-label="安装 REA 并查看命令（PowerShell）"><code>npm install --global "$HOME\Downloads\rea-agents-6.7.0.tgz"
+rea --version
+rea --help</code></pre>
+<p>macOS 或 Linux：</p>
+<pre data-copy-label="安装 REA 并查看命令（macOS / Linux）"><code>npm install --global ~/Downloads/rea-agents-6.7.0.tgz
+rea --version
+rea --help</code></pre>
+<aside class="callout"><strong>安装仍需要联网</strong><p>下载的文件是 REA 本身，npm 还需要下载它依赖的包。实测耗时不到 2 分钟，共 174 个包，占用 277 MB 磁盘空间。如果需要 HTTP 代理，按 npm 的通常方式设置即可。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>rea --version</code> 输出 <code>6.7.0</code>。</li><li><code>rea --help</code> 列出了 <code>analyze-javascript-application</code>、<code>doctor</code> 等命令。</li></ul></div></div></section>
+<section class="step" id="step-example" data-step="example"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 09</p><h2>第一次实际分析：安全的 Electron 示例</h2></header><div class="step-body prose">
+<p class="lead">REA 项目包含一个专门用于练习的小型笔记应用。它只有六个小文件，你不需要安装 Electron，因为 REA 只读取代码，不运行它。</p>
+<p>在这个应用中，点击 <b>Export notes（导出笔记）</b>会调用页面中的 API，进入主进程，再写出 CSV。整个路径经过多个文件，正是手工追踪时容易费力的地方。</p>
+<h3>1. 下载示例</h3>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn btn-primary" style="height:auto;min-height:40px;padding:8px 18px;white-space:normal" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/notes-example.zip" download>下载练习应用（2 KB）</a><code>notes-example.zip</code></p>
+<p>然后解压到一个练习文件夹中。</p>
+<p>Windows PowerShell：</p>
+<pre data-copy-label="解压示例（PowerShell）"><code>$lab = "$HOME\rea-lab"
+New-Item -ItemType Directory -Force $lab | Out-Null
+Set-Location $lab
+Expand-Archive "$HOME\Downloads\notes-example.zip" -DestinationPath . -Force
+Get-ChildItem notes-example -Name</code></pre>
+<p>macOS 或 Linux：</p>
+<pre data-copy-label="解压示例（macOS / Linux）"><code>mkdir -p ~/rea-lab &amp;&amp; cd ~/rea-lab
+unzip -o ~/Downloads/notes-example.zip
+ls notes-example</code></pre>
+<p>你应该能看到 <code>csv.js</code>、<code>index.html</code>、<code>main.js</code>、<code>package.json</code>、<code>preload.js</code> 和 <code>renderer.js</code>。</p>
+<h3>2. 分析并保存结果</h3>
+<p>Windows PowerShell：</p>
+<pre data-copy-label="分析并保存（PowerShell）"><code>cmd /c "rea analyze-javascript-application ""$lab\notes-example"" --json &gt; app-evidence.json 2&gt;nul"
+(Get-Item app-evidence.json).Length</code></pre>
+<p>macOS 或 Linux：</p>
+<pre data-copy-label="分析并保存（macOS / Linux）"><code>rea analyze-javascript-application "$PWD/notes-example" --json &gt; app-evidence.json 2&gt;/dev/null
+ls -l app-evidence.json</code></pre>
+<p>实测约耗时 5 秒，生成的文件约 410 KB。</p>
+<aside class="callout"><strong>Windows 易错点：这里不要用 PowerShell 的 <code>&gt;</code></strong><p>在 Windows PowerShell 5.1 中，<code>&gt;</code> 会对保存的内容重新编码。默认写成 UTF-16，REA 会拒绝读取并报错 <code>JSON input is not valid UTF-8</code>。如果你的 PowerShell 设置为保存成 UTF-8，报错则是 <code>JSON input begins with a UTF-8 byte-order mark</code>。因此上面的命令通过 <code>cmd /c</code> 保存，保持字节不变。这两种错误我们都实际复现过。</p></aside>
+<h3>3. 读取精简视图，不必打开整个文件</h3>
+<p>完整结果是供工具使用的。真实应用的结果可能非常大：REA 文档提到，Obsidian 的结果有 334 MB，但摘要只有约 10 KB。因此，只读取需要的部分。下面这条命令会打印应用进程间消息的摘要，在所有系统上都一样：</p>
+<pre data-copy-label="查看 IPC 摘要"><code>node -p 'JSON.parse(require(`fs`).readFileSync(`app-evidence.json`,`utf8`)).normalized_result.summary.ipc'</code></pre>
+<p>我们运行得到的真实输出：</p>
+<pre data-copy-label="真实输出"><code>{
+  operations: 2,
+  literal_channels: 1,
+  dynamic_channel_operations: 0,
+  renderer_transmissions: 1,
+  renderer_listeners: 0,
+  main_handlers: 1,
+  paired_renderer_transmissions: 1,
+  ambiguous_renderer_transmissions: 0,
+  unpaired_literal_renderer_transmissions: 0
+}</code></pre>
+<h3>这些结果是什么意思</h3>
+<ul><li><b>IPC</b> 是 Electron 页面和主进程通过有名称的通道相互传递消息的方式。</li>
+<li><code>literal_channels: 1</code>：有一个通道，名称直接写在代码中。</li>
+<li><code>main_handlers: 1</code>：主进程中有一个监听处理函数。</li>
+<li><code>paired_renderer_transmissions: 1</code>：REA 把页面的调用对应到了这个处理函数。</li>
+<li><code>ambiguous_renderer_transmissions: 0</code>：没有需要在多个处理函数之间猜测的情况。</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>app-evidence.json</code> 已生成，大小为几百 KB。</li><li>摘要中出现了 <code>literal_channels: 1</code> 和 <code>paired_renderer_transmissions: 1</code>。</li></ul></div></div></section>
+<section class="step" id="step-trace" data-step="trace"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 09</p><h2>从头到尾，追踪一项功能</h2></header><div class="step-body prose">
+<p class="lead">摘要告诉你有哪些东西。追踪则回答真正的问题：从一个你知道的名称出发，都能连到哪里？</p>
+<p>这个起点叫作<b>种子（seed）</b>。这里使用通道名 <code>notes:export</code>。在你自己的项目中，它也可以是一段界面文字、一个 API 名称或一条路由。</p>
+<h3>1. 保存两个小辅助脚本</h3>
+<p>将下面的内容保存为 <code>rea-lab</code> 文件夹中的 <code>make-trace.mjs</code>。它把已保存的分析结果和种子合并到一个输入文件中：</p>
+<pre data-copy-label="make-trace.mjs 脚本"><code>import { readFileSync, writeFileSync } from "node:fs";
+const application = JSON.parse(readFileSync("app-evidence.json", "utf8"));
+writeFileSync("trace-input.json", JSON.stringify({
+  application,
+  seed: { kind: "string", value: process.argv[2] },
+  direction: "both",
+}));</code></pre>
+<p>将下面的内容保存为同一文件夹中的 <code>show-trace.mjs</code>，用于输出精简结果：</p>
+<pre data-copy-label="show-trace.mjs 脚本"><code>import { readFileSync } from "node:fs";
+const trace = JSON.parse(readFileSync("trace.json", "utf8")).normalized_result;
+console.log(trace.summary);
+const wanted = ["context-bridge-api", "electron-preload", "ipc-channel", "ipc-handler", "electron-main"];
+for (const node of trace.graph.nodes.filter((n) =&gt; wanted.includes(n.kind))) {
+  const seen = node.observations?.[0];
+  const at = seen?.evidence?.location?.value;
+  console.log(node.kind.padEnd(20), (seen?.label ?? "").padEnd(14), at?.start ? `${at.source}:${at.start.line}` : at?.source ?? "");
+}</code></pre>
+<aside class="callout"><strong>如何保存文件</strong><p>使用任意纯文本编辑器即可。如果从 PowerShell 保存，使用 <code>Set-Content -Encoding ascii</code>，避免添加字节顺序标记。</p></aside>
+<h3>2. 运行追踪</h3>
+<p>Windows PowerShell：</p>
+<pre data-copy-label="运行追踪（PowerShell）"><code>node make-trace.mjs "notes:export"
+cmd /c "rea trace-application-feature .\trace-input.json --json &gt; trace.json 2&gt;nul"
+node show-trace.mjs</code></pre>
+<p>macOS 或 Linux：</p>
+<pre data-copy-label="运行追踪（macOS / Linux）"><code>node make-trace.mjs "notes:export"
+rea trace-application-feature ./trace-input.json --json &gt; trace.json 2&gt;/dev/null
+node show-trace.mjs</code></pre>
+<p>我们运行得到的摘要：</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>字段</th><th>值</th><th>含义</th></tr></thead><tbody>
+<tr><td><code>matched_seeds</code></td><td>5</td><td>找到名称 <code>notes:export</code> 的位置</td></tr>
+<tr><td><code>traced_nodes</code> / <code>traced_edges</code></td><td>32 / 45</td><td>追踪到的项目及它们之间的联系</td></tr>
+<tr><td><code>observed_facts</code></td><td>31</td><td>直接从代码读取的事实</td></tr>
+<tr><td><code>inferred_facts</code></td><td>48</td><td>根据上述事实推断出的内容，可视为有力线索</td></tr>
+<tr><td><code>unknown_facts</code></td><td>0</td><td>在这个小应用中，没有留下未确定的项</td></tr>
+</tbody></table></div>
+<p>摘要下方，脚本会列出调用链中的各个部分：</p>
+<pre data-copy-label="真实输出"><code>ipc-handler          notes:export   main.js:8
+electron-main        main.js
+context-bridge-api   notes          preload.js:3
+electron-preload     preload.js     main.js:15
+ipc-channel          notes:export   preload.js:4</code></pre>
+<p>这里依次是 <code>main.js</code> 第 8 行的处理函数、暴露给页面的 API（<code>notes</code>，位于 <code>preload.js</code> 第 3 行）、由 <code>main.js</code> 加载的预加载脚本，以及 <code>preload.js</code> 第 4 行使用的通道。打开 <code>main.js</code>，跳到第 8 行，就能看到写出 <code>notes.csv</code> 的代码。要养成的习惯是：<b>让追踪指出位置，再亲自读取那里的代码。</b></p>
+<h3>如果追踪什么也没找到</h3>
+<p>我们还试过一个不存在的名称：返回 <code>matched_seeds: 0</code>，没有报错。零只表示没有匹配到这段确切文字，并不能证明功能不存在。运行时拼接的名称可能无法被静态分析发现，可以换一个种子再试。</p>
+<aside class="callout"><strong>留意每份结果中的限定说明</strong><p>REA 自己的追踪说明写道，它“报告的是图中的关系，并不能证明代码已执行，也不能证明某项功能在所有状态下都可达”。要知道实际运行了什么，需要对你有权运行的软件进行运行时捕获。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>show-trace.mjs</code> 输出了 <code>matched_seeds: 5</code>。</li><li>你已打开 <code>main.js</code>，在报告的行号找到处理函数。</li><li>你能说明直接观察的事实与推断出的事实有什么区别。</li></ul></div></div></section>
+<section class="step" id="step-connect" data-step="connect"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 09</p><h2>连接你的 AI agent</h2></header><div class="step-body prose">
+<p class="lead">到这里为止，都不需要 agent。连接后才更能发挥 REA 的价值：agent 决定调用哪些工具、沿着线索继续追查，并用普通人能懂的话解释发现。</p>
+<p>设置支持 Claude Code、Claude Desktop、Codex、Cursor、Gemini CLI、Windsurf、VS Code、Copilot CLI、OpenCode、Grok Build 等许多客户端。任何支持本地 MCP 服务器的 agent 也可以手动注册。</p>
+<h3>1. 先预览：不会修改任何内容</h3>
+<p>这里使用 Claude Code。Codex 使用 <code>--client codex</code>，Cursor 使用 <code>--client cursor</code>。</p>
+<pre data-copy-label="预览修改计划"><code>rea setup --client claude_code --dry-run</code></pre>
+<p>在我们的电脑上，预览以 <code>planned</code> 状态结束，只列出两项操作：向 Claude Code 的配置文件添加 REA 注册信息并保留 <code>.rea.backup</code> 备份，以及在 Claude Code 的技能文件夹安装 REA 技能（工作流程说明）。</p>
+<h3>2. 应用设置</h3>
+<p>先退出 agent；尤其是 Claude Desktop，可能把内存中的配置写回文件，覆盖本次修改。然后运行设置命令，阅读计划并批准：</p>
+<pre data-copy-label="连接 Claude Code"><code>rea setup --client claude_code</code></pre>
+<p>喜欢菜单操作？下面的命令会显示支持的 agent，供你选择。REA 检测到的 agent 不会自动勾选，除非它们已经注册过 REA：</p>
+<pre data-copy-label="通过菜单选择"><code>rea setup</code></pre>
+<p>拒绝或按 Ctrl-C 不会修改任何内容。批准后，重新启动最终提示中列出的每个 agent。</p>
+<h3>3. 检查连接</h3>
+<pre data-copy-label="检查连接"><code>rea doctor --client claude_code --skill --json</code></pre>
+<p>查看输出开头是否有 <code>"healthy": true</code>。<code>environment_healthy</code> 检查的是整台电脑，即使它为 false，你的 agent 仍可能正常工作。设置之前，注册检查会失败，这是正常现象。该命令只读取信息，不作修改。</p>
+<h3>4. 提出第一个问题</h3>
+<p>使用文件夹的完整路径，并换成你自己的路径：</p>
+<pre data-copy-label="第一个提示词"><code>使用 REA 分析 C:\Users\me\rea-lab\notes-example 中的应用，
+告诉我点击“Export notes”（导出笔记）后发生了什么。CSV 在哪里创建？
+逐段列出调用路径，注明每一段对应的文件和行号，
+并区分哪些是直接观察到的，哪些是推断得出的。</code></pre>
+<p>然后试试你自己的项目：</p>
+<pre data-copy-label="分析自己代码的提示词"><code>这个应用是我写的，我有权分析它：C:\path\to\my-app
+使用 REA 梳理它的入口，再追踪“Settings”（设置）界面如何保存数据。
+不要运行应用。为每项结论提供证据，并列出仍然未知的部分。</code></pre>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>预览中只有你预期的修改。</li><li>agent 的就绪检查报告为 healthy。</li><li>agent 使用 REA 回答了第一个问题，并给出文件和行号。</li></ul></div></div></section>
+<section class="step" id="step-targets" data-step="targets"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 09</p><h2>不止 JavaScript：其他目标与分析引擎</h2></header><div class="step-body prose">
+<p class="lead">根据文件的实际类型选择流程，不要只看 <code>.exe</code> 或 <code>.dll</code> 扩展名。.NET 程序和原生程序都可能是 <code>.exe</code> 文件，但需要不同的工具。</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>目标</th><th>能得到什么</th><th>需要什么</th><th>本指南是否实测</th></tr></thead><tbody>
+<tr><td>JavaScript / Electron</td><td>模块、导入、路由、IPC、原生扩展关联</td><td>只需 Node.js</td><td>是</td></tr>
+<tr><td>.NET 程序集</td><td>元数据、成员、CIL 指令</td><td>无需额外工具（从不加载或运行程序集）</td><td>是</td></tr>
+<tr><td>SQLite 数据库</td><td>表、列、索引、示例行</td><td>Node.js 24.15+ 或 26+</td><td>否：在我们的 Node.js 24.14.0 上停止</td></tr>
+<tr><td>Go 二进制文件</td><td>编译器版本、模块、构建设置</td><td>无需额外工具</td><td>否</td></tr>
+<tr><td>原生程序</td><td>伪代码、汇编、字符串、符号、调用</td><td>Ghidra、Hopper 或 IDA</td><td>否</td></tr>
+<tr><td>Android APK</td><td>清单、类、反编译的方法</td><td>无界面的 JADX 和完整 JDK</td><td>否</td></tr>
+<tr><td>网站</td><td>页面结构、脚本、观察到的网络活动</td><td>Chrome 系浏览器</td><td>否</td></tr>
+</tbody></table></div>
+<p>以下示例需换成你自己的文件：</p>
+<pre data-copy-label=".NET、SQLite 和 Go"><code>rea inspect-managed-artifact "C:\path\to\YourLibrary.dll" --json
+rea inspect-sqlite-database "C:\path\to\your.db" --table notes --row-limit 20 --json
+rea inspect-go-binary "C:\path\to\your-program.exe" --json</code></pre>
+<p>实测 .NET 命令立即返回了结果。SQLite 命令以 <code>capability_unavailable</code> 停止，因为我们使用的 Node.js 24.14.0 低于表中要求的版本。</p>
+<h3>原生程序：选择一个引擎</h3>
+<ul><li><b>Ghidra：</b>REA 使用你已经安装的 12.1.x 版，并需要 64 位完整 JDK 21 或更新版本。REA 不会安装 Ghidra 或 Java。<b>Windows 支持仍是实验性的，而且仅可读取。</b></li>
+<li><b>Hopper：</b>在支持的系统上，设置流程可在单独批准后安装它，但 Windows 不支持。</li>
+<li><b>IDA：</b>使用你已有的安装和许可证。</li></ul>
+<p>Windows 上的 Ghidra：先解压 Ghidra 并安装 JDK，再执行以下命令（将路径改为自己的）：</p>
+<pre data-copy-label="指定 Ghidra 的位置"><code>$env:GHIDRA_INSTALL_DIR = "C:\tools\ghidra_12.1.4_PUBLIC"
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
+rea doctor --provider ghidra --json</code></pre>
+<p>不分析原生代码，就可以跳过这些设置。没有引擎时，doctor 会报告 <code>GHIDRA_INSTALL_DIR is not set</code>，但 JavaScript 和 .NET 的静态分析仍可使用。</p>
+<h3>读取和运行是两回事</h3>
+<p>静态检查只读取文件，不运行它们。<b>运行时捕获会以你的用户权限运行目标或与目标交互</b>，可能更改文件、账户和设备。有权检查文件，不代表你也有权运行它或操作在线服务。</p>
+<aside class="callout"><strong>不可信的文件放进沙箱</strong><p>在虚拟机或独立服务器上分析可疑文件，不要在主力电脑上进行。我们的<a href="/zh-CN/guides/claude-isolation/">隔离指南</a>介绍了搭建方法。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你知道目标属于表中的哪一类。</li><li>你知道是否需要引擎，以及需要哪个引擎。</li><li>你知道所选流程是只读取目标，还是也会运行目标。</li></ul></div></div></section>
+<section class="step" id="step-maintain" data-step="maintain"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 09</p><h2>更新、移除和排查问题</h2></header><div class="step-body prose">
+<h3>更新</h3>
+<aside class="callout"><strong>更新前先检查 Node.js</strong><p>这条命令会用最新发布替换 REA 6.7.0，而不是安装本站副本。本次未执行。2026-11-15 的最新发布为 6.9.0，支持的 Node.js 版本范围是 ^22.23.4 || ^24.22.1 || >=26.12.1，请先将 Node.js 更新到其中一个范围内。本教程步骤按 6.7.0 编写，新版界面或流程可能不同。</p></aside>
+<pre data-copy-label="更新 REA"><code>rea update</code></pre>
+<p>要刷新 agent 的注册和技能，运行更新后输出的设置命令。</p>
+<h3>移除</h3>
+<pre data-copy-label="移除 REA"><code>rea uninstall
+rea uninstall --purge-data
+npm uninstall --global rea-agents</code></pre>
+<ul><li><code>rea uninstall</code> 移除 REA 的 agent 注册和受其管理的技能，保留 Node.js、Hopper、保存的分析结果、捕获内容、其他技能和其他 MCP 服务器。</li>
+<li><code>--purge-data</code> 还会移除 <code>~/.rea</code> 中的 REA 缓存和状态。两条命令选其一，不要都运行。</li>
+<li>再用 <code>npm uninstall --global rea-agents</code> 移除命令本身。</li></ul>
+<h3>排查问题</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>看到的现象</th><th>原因</th><th>处理办法</th></tr></thead><tbody>
+<tr><td><code>JSON input is not valid UTF-8</code> / <code>JSON input begins with a UTF-8 byte-order mark</code></td><td>文件通过 PowerShell 的 <code>&gt;</code> 保存</td><td>按第 05 步通过 <code>cmd /c</code> 保存</td></tr>
+<tr><td>安装时出现 <code>npm error code ENOENT</code></td><td>指定路径下没有程序文件</td><td>使用浏览器实际保存文件的文件夹（第 04 步）</td></tr>
+<tr><td>doctor 报告 Node.js 问题，或设置返回 <code>needs_human</code></td><td>Node.js 版本太旧</td><td>按第 03 步处理，再打开新终端</td></tr>
+<tr><td>检查 SQLite 文件时出现 <code>capability_unavailable</code></td><td>Node.js 版本低于 24.15</td><td>更新 Node.js（第 08 步）</td></tr>
+<tr><td><code>matched_seeds: 0</code></td><td>文字未匹配，或名称在运行时生成</td><td>换一个种子（第 06 步）</td></tr>
+<tr><td>agent 看不到 REA</td><td>未重启，或注册信息被覆盖</td><td>完全退出 agent，重新设置，再执行第 07 步的检查</td></tr>
+<tr><td><code>GHIDRA_INSTALL_DIR is not set</code></td><td>没有配置原生分析引擎</td><td>不分析原生代码就可以忽略（第 08 步）</td></tr>
+<tr><td>输出特别大</td><td>打印了完整结果</td><td>保存到文件，再读取其中一部分（第 05 步）</td></tr>
+</tbody></table></div>
+<p>遇到 bug？较新的版本可能已经修复。如果向 REA 项目报告问题，请附上 REA 版本、目标类型、操作步骤和错误输出，提交前先删掉隐私信息。</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你知道如何更新和移除 REA。</li><li>你已读过下方的能力边界。</li></ul></div></div></section>
+
+<div class="guide-outro prose"><section class="iso-limits" id="limits"><p class="hud"><i class="pulse"></i>LIMITS</p><h2>能力边界：它不能告诉你什么</h2>
+<ul><li><b>静态追踪不能证明代码执行过。</b>它报告的是代码之间的关系，不能证明某条路径实际运行过，也不能证明它在所有状态下都可达。</li><li><b>运行时生成的名称可能无法解析。</b>计算生成的通道名、存在歧义的处理函数，都可能仍然未知。</li><li><b>结果为空不能证明目标不存在。</b>请检查结果中报告的覆盖范围和限制。</li><li><b>REA 提取的是证据，不是完成的源码。</b>agent 根据这些证据重建的内容，都必须经过测试。</li><li><b>本地分析不代表数据不会离开电脑。</b>结果会交给 agent，模型提供商会按自己的政策处理这些数据。</li><li><b>不同系统的功能有差异。</b>Ghidra 的 Windows 支持是实验性的、仅可读取；Hopper 无法安装到 Windows，部分流程仅支持 Linux 或 macOS。</li><li><b>REA 更新很快。</b>本指南固定使用 6.7.0，更新的版本需要更新的 Node.js。因此应以 <code>rea --help</code>、<code>rea doctor</code> 和下载文件夹内的文档为准，包括本篇在内的教程都只能作为参考。</li><li><b>本指南没有运行所有操作。</b>应用设置、SQLite 检查、Ghidra、Go 二进制文件分析、<code>rea update</code>，以及 macOS 和 Linux 命令，均按 REA 文档编写。</li></ul></section></div>
+
+<section class="faq" id="faq"><p class="eyebrow">常见问题</p><h2>最常问的五个问题</h2><div class="faq-list">
+<details class="faq-item"><summary>需要付费吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>REA 本身免费。agent 仍消耗你的套餐额度或按 API 计费，深入调查可能用掉不少额度。Ghidra 免费；Hopper 和 IDA 各有自己的许可证。</p></div></details>
+<details class="faq-item"><summary>需要 Ghidra、Hopper 或 IDA 吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>只有深入分析原生程序才需要。JavaScript、Electron 和 .NET 检查无需引擎，第 08 步列出的其他内置格式也一样。</p></div></details>
+<details class="faq-item"><summary>REA 会上传我的应用吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>REA 在本地分析目标，但 agent 会收到结果，模型提供商也有自己的数据政策。涉及敏感内容时，请检查该政策，并限制让 agent 读取的范围。</p></div></details>
+<details class="faq-item"><summary>会未经询问就修改 agent 设置吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>不会。设置流程会显示确切路径和修改内容，等待你批准；<code>--dry-run</code> 只输出计划，并且修改配置时会保留备份。拒绝就不会修改。<code>rea doctor</code> 只读取信息。</p></div></details>
+<details class="faq-item"><summary>能用它破解程序或制作游戏外挂吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>不能。REA 项目不支持绕过 DRM、许可证检查、反作弊或制作外挂，本站也不支持。逆向工程还可能受法律或许可证限制，所以请先确认你有权检查目标。</p></div></details>
+</div></section>
+<nav class="pager"><a href="/zh-CN/guides/claude-isolation/"><small>相关教程</small><strong>隔离运行 Claude：本地虚拟机或云服务器</strong></a><a class="next" href="/zh-CN/#guides"><small>返回</small><strong>全部教程</strong></a></nav></div></div></main>
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/zh-CN/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a><p class="footer-author">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p><p>按图走完每一步。所有图文均在本站托管，第三方服务以其官方说明为准。</p></div>
+<div class="footer-col"><p class="footer-h">开卡与账号</p><a href="/zh-CN/guides/virtual-card/">美国虚拟卡开卡</a><a href="/zh-CN/guides/smspool/">购买海外手机号</a><a href="/zh-CN/guides/claude-network/">Claude 固定 IP 保护</a></div><div class="footer-col"><p class="footer-h">Claude 与 Codex</p><a href="/zh-CN/guides/claude/">Claude 使用</a><a href="/zh-CN/guides/codex-switch/">Codex 账号切换</a><a href="/zh-CN/guides/claude-to-codex/">Claude 迁移到 Codex</a></div><div class="footer-col"><p class="footer-h">更多工具</p><a href="/zh-CN/guides/gemini-proxy/">通过官方 API 连接 Gemini</a><a href="/zh-CN/guides/grok-bot/">Grok Bot 安装使用</a><a href="/zh-CN/guides/muse/">Muse 注册使用</a><a href="/zh-CN/guides/new-tools/">工具推荐</a><a href="/zh-CN/guides/more/">学习路线</a></div><div class="footer-col"><p class="footer-h">本站</p><a href="/zh-CN/">首页</a><a href="/zh-CN/#guides">全部教程</a><a href="#">回到顶部</a></div></div>
+<div class="wordmark" aria-hidden="true">木智利</div>
+<div class="footer-bar"><p>© 2026 木智利 · 图文教程</p><p class="mono-s">BUILD 20261027v3a</p><p>作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="关闭大图">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/zh-CN/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/zh-CN/fx.js?v=paper6" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

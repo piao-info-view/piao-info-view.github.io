@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#2c2e2f" stroke-opacity=".04"/></pattern></defs><rect width="1200" height="900" fill="#eef0f1"/><rect width="1200" height="900" fill="url(#g)"/>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#30888f" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 9"><path d="M395 450H500"/><path d="M700 450H805"/></g>
+<g fill="#30888f"><path d="M500 450l-14-8v16z"/><path d="M805 450l-14-8v16z"/></g>
+<rect x="165" y="230" width="230" height="440" rx="34" fill="#fff" stroke="#595b5c" stroke-opacity=".45" stroke-width="2"/>
+<rect x="250" y="250" width="60" height="8" rx="4" fill="#595b5c" fill-opacity=".25"/>
+<text x="280" y="420" text-anchor="middle" font-size="64" font-weight="700" fill="#14181c">+1</text>
+<text x="280" y="462" text-anchor="middle" font-size="18" fill="#595b5c">US NUMBER</text>
+<rect x="205" y="520" width="150" height="34" rx="17" fill="#30888f" fill-opacity=".14"/><text x="280" y="543" text-anchor="middle" font-size="15" fill="#2a7f86">$0.99 / MONTH</text>
+<rect x="500" y="350" width="200" height="200" rx="18" fill="#fff" stroke="#595b5c" stroke-opacity=".45" stroke-width="2"/>
+<g fill="#14181c"><rect x="525" y="375" width="44" height="44" rx="6"/><rect x="631" y="375" width="44" height="44" rx="6"/><rect x="525" y="481" width="44" height="44" rx="6"/></g>
+<g fill="#fff"><rect x="533" y="383" width="28" height="28" rx="3"/><rect x="639" y="383" width="28" height="28" rx="3"/><rect x="533" y="489" width="28" height="28" rx="3"/></g>
+<g fill="#14181c"><rect x="541" y="391" width="12" height="12"/><rect x="647" y="391" width="12" height="12"/><rect x="541" y="497" width="12" height="12"/><rect x="585" y="380" width="14" height="14"/><rect x="605" y="400" width="14" height="14"/><rect x="585" y="430" width="14" height="14"/><rect x="615" y="440" width="14" height="14"/><rect x="645" y="430" width="14" height="14"/><rect x="590" y="470" width="14" height="14"/><rect x="630" y="480" width="14" height="14"/><rect x="655" y="500" width="14" height="14"/><rect x="600" y="505" width="14" height="14"/><rect x="535" y="440" width="14" height="14"/></g>
+<text x="600" y="600" text-anchor="middle" font-size="18" fill="#595b5c">LPA:1$…</text>
+<path d="M805 330h150l50 50v190a14 14 0 0 1-14 14H819a14 14 0 0 1-14-14V344a14 14 0 0 1 14-14z" fill="#fff" stroke="#595b5c" stroke-opacity=".45" stroke-width="2"/>
+<rect x="845" y="400" width="120" height="110" rx="14" fill="#d9b25c" fill-opacity=".35" stroke="#a8843a" stroke-opacity=".6" stroke-width="2"/>
+<g stroke="#a8843a" stroke-opacity=".6" stroke-width="2" fill="none"><path d="M845 437h40M925 437h40M845 473h40M925 473h40M885 400v110M925 400v110"/></g>
+<text x="905" y="560" text-anchor="middle" font-size="18" fill="#595b5c">9eSIM</text>
+<text x="280" y="740" text-anchor="middle" font-size="16" letter-spacing="3" fill="#8c949b">SAILY APP</text>
+<text x="600" y="740" text-anchor="middle" font-size="16" letter-spacing="3" fill="#8c949b">QR CODE</text>
+<text x="905" y="740" text-anchor="middle" font-size="16" letter-spacing="3" fill="#8c949b">SIM SLOT</text>
+</g></svg>

@@ -1,0 +1,302 @@
+<!doctype html><html lang="en"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REA in Practice: Let Your AI Agent Show How Software Really Works · MUZHILI</title><meta name="description" content="Install REA, the reverse-engineering tool for AI agents, trace a real feature through an Electron app, connect Claude Code or Codex and read the evidence. Tested on Windows with REA 6.7.0, for software you own or may examine."><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="REA in Practice: Let Your AI Agent Show How Software Really Works · MUZHILI"><meta property="og:description" content="Install REA, the reverse-engineering tool for AI agents, trace a real feature through an Electron app, connect Claude Code or Codex and read the evidence. Tested on Windows with REA 6.7.0, for software you own or may examine."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta name="author" content="Xiao Foye"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="MUZHILI"><meta name="application-name" content="MUZHILI">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/claude-isolation.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/guides/rea/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/rea/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/rea/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/rea/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="MUZHILI home"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">MUZHILI</span></a>
+<nav class="topnav" id="topnav"><a href="/">Home</a><a href="/guides/virtual-card/">Virtual Cards</a><a href="/#guides">All Guides</a><a href="/guides/claude/">Claude</a><a href="/guides/more/">Paths</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">Language</span><select id="site-language" aria-label="Language"><option value="en" selected>English</option><option value="zh-CN">简体中文</option></select></label><span class="sys"><i></i>28 guides online</span><a class="btn btn-primary btn-sm mag" href="/#guides">Start Reading</a><button class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide vultr-guide iso-guide omb-guide rea-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/#guides">All Guides</a><span>/</span><span>REA in Practice</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>Reverse engineering · Free · Runs locally</span><h1 data-scramble>Ask any app<br>what it really does.</h1><p class="hero-desc">REA (Reverse Engineer Anything) gives your AI agent real tools for reading software: it traces a feature through an app and answers with files, lines and evidence instead of guesses. Download it from this page, run a real trace on a safe example, connect Claude Code or Codex, and know what it can and cannot tell you. For software you own or are allowed to examine.</p><div class="meta"><span class="author-chip">By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></span><span><b>9</b> steps</span><span>All files on this page</span><span>Real output from a tested run</span><span>A completion check per step</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>FIG 18 · REA.TRACE</span><span class="live-dot">GUIDE</span></div><div class="cover" aria-hidden="true"><img src="/assets/img/rea/cover.svg?v=rea1" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div><div class="gf-bot"><span>Your agent asks · REA answers with evidence</span><span>9 steps</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section>
+<div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>Contents</span><span class="side-count"><b class="cur">1</b> / 9</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-what" data-step="what"><span class="n">01</span><span class="t">What REA is</span></a></li>
+<li><a href="#step-rules" data-step="rules"><span class="n">02</span><span class="t">What you may analyze</span></a></li>
+<li><a href="#step-node" data-step="node"><span class="n">03</span><span class="t">Check your Node.js version</span></a></li>
+<li><a href="#step-install" data-step="install"><span class="n">04</span><span class="t">Install and first command</span></a></li>
+<li><a href="#step-example" data-step="example"><span class="n">05</span><span class="t">Your first real analysis</span></a></li>
+<li><a href="#step-trace" data-step="trace"><span class="n">06</span><span class="t">Trace a feature</span></a></li>
+<li><a href="#step-connect" data-step="connect"><span class="n">07</span><span class="t">Connect your AI agent</span></a></li>
+<li><a href="#step-targets" data-step="targets"><span class="n">08</span><span class="t">Other targets and engines</span></a></li>
+<li><a href="#step-maintain" data-step="maintain"><span class="n">09</span><span class="t">Update, remove, fix</span></a></li>
+</ol><a class="side-faq" href="#faq">FAQ</a><a class="side-faq" href="#limits">Limits</a></div></aside><div class="steps">
+
+<div class="guide-intro prose"><p><b>In one sentence:</b> instead of asking an AI to guess how a program works, you give it a tool that reads the program and reports what it found, where it found it, and what is still unknown.</p>
+<div class="nt-pick n3"><div><b>Free to use</b><p>REA costs nothing and there is no REA account; your agent's usage is billed by your agent's provider as usual.</p></div><div><b>Runs on your computer</b><p>REA analyzes targets locally. Your agent then receives the results, so your model provider's data policy still applies.</p></div><div><b>Evidence, not guesses</b><p>Every finding carries its source location and says whether it was observed, inferred or unknown.</p></div></div>
+<aside class="callout"><strong>How this guide was written</strong><p>From the REA 6.7.0 source and documentation, and from real runs on 2026-11-06: the files on this page, on Windows 11 with Node.js 24.14.0 in Windows PowerShell 5.1. Steps 04 to 06, the setup preview in step 07 and the .NET command in step 08 were run, and the output shown is real. Applying setup, SQLite inspection, Ghidra, Go binaries and all macOS and Linux commands were not run on this version; they follow REA's documentation.</p></aside></div>
+
+<section class="step" id="step-what" data-step="what"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 09</p><h2>What it is: reverse-engineering tools your agent can use</h2></header><div class="step-body prose">
+<p class="lead"><b>REA</b> is a command-line tool and an MCP server (MCP is the standard way an AI agent connects to outside tools). Your agent asks REA about a local target, REA inspects it, and the agent uses the findings to explain the behavior or write and test an implementation.</p>
+<h3>Why not just ask the AI?</h3>
+<p>An AI reading a packaged app on its own sees a pile of files. REA builds a map first: entry points, modules, routes, and the links between processes. So a question such as "where does this button end up?" gets a chain of real source locations, and anything REA could not establish is reported as unknown instead of being filled in.</p>
+<h3>What it can read</h3>
+<ul><li><b>With nothing extra installed:</b> JavaScript and Electron apps, .NET assemblies, Go and Rust build metadata, SQLite databases, Godot PCK archives, Unity IL2CPP metadata, Flutter build facts.</li>
+<li><b>With a free or paid engine:</b> native programs, through Ghidra, Hopper or IDA (step 08).</li>
+<li><b>With other tools:</b> Android apps, websites, network captures, firmware and more. The full table is in the README inside the folder download (step 02).</li></ul>
+<h3>What it is not</h3>
+<ul><li><b>Not magic source recovery.</b> Native analysis returns pseudocode and assembly. JavaScript analysis recovers modules and how they relate. Rebuilding a working program is still your agent's job, and it has to be tested.</li>
+<li><b>Not an AI model.</b> REA has no model of its own. It works from a terminal alone, or through whichever agent you connect.</li>
+<li><b>Not a cracking tool.</b> See the next step.</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You can say in one sentence what REA adds to an AI agent.</li><li>You know which kind of software you want to look at, and whether it needs an extra engine.</li></ul></div></div></section>
+<section class="step" id="step-rules" data-step="rules"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 09</p><h2>Before you start: what you may analyze</h2></header><div class="step-body prose">
+<p class="lead">Reverse engineering is legal for many purposes and restricted for others. This depends on where you live and on the license of the software, and having a file does not by itself give you permission.</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>REA is built for</th><th>REA does not support</th></tr></thead><tbody>
+<tr><td>Debugging or auditing software you own or are authorized to examine</td><td>Getting around DRM, license checks, anti-cheat or other protection measures</td></tr>
+<tr><td>Security research, vulnerability research and coordinated disclosure</td><td>Building game cheats or tampering with online services</td></tr>
+<tr><td>Malware and incident analysis</td><td>Bypassing logins, bot protection or access controls you are not authorized to test</td></tr>
+<tr><td>CTFs and education</td><td>Copying proprietary software or reproducing its protected code and assets</td></tr>
+<tr><td>Interoperability and software preservation</td><td>Evading AI providers' usage policies, or reselling and sharing AI accounts</td></tr>
+</tbody></table></div>
+<p>This list comes from REA's own disclaimer, the file <code>DISCLAIMER.md</code> in the folder download below. You are responsible for the commands you run and for what you direct an agent to do. This guide is not legal advice, and this site will not help with the uses in the right-hand column.</p>
+<aside class="callout"><strong>The safe default for this guide</strong><p>Practice on the example in step 05, then on code you wrote yourself. Move to other targets only when you have the rights or permission to do so.</p></aside>
+<h3>The files in this guide</h3>
+<p>Everything you need is on this page, so you do not have to go anywhere else to get REA:</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>File</th><th>What it is</th><th>Where you use it</th></tr></thead><tbody>
+<tr><td><code>rea-agents-6.7.0.tgz</code></td><td>The REA program, ready to install (6 MB)</td><td>Step 04</td></tr>
+<tr><td><code>notes-example.zip</code></td><td>The small practice app (2 KB)</td><td>Step 05</td></tr>
+<tr><td><code>rea-6.7.0-folder.zip</code></td><td>The REA folder, part 1: source code, documentation, license and disclaimer (17 MB)</td><td>Optional, below</td></tr>
+<tr><td><code>rea-6.7.0-git.zip</code></td><td>The REA folder, part 2: its hidden <code>.git</code> folder (15 MB)</td><td>Optional, below</td></tr>
+</tbody></table></div>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn btn-primary" style="height:auto;min-height:40px;padding:8px 18px;white-space:normal" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/rea-6.7.0-folder.zip" download>Download the REA folder, part 1 (17 MB)</a><code>rea-6.7.0-folder.zip</code></p>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn btn-primary" style="height:auto;min-height:40px;padding:8px 18px;white-space:normal" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/rea-6.7.0-git.zip" download>Download the REA folder, part 2 (15 MB)</a><code>rea-6.7.0-git.zip</code></p>
+<p>The folder is 75 MB once unpacked, so it comes in two parts. Part 1 has all the visible files, and that is enough if you only want to read them. Part 2 adds the hidden <code>.git</code> folder: the Git data for version 6.7.0, with one commit rather than the project's full history, and without its local log folder. For the complete folder, unzip both to the same location, and they will fill one <code>rea-6.7.0</code> folder.</p>
+<p>You do not need the folder to follow this guide. It is there to read, and it is not the way to install REA: building it from source stopped on our Windows computer, because the Windows part of REA is only built on Linux. Use the program file in step 04.</p>
+<aside class="callout"><strong>These are unmodified copies, not an official distribution</strong><p>REA is a separate project, and this site is not part of it. These files are REA 6.7.0 (commit <code>4668cea</code>), unchanged, with their original notice files inside. The project warns that a similar name or a copied README does not make a download official, so judge this copy for yourself. The checksums below only show that a file reached you intact.</p></aside>
+<pre data-copy-label="SHA-256 checksums"><code>rea-agents-6.7.0.tgz   20958a66dba1a011e50a486beb9463a343128ed368c984f94065362c13f51f90
+notes-example.zip      3b567ca6c614a81aedde27adc0cfc32f163a966dccf107e53e1f16febc5efcee
+rea-6.7.0-folder.zip   90396f3ef2cc06b9a478a015c0d78b13611a1d0b0d5ba3da3b502a115258475a
+rea-6.7.0-git.zip      584ac15f13af64920d456395252f926f0a19aeff0f892617445545776c63f355</code></pre>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You have picked a first target you are allowed to analyze.</li><li>You know where the files come from and which ones you need.</li></ul></div></div></section>
+<section class="step" id="step-node" data-step="node"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 09</p><h2>Check Node.js first: this is the step that trips people up</h2></header><div class="step-body prose">
+<p class="lead">REA runs on Node.js and only accepts certain versions, so check yours before anything else.</p>
+<pre data-copy-label="Check your versions"><code>node --version
+npm --version</code></pre>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>REA 6.7.0 accepts</th><th>Minimum</th></tr></thead><tbody>
+<tr><td>Node.js 22</td><td>22.19.0</td></tr><tr><td>Node.js 24</td><td>24.11.0</td></tr><tr><td>Node.js 26 and later</td><td>26.0.0</td></tr>
+</tbody></table></div>
+<p>If yours is too old, install the current LTS release from the Node.js website, then open a new terminal window. If you use a version manager such as nvm, install and switch to a matching version with it.</p>
+<aside class="callout"><strong>What we tested on</strong><p>Everything in this guide ran on Node.js 24.14.0, where <code>rea doctor</code> reported the Node.js check as healthy. The only exception is REA's SQLite inspection, which needs a newer Node.js (step 08).</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li><code>node --version</code> prints a version the table accepts. Node.js 23 and 25 are not accepted.</li><li><code>npm --version</code> prints a version.</li></ul></div></div></section>
+<section class="step" id="step-install" data-step="install"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 09</p><h2>Install REA and run your first command</h2></header><div class="step-body prose">
+<p class="lead">REA comes as one program file. Download it from this page, install it with npm (which comes with Node.js), and run your first command.</p>
+<h3>1. Download the program file</h3>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn btn-primary" style="height:auto;min-height:40px;padding:8px 18px;white-space:normal" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/rea-agents-6.7.0.tgz" download>Download REA 6.7.0 (6 MB)</a><code>rea-agents-6.7.0.tgz</code></p>
+<p>The commands below expect the file in your Downloads folder. If your browser saved it somewhere else, change the path to match.</p>
+<h3>2. Check that it arrived intact (optional)</h3>
+<p>Windows PowerShell:</p>
+<pre data-copy-label="Check the file (PowerShell)"><code>Get-FileHash "$HOME\Downloads\rea-agents-6.7.0.tgz" -Algorithm SHA256</code></pre>
+<p>macOS or Linux:</p>
+<pre data-copy-label="Check the file (macOS / Linux)"><code>shasum -a 256 ~/Downloads/rea-agents-6.7.0.tgz</code></pre>
+<p>The result should match the first line of the checksums in step 02. Windows prints it in capitals, which makes no difference.</p>
+<h3>3. Install it</h3>
+<p>Windows PowerShell:</p>
+<pre data-copy-label="Install REA and show its commands (PowerShell)"><code>npm install --global "$HOME\Downloads\rea-agents-6.7.0.tgz"
+rea --version
+rea --help</code></pre>
+<p>macOS or Linux:</p>
+<pre data-copy-label="Install REA and show its commands (macOS / Linux)"><code>npm install --global ~/Downloads/rea-agents-6.7.0.tgz
+rea --version
+rea --help</code></pre>
+<aside class="callout"><strong>The install still needs an internet connection</strong><p>The file is REA itself, but npm downloads the packages it depends on. In our test that took just under 2 minutes: 174 packages, 277 MB on disk. An HTTP proxy, if you need one, is set the usual npm way.</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li><code>rea --version</code> prints <code>6.7.0</code>.</li><li><code>rea --help</code> lists commands such as <code>analyze-javascript-application</code> and <code>doctor</code>.</li></ul></div></div></section>
+<section class="step" id="step-example" data-step="example"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 09</p><h2>Your first real analysis: a safe Electron example</h2></header><div class="step-body prose">
+<p class="lead">REA's project includes a tiny notes app made for this. It has six small files, and you do not need Electron installed, because REA only reads the code and never runs it.</p>
+<p>In the app, clicking <b>Export notes</b> calls an API in the page, crosses into the main process and writes a CSV. That path runs through several files, which is exactly what is hard to follow by hand.</p>
+<h3>1. Download it</h3>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><a class="btn btn-primary" style="height:auto;min-height:40px;padding:8px 18px;white-space:normal" href="https://muzhili.toolstudio-global.workers.dev/assets/downloads/notes-example.zip" download>Download the practice app (2 KB)</a><code>notes-example.zip</code></p>
+<p>Then unpack it into a practice folder.</p>
+<p>Windows PowerShell:</p>
+<pre data-copy-label="Unpack the example (PowerShell)"><code>$lab = "$HOME\rea-lab"
+New-Item -ItemType Directory -Force $lab | Out-Null
+Set-Location $lab
+Expand-Archive "$HOME\Downloads\notes-example.zip" -DestinationPath . -Force
+Get-ChildItem notes-example -Name</code></pre>
+<p>macOS or Linux:</p>
+<pre data-copy-label="Unpack the example (macOS / Linux)"><code>mkdir -p ~/rea-lab &amp;&amp; cd ~/rea-lab
+unzip -o ~/Downloads/notes-example.zip
+ls notes-example</code></pre>
+<p>You should see <code>csv.js</code>, <code>index.html</code>, <code>main.js</code>, <code>package.json</code>, <code>preload.js</code> and <code>renderer.js</code>.</p>
+<h3>2. Analyze it and save the result</h3>
+<p>Windows PowerShell:</p>
+<pre data-copy-label="Analyze and save (PowerShell)"><code>cmd /c "rea analyze-javascript-application ""$lab\notes-example"" --json &gt; app-evidence.json 2&gt;nul"
+(Get-Item app-evidence.json).Length</code></pre>
+<p>macOS or Linux:</p>
+<pre data-copy-label="Analyze and save (macOS / Linux)"><code>rea analyze-javascript-application "$PWD/notes-example" --json &gt; app-evidence.json 2&gt;/dev/null
+ls -l app-evidence.json</code></pre>
+<p>This took about 5 seconds and produced a file of roughly 410 KB.</p>
+<aside class="callout"><strong>Windows trap: do not use PowerShell's <code>&gt;</code> here</strong><p>In Windows PowerShell 5.1, <code>&gt;</code> re-encodes what it saves. By default it writes UTF-16, and REA refuses the file with <code>JSON input is not valid UTF-8</code>. If your PowerShell is set to save as UTF-8, you get <code>JSON input begins with a UTF-8 byte-order mark</code> instead. That is why the command above goes through <code>cmd /c</code>, which writes the bytes unchanged. We reproduced both errors.</p></aside>
+<h3>3. Read a small view instead of the whole file</h3>
+<p>The full result is written for tools. On a real app it can be enormous: REA's documentation mentions a 334 MB result for Obsidian that reduces to a summary of about 10 KB. So read only the part you want. This line prints the summary of the messages between the app's processes, and it is the same on every system:</p>
+<pre data-copy-label="Show the IPC summary"><code>node -p 'JSON.parse(require(`fs`).readFileSync(`app-evidence.json`,`utf8`)).normalized_result.summary.ipc'</code></pre>
+<p>Real output from our run:</p>
+<pre data-copy-label="Real output"><code>{
+  operations: 2,
+  literal_channels: 1,
+  dynamic_channel_operations: 0,
+  renderer_transmissions: 1,
+  renderer_listeners: 0,
+  main_handlers: 1,
+  paired_renderer_transmissions: 1,
+  ambiguous_renderer_transmissions: 0,
+  unpaired_literal_renderer_transmissions: 0
+}</code></pre>
+<h3>What that means</h3>
+<ul><li><b>IPC</b> is how Electron's page and main process send each other messages over a named channel.</li>
+<li><code>literal_channels: 1</code>: one channel, with a name written plainly in the code.</li>
+<li><code>main_handlers: 1</code>: one handler listening in the main process.</li>
+<li><code>paired_renderer_transmissions: 1</code>: REA matched the page's call to that handler.</li>
+<li><code>ambiguous_renderer_transmissions: 0</code>: nothing had to be guessed between several handlers.</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li><code>app-evidence.json</code> exists and is a few hundred KB.</li><li>The summary shows <code>literal_channels: 1</code> and <code>paired_renderer_transmissions: 1</code>.</li></ul></div></div></section>
+<section class="step" id="step-trace" data-step="trace"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 09</p><h2>Follow one feature from start to finish</h2></header><div class="step-body prose">
+<p class="lead">A summary tells you what exists. A trace answers the real question: starting from one name you know, what connects to it?</p>
+<p>The starting point is called a <b>seed</b>. Here it is the channel name <code>notes:export</code>. In your own work it might be a piece of on-screen text, an API name or a route.</p>
+<h3>1. Save two small helper scripts</h3>
+<p>Save this as <code>make-trace.mjs</code> in the <code>rea-lab</code> folder. It puts the saved result and the seed into one input file:</p>
+<pre data-copy-label="make-trace.mjs"><code>import { readFileSync, writeFileSync } from "node:fs";
+const application = JSON.parse(readFileSync("app-evidence.json", "utf8"));
+writeFileSync("trace-input.json", JSON.stringify({
+  application,
+  seed: { kind: "string", value: process.argv[2] },
+  direction: "both",
+}));</code></pre>
+<p>Save this as <code>show-trace.mjs</code> in the same folder. It prints the short version:</p>
+<pre data-copy-label="show-trace.mjs"><code>import { readFileSync } from "node:fs";
+const trace = JSON.parse(readFileSync("trace.json", "utf8")).normalized_result;
+console.log(trace.summary);
+const wanted = ["context-bridge-api", "electron-preload", "ipc-channel", "ipc-handler", "electron-main"];
+for (const node of trace.graph.nodes.filter((n) =&gt; wanted.includes(n.kind))) {
+  const seen = node.observations?.[0];
+  const at = seen?.evidence?.location?.value;
+  console.log(node.kind.padEnd(20), (seen?.label ?? "").padEnd(14), at?.start ? `${at.source}:${at.start.line}` : at?.source ?? "");
+}</code></pre>
+<aside class="callout"><strong>Saving the files</strong><p>Use any plain text editor. If you save from PowerShell, use <code>Set-Content -Encoding ascii</code> so no byte-order mark is added.</p></aside>
+<h3>2. Run the trace</h3>
+<p>Windows PowerShell:</p>
+<pre data-copy-label="Run the trace (PowerShell)"><code>node make-trace.mjs "notes:export"
+cmd /c "rea trace-application-feature .\trace-input.json --json &gt; trace.json 2&gt;nul"
+node show-trace.mjs</code></pre>
+<p>macOS or Linux:</p>
+<pre data-copy-label="Run the trace (macOS / Linux)"><code>node make-trace.mjs "notes:export"
+rea trace-application-feature ./trace-input.json --json &gt; trace.json 2&gt;/dev/null
+node show-trace.mjs</code></pre>
+<p>The summary from our run:</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Field</th><th>Value</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>matched_seeds</code></td><td>5</td><td>Places where the name <code>notes:export</code> was found</td></tr>
+<tr><td><code>traced_nodes</code> / <code>traced_edges</code></td><td>32 / 45</td><td>Items reached, and the links between them</td></tr>
+<tr><td><code>observed_facts</code></td><td>31</td><td>Read directly from the code</td></tr>
+<tr><td><code>inferred_facts</code></td><td>48</td><td>Worked out from those facts, so treat them as strong leads</td></tr>
+<tr><td><code>unknown_facts</code></td><td>0</td><td>Nothing was left open on this small app</td></tr>
+</tbody></table></div>
+<p>Under the summary, the script lists the parts of the chain:</p>
+<pre data-copy-label="Real output"><code>ipc-handler          notes:export   main.js:8
+electron-main        main.js
+context-bridge-api   notes          preload.js:3
+electron-preload     preload.js     main.js:15
+ipc-channel          notes:export   preload.js:4</code></pre>
+<p>That is the handler in <code>main.js</code> at line 8, the API exposed to the page (<code>notes</code>, at line 3 of <code>preload.js</code>), the preload script loaded from <code>main.js</code>, and the channel used at line 4 of <code>preload.js</code>. Open <code>main.js</code>, go to line 8, and you will see the code that writes <code>notes.csv</code>. That is the habit to build: <b>let the trace point, then read the code it points at.</b></p>
+<h3>When a trace finds nothing</h3>
+<p>We also tried a name that does not exist: <code>matched_seeds: 0</code>, with no error. Zero means this exact text was not matched, which is not proof that the feature is absent. Names built at runtime can stay invisible to static analysis, so try another seed.</p>
+<aside class="callout"><strong>Read the fine print in every result</strong><p>REA's own trace says it "reports graph relationships, not proof that code executed or that a feature is reachable in every state". If you need to know what actually ran, you need a runtime capture of software you are allowed to run.</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li><code>show-trace.mjs</code> prints <code>matched_seeds: 5</code>.</li><li>You opened <code>main.js</code> at the reported line and found the handler.</li><li>You can explain the difference between an observed and an inferred fact.</li></ul></div></div></section>
+<section class="step" id="step-connect" data-step="connect"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 09</p><h2>Connect your AI agent</h2></header><div class="step-body prose">
+<p class="lead">Everything so far works without an agent. Connecting one is where REA pays off: the agent decides which tools to call, follows the leads and explains the findings in plain language.</p>
+<p>Setup supports Claude Code, Claude Desktop, Codex, Cursor, Gemini CLI, Windsurf, VS Code, Copilot CLI, OpenCode, Grok Build and many more. Any agent that supports local MCP servers can also be registered by hand.</p>
+<h3>1. Preview first: nothing changes</h3>
+<p>Claude Code is used here. For Codex, use <code>--client codex</code>; for Cursor, <code>--client cursor</code>.</p>
+<pre data-copy-label="Preview the changes"><code>rea setup --client claude_code --dry-run</code></pre>
+<p>On our computer the preview ended with status <code>planned</code> and listed exactly two actions: add the REA registration to Claude Code's configuration file, keeping a <code>.rea.backup</code> copy, and install the REA skill (its workflow instructions) in Claude Code's skills folder.</p>
+<h3>2. Apply it</h3>
+<p>Quit the agent first; Claude Desktop in particular can rewrite its configuration from memory and drop the change. Then run setup, read the plan and approve it:</p>
+<pre data-copy-label="Connect Claude Code"><code>rea setup --client claude_code</code></pre>
+<p>Prefer a menu? This shows the supported agents and lets you pick. Agents REA detects are not selected for you unless they already have a REA registration:</p>
+<pre data-copy-label="Pick from a menu"><code>rea setup</code></pre>
+<p>Declining or pressing Ctrl-C changes nothing. If you approve, restart each agent named in the final message.</p>
+<h3>3. Check it</h3>
+<pre data-copy-label="Check the connection"><code>rea doctor --client claude_code --skill --json</code></pre>
+<p>Look for <code>"healthy": true</code> at the start of the output. <code>environment_healthy</code> covers everything on your computer, so it can stay false while your agent works. Before setup, the check fails on the registration, which is normal. The command only reads and never changes anything.</p>
+<h3>4. Ask your first question</h3>
+<p>Use the full path to the folder, and replace the path with your own:</p>
+<pre data-copy-label="First prompt"><code>Use REA to find what happens when I click "Export notes" in the app at
+C:\Users\me\rea-lab\notes-example. Where is the CSV created?
+List each hop with its file and line, and say which hops are observed
+and which are inferred.</code></pre>
+<p>Then try it on your own project:</p>
+<pre data-copy-label="Prompt for your own code"><code>I wrote this app and I am allowed to analyze it: C:\path\to\my-app
+Use REA to map its entry points, then trace how the "Settings" screen saves data.
+Do not run the app. Show the evidence for each claim, and list what is still unknown.</code></pre>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>The preview listed only changes you expected.</li><li>The readiness check for your agent reports healthy.</li><li>Your agent answered the first prompt using REA, with files and lines.</li></ul></div></div></section>
+<section class="step" id="step-targets" data-step="targets"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 09</p><h2>Beyond JavaScript: other targets and engines</h2></header><div class="step-body prose">
+<p class="lead">Pick the workflow from what the file really is, not from its <code>.exe</code> or <code>.dll</code> extension. A .NET program and a native program can both be <code>.exe</code> files and need different tools.</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Target</th><th>What you get</th><th>What you need</th><th>Run for this guide?</th></tr></thead><tbody>
+<tr><td>JavaScript / Electron</td><td>Modules, imports, routes, IPC, native add-on links</td><td>Node.js only</td><td>Yes</td></tr>
+<tr><td>.NET assemblies</td><td>Metadata, members, CIL instructions</td><td>Nothing extra (never loads or runs the assembly)</td><td>Yes</td></tr>
+<tr><td>SQLite databases</td><td>Tables, columns, indexes, sample rows</td><td>Node.js 24.15+ or 26+</td><td>No: stopped on our Node.js 24.14.0</td></tr>
+<tr><td>Go binaries</td><td>Compiler version, modules, build settings</td><td>Nothing extra</td><td>No</td></tr>
+<tr><td>Native programs</td><td>Pseudocode, assembly, strings, symbols, calls</td><td>Ghidra, Hopper or IDA</td><td>No</td></tr>
+<tr><td>Android APKs</td><td>Manifest, classes, decompiled methods</td><td>Headless JADX and a full JDK</td><td>No</td></tr>
+<tr><td>Websites</td><td>Page structure, scripts, network observations</td><td>A Chrome-family browser</td><td>No</td></tr>
+</tbody></table></div>
+<p>Examples, using your own files:</p>
+<pre data-copy-label=".NET, SQLite and Go"><code>rea inspect-managed-artifact "C:\path\to\YourLibrary.dll" --json
+rea inspect-sqlite-database "C:\path\to\your.db" --table notes --row-limit 20 --json
+rea inspect-go-binary "C:\path\to\your-program.exe" --json</code></pre>
+<p>In our run, the .NET command returned a result straight away. The SQLite command stopped with <code>capability_unavailable</code>, because our Node.js 24.14.0 is older than the version in the table.</p>
+<h3>Native programs: choose an engine</h3>
+<ul><li><b>Ghidra:</b> REA uses an installation you already have, version 12.1.x with a 64-bit full JDK 21 or newer. REA never installs Ghidra or Java. <b>Windows support is experimental and read-only.</b></li>
+<li><b>Hopper:</b> setup can install it after a separate approval on supported systems, but not on Windows.</li>
+<li><b>IDA:</b> uses your existing installation and license.</li></ul>
+<p>Ghidra on Windows, once you have extracted it and installed a JDK (adjust the paths to yours):</p>
+<pre data-copy-label="Point REA at Ghidra"><code>$env:GHIDRA_INSTALL_DIR = "C:\tools\ghidra_12.1.4_PUBLIC"
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
+rea doctor --provider ghidra --json</code></pre>
+<p>Skip all of this unless you need native code: without an engine, doctor reports <code>GHIDRA_INSTALL_DIR is not set</code>, and static JavaScript and .NET analysis still work.</p>
+<h3>Reading is not the same as running</h3>
+<p>Static inspection reads files without running them. <b>Runtime capture does run or interact with the target using your user permissions</b>, and it can change files, accounts and devices. Permission to inspect a file does not automatically cover running it or touching a live service.</p>
+<aside class="callout"><strong>Anything you do not trust goes in a sandbox</strong><p>Analyze suspicious files inside a virtual machine or on a separate server, never on your main computer. Our <a href="/guides/claude-isolation/">isolation guide</a> shows how to set one up.</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You know which row of the table your target belongs to.</li><li>You know whether you need an engine, and which one.</li><li>You know whether your workflow only reads or also runs the target.</li></ul></div></div></section>
+<section class="step" id="step-maintain" data-step="maintain"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 09</p><h2>Update, remove and troubleshoot</h2></header><div class="step-body prose">
+<h3>Update</h3>
+<aside class="callout"><strong>Check Node.js before you update</strong><p>This command replaces REA 6.7.0 with the newest release, not a copy from this site. We did not run it. On 2026-11-15 the newest release was 6.9.0, with supported Node.js versions ^22.23.4 || ^24.22.1 || >=26.12.1. Update Node.js within one of those ranges first. The steps in this guide were written for 6.7.0 and may differ.</p></aside>
+<pre data-copy-label="Update REA"><code>rea update</code></pre>
+<p>To refresh your agent's registration and skill, run the setup command the update prints.</p>
+<h3>Remove</h3>
+<pre data-copy-label="Remove REA"><code>rea uninstall
+rea uninstall --purge-data
+npm uninstall --global rea-agents</code></pre>
+<ul><li><code>rea uninstall</code> removes REA's agent registrations and its managed skill. It keeps Node.js, Hopper, your saved results, captures, other skills and other MCP servers.</li>
+<li><code>--purge-data</code> also removes REA's cache and state in <code>~/.rea</code>. Run one of the two, not both.</li>
+<li><code>npm uninstall --global rea-agents</code> then removes the command itself.</li></ul>
+<h3>Troubleshooting</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>What you see</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>JSON input is not valid UTF-8</code> / <code>JSON input begins with a UTF-8 byte-order mark</code></td><td>The file was saved with PowerShell's <code>&gt;</code></td><td>Save through <code>cmd /c</code> as in step 05</td></tr>
+<tr><td><code>npm error code ENOENT</code> during the install</td><td>The program file is not at that path</td><td>Use the folder your browser saved it to (step 04)</td></tr>
+<tr><td>Doctor reports a Node.js problem, or setup returns <code>needs_human</code></td><td>Node.js is too old</td><td>Step 03, then open a new terminal</td></tr>
+<tr><td><code>capability_unavailable</code> on a SQLite file</td><td>Node.js is older than 24.15</td><td>Update Node.js (step 08)</td></tr>
+<tr><td><code>matched_seeds: 0</code></td><td>The text does not match, or the name is built at runtime</td><td>Try another seed (step 06)</td></tr>
+<tr><td>Your agent does not see REA</td><td>It was not restarted, or the registration was overwritten</td><td>Quit it fully, run setup again, then the check in step 07</td></tr>
+<tr><td><code>GHIDRA_INSTALL_DIR is not set</code></td><td>No native engine is configured</td><td>Ignore it unless you need native code (step 08)</td></tr>
+<tr><td>The output is huge</td><td>You printed a full result</td><td>Save it to a file and read one part (step 05)</td></tr>
+</tbody></table></div>
+<p>Hit a bug? A newer release may already fix it. If you report it to the REA project, include your REA version, target type, steps and error output, and remove anything private first.</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You know how to update and remove REA.</li><li>You have read the limits below.</li></ul></div></div></section>
+
+<div class="guide-outro prose"><section class="iso-limits" id="limits"><p class="hud"><i class="pulse"></i>LIMITS</p><h2>Limits: what it cannot tell you</h2>
+<ul><li><b>A static trace is not proof of execution.</b> It reports relationships in the code, not that a path ran or can be reached in every state.</li><li><b>Names built at runtime can stay unresolved.</b> Computed channel names and ambiguous handlers may remain unknown.</li><li><b>An empty result does not prove absence.</b> Check the coverage and limitations reported in the result.</li><li><b>REA recovers evidence, not finished source code.</b> Anything your agent rebuilds from it must be tested.</li><li><b>Local analysis does not mean nothing leaves your computer.</b> Results go to your agent, and your model provider handles them under its own policy.</li><li><b>Features vary by system.</b> Ghidra on Windows is experimental and read-only, Hopper cannot be installed on Windows, and several workflows are Linux or macOS only.</li><li><b>REA moves fast.</b> This guide stays on 6.7.0, and newer releases need a newer Node.js. Trust <code>rea --help</code>, <code>rea doctor</code> and the documentation in the folder download over any tutorial, this one included.</li><li><b>This guide did not run everything.</b> Applying setup, SQLite inspection, Ghidra, Go binaries, <code>rea update</code>, and macOS and Linux commands follow REA's documentation.</li></ul></section></div>
+
+<section class="faq" id="faq"><p class="eyebrow">FAQ</p><h2>The five questions people ask most</h2><div class="faq-list">
+<details class="faq-item"><summary>Does it cost anything?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>REA itself is free. Your agent still uses your plan or API billing, and heavy investigations can use a lot of it. Ghidra is free; Hopper and IDA have their own licenses.</p></div></details>
+<details class="faq-item"><summary>Do I need Ghidra, Hopper or IDA?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Only for deep analysis of native programs. JavaScript, Electron and .NET inspection work without an engine, as do the other built-in formats listed in step 08.</p></div></details>
+<details class="faq-item"><summary>Does REA upload my app?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>REA analyzes targets locally. But your agent receives the results, and your model provider has its own data policy. For anything sensitive, check that policy, and limit what you ask the agent to read.</p></div></details>
+<details class="faq-item"><summary>Will it change my agent settings without asking?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>No. Setup shows the exact paths and changes and waits for your approval, <code>--dry-run</code> only prints the plan, and it keeps a backup of the configuration it edits. Declining changes nothing. <code>rea doctor</code> only reads.</p></div></details>
+<details class="faq-item"><summary>Can I use it to crack a program or make a game cheat?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>No. The REA project does not support getting around DRM, license checks or anti-cheat, or building cheats, and neither does this site. Reverse engineering can also be restricted by law or by a license, so make sure you have the right to examine your target.</p></div></details>
+</div></section>
+<nav class="pager"><a href="/guides/claude-isolation/"><small>Related tutorial</small><strong>Run Claude in Isolation: Local VM or Cloud Server</strong></a><a class="next" href="/#guides"><small>Back</small><strong>All Guides</strong></a></nav></div></div></main>
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">MUZHILI</span></a><p class="footer-author">By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p><p>Follow each step with illustrated guidance. All text and images are hosted here; third-party services follow their own official terms and instructions.</p></div>
+<div class="footer-col"><p class="footer-h">Cards &amp; Accounts</p><a href="/guides/virtual-card/">Open a US Virtual Card</a><a href="/guides/smspool/">Get an International Phone Number</a><a href="/guides/claude-network/">Claude Fixed-IP Protection</a></div><div class="footer-col"><p class="footer-h">Claude &amp; Codex</p><a href="/guides/claude/">Get Started with Claude</a><a href="/guides/codex-switch/">Switch Codex Accounts</a><a href="/guides/claude-to-codex/">Move from Claude to Codex</a></div><div class="footer-col"><p class="footer-h">More Tools</p><a href="/guides/gemini-proxy/">Connect Gemini through the Official API</a><a href="/guides/grok-bot/">Install and Use Grok Bot</a><a href="/guides/muse/">Sign Up for and Use Muse</a><a href="/guides/new-tools/">Recommended Tools</a><a href="/guides/more/">Learning Paths</a></div><div class="footer-col"><p class="footer-h">This Site</p><a href="/">Home</a><a href="/#guides">All Guides</a><a href="#">Back to Top</a></div></div>
+<div class="wordmark" aria-hidden="true">MUZHILI</div>
+<div class="footer-bar"><p>© 2026 MUZHILI · Illustrated Guides</p><p class="mono-s">BUILD 20261027v3a</p><p>By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="Close enlarged image">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/en/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/en/fx.js?v=paper6" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

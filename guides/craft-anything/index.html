@@ -1,0 +1,336 @@
+<!doctype html><html lang="en"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Craft Anything in Practice: Study Any Software, Then Build Your Own · MUZHILI</title><meta name="description" content="Install Craft Anything 0.6.1 on Windows or Mac, connect Claude Code, build a game from a description, rebuild your own website and explore 323 inspection tools. Tested on Windows, for software you own or may examine."><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Craft Anything in Practice: Study Any Software, Then Build Your Own · MUZHILI"><meta property="og:description" content="Install Craft Anything 0.6.1 on Windows or Mac, connect Claude Code, build a game from a description, rebuild your own website and explore 323 inspection tools. Tested on Windows, for software you own or may examine."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta name="author" content="Xiao Foye"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="MUZHILI"><meta name="application-name" content="MUZHILI">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/claude-isolation.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/guides/craft-anything/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/craft-anything/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/craft-anything/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/craft-anything/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="MUZHILI home"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">MUZHILI</span></a>
+<nav class="topnav" id="topnav"><a href="/">Home</a><a href="/guides/virtual-card/">Virtual Cards</a><a href="/#guides">All Guides</a><a href="/guides/claude/">Claude</a><a href="/guides/more/">Paths</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">Language</span><select id="site-language" aria-label="Language"><option value="en" selected>English</option><option value="zh-CN">简体中文</option></select></label><span class="sys"><i></i>28 guides online</span><a class="btn btn-primary btn-sm mag" href="/#guides">Start Reading</a><button class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide vultr-guide iso-guide omb-guide rea-guide craft-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/#guides">All Guides</a><span>/</span><span>Craft Anything in Practice</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>Study · Build · Check · Free · Runs locally</span><h1 data-scramble>See how it works.<br>Then craft your own.</h1><p class="hero-desc">Craft Anything studies a website, desktop app, phone app, game or file with more than 300 inspection tools, then has your coding agent build a new project in the language you choose, compares it with the original and keeps refining until it matches. This guide covers what it can do, installing it on Windows or Mac from this page, connecting Claude Code, your first projects, the advanced workbench, the command line, and how to stay safe and within the rules.</p><div class="meta"><span class="author-chip">By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></span><span><b>11</b> steps</span><span>Version 0.6.1</span><span>Installers on this page</span><span>A completion check per step</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>FIG 20 · CRAFT.LOOP</span><span class="live-dot">GUIDE</span></div><div class="cover" aria-hidden="true"><img src="/assets/img/craft-anything/cover.svg?v=ca1" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div><div class="gf-bot"><span>Study → Build → Check → Ready</span><span>11 steps</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section>
+<div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>Contents</span><span class="side-count"><b class="cur">1</b> / 11</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-what" data-step="what"><span class="n">01</span><span class="t">What it can do</span></a></li>
+<li><a href="#step-features" data-step="features"><span class="n">02</span><span class="t">Core features</span></a></li>
+<li><a href="#step-rules" data-step="rules"><span class="n">03</span><span class="t">What you may study and build</span></a></li>
+<li><a href="#step-need" data-step="need"><span class="n">04</span><span class="t">What you need</span></a></li>
+<li><a href="#step-install" data-step="install"><span class="n">05</span><span class="t">Download and install</span></a></li>
+<li><a href="#step-agent" data-step="agent"><span class="n">06</span><span class="t">Connect Claude Code</span></a></li>
+<li><a href="#step-first" data-step="first"><span class="n">07</span><span class="t">Your first project</span></a></li>
+<li><a href="#step-site" data-step="site"><span class="n">08</span><span class="t">Rebuild a website you own</span></a></li>
+<li><a href="#step-advanced" data-step="advanced"><span class="n">09</span><span class="t">The advanced workbench</span></a></li>
+<li><a href="#step-cli" data-step="cli"><span class="n">10</span><span class="t">Command line, MCP and Codex</span></a></li>
+<li><a href="#step-maintain" data-step="maintain"><span class="n">11</span><span class="t">Safety, updates and fixes</span></a></li>
+</ol><a class="side-faq" href="#faq">FAQ</a><a class="side-faq" href="#limits">Limits</a></div></aside><div class="steps">
+
+<div class="guide-intro prose"><p><b>In one sentence:</b> you point Craft Anything at something, describe what you want, and it studies the original, has your AI agent build a fresh project of your own, and checks the result against the original until it is close.</p>
+<div class="nt-pick n3"><div><b>Free to use</b><p>Craft Anything costs nothing and has no account of its own. Building uses your own coding agent, so your Claude or other AI plan pays for that part as usual.</p></div><div><b>Runs on your computer</b><p>Studying a target needs no AI at all. Your agent then receives what was found, so your model provider's data policy still applies.</p></div><div><b>Clean room by default</b><p>Out of the box it only uses what any visitor can see: screenshots, visible text, layout, colours and fonts. Nothing inside the original is read.</p></div></div>
+<aside class="callout"><strong>How this guide was written</strong><p>From the official Craft Anything 0.6.1 documentation and release notes (0.6.1 was released on 2026-11-12) and the installers on this page, which were checked against the official checksums. We then ran the Windows portable build on a real Windows 11 computer: the version, health check, full tool list and help text shown in this guide come from that run. It is an early alpha that changes almost daily, so trust <code>craft-anything-cli --help</code> and <code>craft-anything-cli doctor</code> on your own computer over any tutorial, this one included.</p></aside></div>
+
+<section class="step" id="step-what" data-step="what"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 11</p><h2>What it can do: understand any software, then make your own</h2></header><div class="step-body prose">
+<p class="lead"><b>Craft Anything</b> is a desktop app, a command-line tool and an MCP server (MCP is the standard way an AI agent connects to outside tools). It does two jobs: it <b>studies</b> software and reports what it found with evidence, and it <b>crafts</b> a new project of your own from that study, with your coding agent doing the writing.</p>
+<h3>Things people use it for</h3>
+<ul><li><b>Rebuild your own old website</b> in a modern stack, such as plain HTML and CSS, and have it checked against the old one at phone, tablet and desktop widths.</li>
+<li><b>Make a game from a description.</b> No original needed: type "a snake game in Rust" and it plans, builds and tests one. Unity, Unreal and Godot projects are supported too.</li>
+<li><b>Prototype an app that looks and behaves like a reference</b> you are allowed to study, then change it into your own design.</li>
+<li><b>Understand how a program works</b> before you integrate with it, debug it or audit it: its functions, files, screens, network traffic and stored data.</li>
+<li><b>Learn.</b> Watching how a real app is put together, then building your own version, is one of the fastest ways to learn a new framework.</li></ul>
+<h3>The four stages</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Stage</th><th>What happens</th></tr></thead><tbody>
+<tr><td><b>1 · Study</b></td><td>Inspects the original: its pages at every width, how it looks and behaves, and in Deep mode its code and files too.</td></tr>
+<tr><td><b>2 · Build</b></td><td>Your coding agent (Claude Code today) writes a brand-new project in the language or framework you named.</td></tr>
+<tr><td><b>3 · Check</b></td><td>Compares the build with the original and lists every mismatch, then sends the agent back to fix them. By default the app runs up to 6 refinement rounds.</td></tr>
+<tr><td><b>4 · Ready</b></td><td>Open, play or preview the result, open its folder, or type changes into the box at the bottom.</td></tr>
+</tbody></table></div>
+<h3>What it is not</h3>
+<ul><li><b>Not a copy machine.</b> The build is new code written by your agent. Logos, photos and text are not copied unless you confirm you own them or have permission.</li>
+<li><b>Not an AI model.</b> It has none of its own. It works with the coding agent you already use.</li>
+<li><b>Not a cracking tool.</b> It never bypasses DRM, logins or anti-cheat. See step 03.</li>
+<li><b>Not finished.</b> It is an early alpha. Expect rough edges and frequent updates.</li></ul>
+<aside class="callout"><strong>Craft Anything or REA?</strong><p>If you only want your agent to explain how a program works, with file-and-line evidence, the lighter tool in our <a href="/guides/rea/">REA in Practice</a> guide is enough. Craft Anything adds the build-and-compare loop and a full visual workbench.</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You can name the four stages: Study, Build, Check, Ready.</li><li>You have a first project in mind: your own website, a game from a description, or software you are allowed to study.</li></ul></div></div></section>
+
+<section class="step" id="step-features" data-step="features"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 11</p><h2>Core features and the technology behind them</h2></header><div class="step-body prose">
+<p class="lead">Everything below is part of version 0.6.1. The app, the command line and the MCP server share one engine, so every tool works in all three.</p>
+<dl>
+<dt><b>Study, build, compare, refine</b></dt><dd>The core loop. Website checks compare screenshots and layout at three screen widths, games run their own self-test, and apps are started and inspected. Mismatches go back to the agent as a to-do list.</dd>
+<dt><b>Clean room and Deep modes</b></dt><dd>Clean room (the default) only uses what a visitor can see and refuses any tool that would look inside the original. Deep uses every tool, including code, files and page source, and is meant for software you own or may fully examine.</dd>
+<dt><b>More than 300 inspection tools</b></dt><dd>323 tools in 17 toolsets, counted on version 0.6.1 with <code>craft-anything-cli commands</code>. Each one is a button in the app, a command in the terminal and a tool your agent can call.</dd>
+<dt><b>Evidence, not guesses</b></dt><dd>Every finding is saved as an evidence record with its confidence, its coverage and what it could not see. Large results come back as a summary you can page through.</dd>
+<dt><b>Simple and Advanced modes</b></dt><dd>Simple: choose a website, app or game, describe it, press Start. Advanced: the full workbench with functions, pseudo-C, disassembly, hex, call graphs, evidence and the agent console.</dd>
+<dt><b>Works with your own coding agent</b></dt><dd>It runs your installed Claude Code and never sees your login. Codex, Copilot, Grok Build, Gemini CLI, Qwen Code, OpenCode and others can be connected too, at different levels of testing (step 10).</dd>
+<dt><b>Approvals you control</b></dt><dd>For each project you choose, per kind of action, whether the agent may go ahead, must ask, or is refused. Asking shows a card: Allow once, Always for this project, or Don't allow.</dd>
+<dt><b>Optional extras</b></dt><dd>Ghidra for deeper native-code analysis in Deep mode, generated pictures and 3D models with your own fal.ai key (only if you turn it on), and plugins.</dd>
+</dl>
+<h3>What it can study</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Kind of target</th><th>Examples of what it reads</th></tr></thead><tbody>
+<tr><td>Websites</td><td>Pages at every width, screenshots, visible text, layout, fonts; in Deep mode the site's JavaScript and a recorded network session</td></tr>
+<tr><td>Desktop programs</td><td>Windows (PE), Linux (ELF) and Mac (Mach-O) programs, .NET, Java, Electron and JavaScript apps, compiled Python, WebAssembly</td></tr>
+<tr><td>Phone apps</td><td>Android packages (including Flutter), Apple apps (Objective-C, Swift, settings files, image catalogues), and a connected Android phone</td></tr>
+<tr><td>Games</td><td>Unity assets and bundles, Unreal packages, Godot packs</td></tr>
+<tr><td>Running programs</td><td>Window captures, reading the on-screen interface, debugging sessions and live instrumentation</td></tr>
+<tr><td>Data and files</td><td>SQLite databases, packet captures and DNS, crash dumps, firmware images, AI model files, smart-contract interfaces, radio recordings</td></tr>
+</tbody></table></div>
+<h3>The 17 toolsets (counted on 0.6.1)</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Toolset</th><th>Tools</th><th>For</th></tr></thead><tbody>
+<tr><td>Native code</td><td>55</td><td>Functions, pseudocode, disassembly, debugging</td></tr>
+<tr><td>Essentials</td><td>37</td><td>Opening targets, session status, evidence, asking you questions</td></tr>
+<tr><td>File formats</td><td>36</td><td>Game files, packet captures, firmware</td></tr>
+<tr><td>Projects</td><td>29</td><td>Starting and following rebuilds, playing, approvals</td></tr>
+<tr><td>Connected phone</td><td>24</td><td>Apps, logs and screenshots over adb</td></tr>
+<tr><td>Websites</td><td>22</td><td>Site capture, page screenshots</td></tr>
+<tr><td>Setup</td><td>20</td><td>Settings, engines, connecting agents</td></tr>
+<tr><td>Compare and rebuild</td><td>17</td><td>Coverage checks against the original</td></tr>
+<tr><td>Apple · Android · Running programs</td><td>14 each</td><td>Phone apps and live programs</td></tr>
+<tr><td>JavaScript / Electron</td><td>11</td><td>App maps, Electron settings</td></tr>
+<tr><td>Instrumentation · .NET</td><td>9 · 8</td><td>Live hooks, .NET assemblies</td></tr>
+<tr><td>Java · Build · Database</td><td>6 · 6 · 1</td><td>Java archives, writing and building files, SQLite</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You know the difference between Clean room and Deep, and that Clean room is the default.</li><li>You found your kind of target in the "What it can study" table.</li></ul></div></div></section>
+
+<section class="step" id="step-rules" data-step="rules"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 11</p><h2>Before you start: what you may study and build</h2></header><div class="step-body prose">
+<p class="lead">Craft Anything is made for software you own or are allowed to examine. Studying and rebuilding software can be legal or restricted depending on where you live and on the software's license, and having a copy of a file does not by itself give you permission.</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Good uses</th><th>Not supported</th></tr></thead><tbody>
+<tr><td>Rebuilding your own website, app or game in a new stack</td><td>Getting around DRM, logins, license checks or anti-cheat</td></tr>
+<tr><td>Making a game or app from your own description</td><td>Copying someone else's logos, photos, text or protected code</td></tr>
+<tr><td>Studying software you are authorized to examine, for interoperability, debugging or auditing</td><td>Passing off a rebuild as the original product or brand</td></tr>
+<tr><td>Learning how a framework or design works, then making your own version</td><td>Tampering with online services or other people's accounts</td></tr>
+</tbody></table></div>
+<h3>How Clean room helps, and where it stops</h3>
+<ul><li>In Clean room, tools that would read inside the original (its code, files or page source) are refused, and Claude Code chats start with its file-reading and web tools turned off.</li>
+<li>Clean room is a rule about which tools Craft Anything offers. It is <b>not</b> a sandbox: a coding agent you run still acts as you, and other agents (Codex, Gemini CLI and others) are not held to the chat restriction.</li>
+<li>Deep mode is marked "for your private use". Keep Deep projects to software you own or may fully examine, and do not publish what they produce as your own design.</li></ul>
+<aside class="callout"><strong>The safe default for this guide</strong><p>Start with a game from a description (step 07), then your own website (step 08). Move on to other targets only when you have the rights or permission. This guide is not legal advice, and this site will not help with the uses in the right-hand column.</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>Your first target is something you own, or a description with no target at all.</li><li>You know Clean room limits which tools are offered but is not a sandbox.</li></ul></div></div></section>
+
+<section class="step" id="step-need" data-step="need"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 11</p><h2>What you need</h2></header><div class="step-body prose">
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody>
+<tr><td>Computer</td><td>Windows 10 or 11 (64-bit) or a Mac (Intel or Apple Silicon). Linux and FreeBSD builds also exist; this guide covers Windows and Mac.</td></tr>
+<tr><td>A coding agent, signed in</td><td><b>Claude Code</b> is the supported, working path today. Install it and sign in with your Claude account first (step 06). Studying alone needs no agent.</td></tr>
+<tr><td>A Claude plan or API billing</td><td>Building uses your own Claude Code, billed under your own agreement with Anthropic. Several refinement rounds can use a noticeable share of your limits.</td></tr>
+<tr><td>A browser</td><td>Needed for website projects. A normal Chrome or Edge install is fine.</td></tr>
+<tr><td>Node.js (for web projects)</td><td>The projects it builds often run <code>npm install</code> and <code>npm run build</code>. Without Node.js, those builds stop and tell you so.</td></tr>
+<tr><td>Disk space</td><td>About 200 MB for the app, plus space for projects in <code>Documents\Craft Anything</code>.</td></tr>
+</tbody></table></div>
+<p>New to Claude? Our <a href="/guides/claude/">Get Started with Claude</a> guide covers accounts, plans and the official rules, including the part about third-party tools: Craft Anything runs your own, unmodified Claude Code and offers no Claude login of its own, which is the way Anthropic's guidance expects.</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You have a Claude plan or API billing you can use for Claude Code.</li><li>Your computer is Windows 10/11 64-bit or a Mac.</li></ul></div></div></section>
+
+<section class="step" id="step-install" data-step="install"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 11</p><h2>Download and install Craft Anything 0.6.1</h2></header><div class="step-body prose">
+<p class="lead">The official installers are on this page. Pick the one for your computer.</p>
+<h3>1. Download</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Computer</th><th>File</th><th>Download</th></tr></thead><tbody>
+<tr><td>Windows, installer (recommended)</td><td><code>craft-anything-0.6.1-windows-x64.msi</code></td><td><a class="btn btn-primary" style="height:auto;min-height:36px;padding:6px 14px;white-space:normal" href="https://pub-5cf32b194266407b84e99b3fb85b593c.r2.dev/craft-anything/craft-anything-0.6.1-windows-x64.msi" download>Windows · 56 MB</a></td></tr>
+<tr><td>Windows, portable (no install)</td><td><code>craft-anything-0.6.1-windows-x64-portable.zip</code></td><td><a class="btn btn-primary" style="height:auto;min-height:36px;padding:6px 14px;white-space:normal" href="https://pub-5cf32b194266407b84e99b3fb85b593c.r2.dev/craft-anything/craft-anything-0.6.1-windows-x64-portable.zip" download>Portable · 67 MB</a></td></tr>
+<tr><td>Mac (Intel and Apple Silicon)</td><td><code>craft-anything-0.6.1-macos-universal.dmg</code></td><td><a class="btn btn-primary" style="height:auto;min-height:36px;padding:6px 14px;white-space:normal" href="https://pub-5cf32b194266407b84e99b3fb85b593c.r2.dev/craft-anything/craft-anything-0.6.1-macos-universal.dmg" download>Mac · 129 MB</a></td></tr>
+</tbody></table></div>
+<h3>2. Check that it arrived intact (recommended)</h3>
+<p>Windows PowerShell:</p>
+<pre data-copy-label="Check the Windows installer (PowerShell)"><code>Get-FileHash "$HOME\Downloads\craft-anything-0.6.1-windows-x64.msi" -Algorithm SHA256</code></pre>
+<p>Mac Terminal:</p>
+<pre data-copy-label="Check the Mac disk image (Terminal)"><code>shasum -a 256 ~/Downloads/craft-anything-0.6.1-macos-universal.dmg</code></pre>
+<p>The result must match the official checksum below. Windows prints it in capitals, which makes no difference.</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody>
+<tr><td><code>…windows-x64.msi</code></td><td><code>e0d4daf96d657f98efda7348b20d399b183f2411cde00aea0116a685e6af2cdd</code></td></tr>
+<tr><td><code>…windows-x64-portable.zip</code></td><td><code>bd370fbaa2b44dbc13581db5ffd2bf66924ed40e433c7902212aa17ca781de54</code></td></tr>
+<tr><td><code>…macos-universal.dmg</code></td><td><code>bbb777d221a4ffe693323c1b6e625f02e71bfa04d74d32a5d50c4542655ed664</code></td></tr>
+</tbody></table></div>
+<h3>3. Install</h3>
+<ul><li><b>Windows installer:</b> double-click the <code>.msi</code> and follow the prompts. If SmartScreen appears, check the file's checksum first, then choose More info → Run anyway.</li>
+<li><b>Windows portable:</b> right-click the zip → Extract All, then open the folder and run <code>craft-anything.exe</code> (the app) or <code>craft-anything-cli.exe</code> (the command line). Nothing is installed: while the file <code>portable.txt</code> sits beside them, settings, logs and the project list stay in a <code>CraftAnythingData</code> folder next to the app, so you can move the whole folder to another computer.</li>
+<li><b>Mac:</b> open the <code>.dmg</code> and drag Craft Anything into Applications. From version 0.2.0 on, the command-line tool is included inside the Mac app.</li></ul>
+<h3>4. Mac only: check the signature (optional)</h3>
+<pre data-copy-label="Check the Mac signature (Terminal)"><code>spctl --assess --type open --context context:primary-signature -v ~/Downloads/craft-anything-0.6.1-macos-universal.dmg
+xcrun stapler validate ~/Downloads/craft-anything-0.6.1-macos-universal.dmg</code></pre>
+<p>"accepted" with "source=Notarized Developer ID", and "The validate action worked!", mean it passed.</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>The checksum of your download matches the table exactly.</li><li>Craft Anything opens and shows its start screen.</li></ul></div></div></section>
+
+<section class="step" id="step-agent" data-step="agent"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 11</p><h2>Connect Claude Code and check everything</h2></header><div class="step-body prose">
+<p class="lead">Craft Anything finds the <code>claude</code> program on your computer and runs it in the background for each build. You sign in to Claude Code yourself; Craft Anything never reads, stores or forwards your login.</p>
+<h3>1. Install Claude Code, if you have not yet</h3>
+<p>Windows PowerShell:</p>
+<pre data-copy-label="Install Claude Code (PowerShell)"><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<p>Mac Terminal:</p>
+<pre data-copy-label="Install Claude Code (Terminal)"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<aside class="callout"><strong>The Claude desktop app is not enough</strong><p>If only the Claude desktop app is installed, Craft Anything tells you Claude Code must be installed separately. It needs the <code>claude</code> command-line program.</p></aside>
+<h3>2. Sign in and confirm</h3>
+<pre data-copy-label="Sign in to Claude Code"><code>claude auth login
+claude auth status</code></pre>
+<p>If you skip this, the first build stops with "Sign in to Claude Code: open a terminal and run <code>claude auth login</code>".</p>
+<h3>3. Run the health check</h3>
+<pre data-copy-label="Check the install"><code>craft-anything-cli --version
+craft-anything-cli --format text doctor</code></pre>
+<p>The first line should print <code>craft-anything-cli 0.6.1</code>. <code>doctor</code> checks the install, the coding agents it can find, the optional engines and its own MCP server. Without <code>--format text</code> it prints JSON. This is what our test computer showed (shortened):</p>
+<pre data-copy-label="Example doctor output"><code>[ok] binary: craft-anything-cli is at …\craft-anything-cli.exe
+[info] registration:claude_code: Claude Code is installed but not connected.
+       → craft-anything-cli setup --client claude_code
+[info] engine:ghidra: Ghidra not found (optional; Deep mode: richer decompiled code).
+[ok] engine:chromium: a Chromium-based browser: …\chrome.exe
+[ok] mcp:self-test: MCP server answered (protocol 2025-06-18, 30 tools listed).
+[info] ai: No AI backend is set up (optional).</code></pre>
+<ul><li><b>[ok]</b> means working. <b>[info]</b> is a note, not an error: missing optional engines only matter for the jobs named in brackets.</li>
+<li>"Claude Code is installed but not connected" is fine for building from the app, which starts Claude Code itself. Connecting (below) is only needed to use Craft Anything's tools from inside your own Claude Code chats.</li>
+<li>On Windows, if <code>craft-anything-cli</code> is not recognised, open a new PowerShell window after installing, or run <code>.\craft-anything-cli.exe</code> from the portable folder.</li></ul>
+<h3>Optional: use the tools from inside Claude Code</h3>
+<pre data-copy-label="Connect Craft Anything to Claude Code"><code>craft-anything-cli setup --client claude_code --dry-run
+craft-anything-cli setup --client claude_code --yes</code></pre>
+<p><code>--dry-run</code> shows what would change without writing anything. The real run registers the Craft Anything MCP server and its skill with Claude Code; <code>craft-anything-cli uninstall</code> removes them again.</p>
+<h3>4. In the app</h3>
+<p>Open <b>Settings → AI</b> and press <b>Check</b> next to Claude Code. The check only runs the program's version and sign-in status; it sends no prompt.</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li><code>claude auth status</code> shows you are signed in.</li><li><code>craft-anything-cli doctor</code> lists Claude Code as found.</li></ul></div></div></section>
+
+<section class="step" id="step-first" data-step="first"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 11</p><h2>Your first project: a game from a description</h2></header><div class="step-body prose">
+<p class="lead">The safest first run needs no original at all. You describe a small game, and Craft Anything plans it, has Claude Code build it, tests it and opens it.</p>
+<h3>In the app (Simple mode)</h3>
+<ol><li>Press <b>Make</b> and choose <b>Game</b>.</li>
+<li>Leave the address empty and type a short description, for example: <i>A snake game in Rust, arrow keys to move, score in the corner.</i></li>
+<li>Press <b>Start</b>. The plan shows four steps: Study, Build, Check, Ready.</li>
+<li>If the agent needs an answer, a question card appears. If it wants to run a new kind of command, an approval card appears (step 11).</li>
+<li>At <b>Ready</b>, press <b>Play</b> to try it, or <b>Open folder</b> to see the code. To change something, type it in the box at the bottom, for example <i>make the snake green and add a pause key</i>.</li></ol>
+<h3>The same thing from the terminal</h3>
+<pre data-copy-label="Build a game from a description"><code>craft-anything-cli rebuild - "A snake game in Rust" --rounds 1</code></pre>
+<p>The <code>-</code> means "no original". <code>--rounds 1</code> keeps it to the first build and one refinement, which keeps usage low while you learn. Questions are asked right in the terminal.</p>
+<h3>Where your project lives</h3>
+<p>New projects go to <code>Documents\Craft Anything</code> (change it under Settings → General). Each project folder contains:</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Item</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>craft.json</code></td><td>Your request, the target, the status and the history</td></tr>
+<tr><td><code>capture/</code></td><td>What was recorded from the original</td></tr>
+<tr><td><code>app/</code></td><td>The project that was built: this is your result</td></tr>
+<tr><td><code>checks/</code></td><td>Every comparison against the original</td></tr>
+<tr><td><code>investigation.cany/</code></td><td>The evidence records</td></tr>
+<tr><td><code>inbox/</code></td><td>Questions still waiting for you</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>Your game reached Ready and you could play it.</li><li>You found its code in the <code>app/</code> folder of the project.</li></ul></div></div></section>
+
+<section class="step" id="step-site" data-step="site"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 11</p><h2>Rebuild a website you own</h2></header><div class="step-body prose">
+<p class="lead">This is where the Check stage shines: the new site is compared with yours at three screen widths, and every difference goes back to the agent until they match.</p>
+<h3>In the app</h3>
+<ol><li><b>Make → Website</b>, then paste your site's address.</li>
+<li>Keep <b>Clean room</b> on. It is enough for a visual rebuild and reads nothing inside the original.</li>
+<li>Describe the result, for example: <i>Recreate this site in plain HTML and CSS, keep the layout, use my own logo from the folder.</i></li>
+<li>Press <b>Start</b> and watch Study capture the pages, Build write the project, and Check compare them.</li>
+<li>At <b>Ready</b>, preview it. Ask for changes in the box at the bottom.</li></ol>
+<h3>From the terminal</h3>
+<pre data-copy-label="Rebuild a website"><code>craft-anything-cli rebuild https://example.com "Recreate this website"</code></pre>
+<p>Replace <code>https://example.com</code> with your own site. The command line runs up to 2 refinement rounds by default; the app runs up to 6.</p>
+<h3>Keep going with the same project</h3>
+<pre data-copy-label="Continue or edit a project"><code>craft-anything-cli rebuild https://example.com "Make the header blue" --continue-in "&lt;project folder&gt;"
+craft-anything-cli rebuild - "Add a contact form" --project-folder "&lt;your folder&gt;" --existing edit</code></pre>
+<ul><li><code>--continue-in</code> picks up an earlier project where it stopped.</li>
+<li><code>--project-folder</code> with <code>--existing edit</code> works on a folder you already have and edits it in place. Without <code>edit</code>, files already there are treated as material to start from, and the app is built in <code>app/</code> beside them.</li>
+<li><code>--clean-room</code> or <code>--deep</code> sets the mode for one run.</li></ul>
+<aside class="callout"><strong>Images and text</strong><p>The agent is told not to copy logos, photos or text unless you confirm you own them. For your own site, say so in the description, or put your assets in the project folder.</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>The <code>checks/</code> folder holds comparisons at three widths.</li><li>You made one follow-up change with the box at the bottom or <code>--continue-in</code>.</li></ul></div></div></section>
+
+<section class="step" id="step-advanced" data-step="advanced"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 11</p><h2>The advanced workbench: study software in depth</h2></header><div class="step-body prose">
+<p class="lead">Switch from Simple to <b>Advanced</b> to get the full workbench. This is where you study a program yourself, with or without an agent.</p>
+<ul><li><b>Every tool, one shortcut:</b> press <code>Ctrl+K</code> (<code>Cmd+K</code> on a Mac) and type what you want, such as "functions", "screenshot" or "strings".</li>
+<li><b>Views:</b> functions, pseudo-C, disassembly, hex, call graphs, evidence and the agent console.</li>
+<li><b>Evidence panel:</b> every result with its confidence, its coverage and what it could not see. An empty result is not proof something is absent: check its coverage.</li>
+<li><b>Ask questions:</b> with an AI backend set up under Settings → AI, you can ask about what was found. Studying itself needs no AI.</li></ul>
+<h3>Turning on Deep mode</h3>
+<p>Use the mode switch in the title bar or in Settings, or one of these:</p>
+<pre data-copy-label="Deep mode"><code>craft-anything-cli settings-set --key deep_mode --value true
+craft-anything-cli rebuild https://example.com "Recreate this website" --deep</code></pre>
+<p>The first line turns Deep mode on for good (<code>--value false</code> turns it off); <code>--deep</code> uses it for one run only. Deep mode adds the tools that read code, files and page source. Use it only for software you own or may fully examine (step 03).</p>
+<h3>Optional engines</h3>
+<p>Craft Anything works on its own, and uses these free programs when they are installed. <code>doctor</code> lists which ones it found; <code>craft-anything-cli capabilities</code> shows which can be installed on your computer.</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Engine</th><th>Adds</th></tr></thead><tbody>
+<tr><td>A Chrome or Edge browser</td><td>Website capture and screenshots (needed for website projects)</td></tr>
+<tr><td>Ghidra</td><td>Richer decompiled code in Deep mode; closing the app stops a running analysis</td></tr>
+<tr><td>Java, JADX, Apktool, Vineflower</td><td>Android apps and Java programs</td></tr>
+<tr><td>adb (Android platform tools)</td><td>A connected Android phone: apps, logs, screenshots</td></tr>
+<tr><td>GDB, LLDB, Frida</td><td>Debugging and tracing programs while they run</td></tr>
+<tr><td>mitmproxy, Wireshark (tshark)</td><td>Recording and reading network traffic</td></tr>
+<tr><td>ILSpy, Rizin, objdump, Binwalk, Unblob</td><td>Second opinions on .NET, disassembly and firmware</td></tr>
+</tbody></table></div>
+<h3>A connected Android phone</h3>
+<p>With USB debugging on and adb installed, the connected-phone toolset can list apps and take screenshots, for studying your own apps on a real device.</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You opened the tool palette with <code>Ctrl+K</code> / <code>Cmd+K</code>.</li><li>You can find an evidence record and read its coverage.</li></ul></div></div></section>
+
+<section class="step" id="step-cli" data-step="cli"><header class="step-head"><span class="step-num">10</span><p class="kicker">STEP 10 / 11</p><h2>Command line, MCP and other agents</h2></header><div class="step-body prose">
+<p class="lead">Every tool in the app is also a terminal command, and the whole set can be served to any MCP client, so the agent you already use can call them.</p>
+<h3>The commands you will use most</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>rebuild</code></td><td>Study a target and have your coding agent build a new project</td></tr>
+<tr><td><code>triage</code></td><td>Open a file and run a first look at it</td></tr>
+<tr><td><code>report</code></td><td>Write a readable report from the findings (<code>report --html</code> for HTML)</td></tr>
+<tr><td><code>chat</code></td><td>Ask the AI a question about a target</td></tr>
+<tr><td><code>commands</code> · <code>capabilities</code></td><td>Every tool · what this install can do</td></tr>
+<tr><td><code>doctor</code></td><td>Check the install, agents, engines and MCP server</td></tr>
+<tr><td><code>setup</code> · <code>uninstall</code></td><td>Connect to or disconnect from coding-agent apps</td></tr>
+<tr><td><code>mcp</code></td><td>Serve the tools to any MCP client</td></tr>
+<tr><td><code>ai</code></td><td>Manage AI backends for questions (<code>ai detect</code>, <code>ai add</code>)</td></tr>
+</tbody></table></div>
+<p>Every tool is also a command: its name with dashes, so the tool <code>core_target_open</code> is <code>craft-anything-cli core-target-open</code>, and <code>craft-anything-cli &lt;tool&gt; --help</code> shows its options. Add <code>--format text</code> or <code>--format md</code> before the command for readable output instead of JSON.</p>
+<h3>Useful options for rebuild</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Option</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>--rounds N</code></td><td>Refinement rounds after the first build (default 2)</td></tr>
+<tr><td><code>--build-with</code></td><td>Choose the engine or stack for a new project: <code>unity</code>, <code>unreal</code>, <code>godot</code>, <code>rust</code> or a stack's full name</td></tr>
+<tr><td><code>--backend</code></td><td>Which coding agent builds, such as <code>"Claude Code"</code></td></tr>
+<tr><td><code>--resume</code></td><td>With <code>--continue-in</code>: carry on where a paused or interrupted run stopped</td></tr>
+<tr><td><code>--unattended</code></td><td>Answer questions with the first choice and refuse every approval, without asking</td></tr>
+<tr><td><code>--projects-dir</code></td><td>Put the new project folder somewhere else</td></tr>
+<tr><td><code>--allow-run</code></td><td>Lets tools run code or change a device without asking. Avoid it unless you trust the project</td></tr>
+</tbody></table></div>
+<h3>Connecting Codex</h3>
+<pre data-copy-label="Connect Codex"><code>craft-anything-cli setup --client codex --yes</code></pre>
+<p>This adds a Craft Anything entry to Codex's <code>config.toml</code> and keeps your old file as <code>config.toml.craft-anything.backup</code>. Sign in to Codex separately. Building from the Craft Anything app also works with Codex without any setup.</p>
+<h3>How well each agent is tested</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Agent</th><th>Status in 0.6.1</th></tr></thead><tbody>
+<tr><td>Claude Code</td><td>Supported first; the path that works today</td></tr>
+<tr><td>Codex</td><td>Adapter exists and was checked with a test model, but not yet on a real account</td></tr>
+<tr><td>Copilot, Grok Build</td><td>Connected through their command-line tools</td></tr>
+<tr><td>Gemini CLI, Qwen Code, OpenCode, goose, Hermes and others</td><td>Can be connected; testing varies by agent</td></tr>
+<tr><td>API keys (Anthropic, OpenAI, OpenRouter, xAI, local servers)</td><td>For questions and analysis; building with them is not yet tested live</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li><code>craft-anything-cli commands</code> lists the toolsets.</li><li>You know Claude Code is the agent to use for building today.</li></ul></div></div></section>
+
+<section class="step" id="step-maintain" data-step="maintain"><header class="step-head"><span class="step-num">11</span><p class="kicker">STEP 11 / 11</p><h2>Stay safe, update, remove and fix problems</h2></header><div class="step-body prose">
+<h3>Approvals: the most important safety setting</h3>
+<p class="lead">When the agent installs a project's dependencies, those commands run on your computer, and packages can run their own code while installing. Craft Anything asks before each new kind of command in a project.</p>
+<ul><li>Set allow, ask or refuse per kind of action from the approvals menu under the prompt box, or type <code>/approvals</code>.</li>
+<li>Choosing <b>Always</b> for <code>npm</code> lets every later npm command run without asking. Prefer <b>Allow once</b> until you trust a project.</li>
+<li>To install npm packages without their install scripts, run this in the project's <code>app</code> folder: <code>npm install --ignore-scripts</code></li>
+<li>Keep the default rounds while learning. Each round is another full pass by your agent and uses your Claude limits.</li></ul>
+<h3>Privacy: what goes where</h3>
+<ul><li>Studying happens on your computer. What your agent is shown goes to its provider, such as Anthropic for Claude Code, under that provider's policy.</li>
+<li>Generated pictures and 3D models are only sent to fal.ai if you turn that on and add your own key.</li></ul>
+<h3>Update and remove</h3>
+<ul><li><b>Update:</b> download the newer installer and install it over the old one. Your projects in <code>Documents\Craft Anything</code> stay. This page will move to newer versions after they are checked.</li>
+<li><b>Remove on Windows:</b> Settings → Apps → Installed apps → Craft Anything → Uninstall (portable: delete the folder).</li>
+<li><b>Remove on Mac:</b> drag Craft Anything from Applications to the Bin.</li>
+<li>Removing a project from the list does not delete its folder.</li></ul>
+<h3>Common problems</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>You see</th><th>Do this</th></tr></thead><tbody>
+<tr><td>"Sign in to Claude Code: open a terminal and run claude auth login"</td><td>Run <code>claude auth login</code>, then <code>claude auth status</code>.</td></tr>
+<tr><td>"MCP tool … core_action_approve … not found"</td><td>The Craft Anything command did not start. Run <code>craft-anything-cli doctor</code> and reinstall if needed.</td></tr>
+<tr><td>It says Claude Code must be installed separately</td><td>Only the desktop app was found. Install Claude Code (step 06).</td></tr>
+<tr><td>A web project stops at <code>npm</code></td><td>Install Node.js, then press Start again.</td></tr>
+<tr><td>Codex: "requires approval, but approval policy is never"</td><td>Run <code>craft-anything-cli setup --client codex --yes</code> again.</td></tr>
+<tr><td>Mac: "Apple could not verify craft-anything-cli"</td><td>Use the command-line tool inside the app, or allow it in System Settings → Privacy &amp; Security → Open Anyway.</td></tr>
+<tr><td>Codex not found when the Mac app starts from the Dock</td><td>Use Settings → AI → Check; the app also looks in the usual ChatGPT and Codex app folders.</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>Your approvals are set to ask for anything you do not yet trust.</li><li>You know where your projects live and that updating keeps them.</li></ul></div></div></section>
+
+<div class="guide-outro prose"><section class="iso-limits" id="limits"><p class="hud"><i class="pulse"></i>LIMITS</p><h2>Limits: what to expect from an early alpha</h2>
+<ul><li><b>A close match is not the same program.</b> The Check stage compares what it can see and test. Anything rebuilt must still be tested by you.</li><li><b>Clean room is not a sandbox.</b> Your coding agent acts as you, with its own permissions.</li><li><b>Only Claude Code is the proven build path.</b> Codex and building with API keys are not yet verified on real accounts.</li><li><b>Usage adds up.</b> Every refinement round is another full pass by your agent on your own plan.</li><li><b>An empty result does not prove absence.</b> Check the coverage reported with each piece of evidence.</li><li><b>It changes fast.</b> Version 0.6.1 came out on 2026-11-12, and new versions appear every few days. Trust <code>--help</code> and <code>doctor</code> over any tutorial.</li><li><b>What we tested.</b> The installers were checked against the official checksums, and the Windows portable build's version, health check, tool list and help text were run for real. Full rebuilds and every toolset were not run on every system; those parts follow the official documentation.</li></ul></section></div>
+
+<section class="faq" id="faq"><p class="eyebrow">FAQ</p><h2>The questions people ask most</h2><div class="faq-list">
+<details class="faq-item"><summary>Does it cost anything?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Craft Anything itself is free and has no account. Building uses your own Claude Code, billed under your own Claude plan or API agreement, and several rounds can use a lot of it.</p></div></details>
+<details class="faq-item"><summary>Do I need AI to use it?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Not to study. Every inspection tool works without AI. You need a coding agent to build, and an AI backend only if you want to ask questions about the findings.</p></div></details>
+<details class="faq-item"><summary>Will using it with Claude Code get my Claude account banned?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Craft Anything runs your own, unmodified Claude Code and never handles your login, which is how Anthropic expects local tools to work. What you ask Claude to do still has to follow Anthropic's Usage Policy, so do not use it for the uses in step 03. See step 07 of <a href="/guides/claude/">Get Started with Claude</a> for the official rules.</p></div></details>
+<details class="faq-item"><summary>Does it upload the software I study?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Studying runs on your computer. Your agent receives the findings and screenshots it needs, and your model provider handles those under its own policy. For anything sensitive, keep Clean room on and limit what you ask the agent to look at.</p></div></details>
+<details class="faq-item"><summary>Can I use it to copy an app and sell it, or to crack a program?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>No. It never bypasses DRM, logins or anti-cheat, it is told not to copy logos, photos or text you do not own, and this site does not support those uses. Rebuild your own software, build from your own ideas, or study software you are allowed to examine.</p></div></details>
+<details class="faq-item"><summary>Craft Anything or REA, which should I use?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>REA is a lighter command-line tool that helps your agent explain how a program works. Craft Anything adds a full app, a visual workbench and the build-and-compare loop. Many people use REA to understand, and Craft Anything to make.</p></div></details>
+</div></section>
+<nav class="pager"><a href="/guides/rea/"><small>Related tutorial</small><strong>REA in Practice: Let Your AI Agent Show How Software Really Works</strong></a><a class="next" href="/#guides"><small>Back</small><strong>All Guides</strong></a></nav></div></div></main>
+
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">MUZHILI</span></a><p class="footer-author">By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p><p>Follow each step with illustrated guidance. All text and images are hosted here; third-party services follow their own official terms and instructions.</p></div>
+<div class="footer-col"><p class="footer-h">Cards &amp; Accounts</p><a href="/guides/virtual-card/">Open a US Virtual Card</a><a href="/guides/smspool/">Get an International Phone Number</a><a href="/guides/saily-us-number/">Saily US Number</a><a href="/guides/claude-network/">Claude Fixed-IP Protection</a></div><div class="footer-col"><p class="footer-h">Claude &amp; Codex</p><a href="/guides/claude/">Get Started with Claude</a><a href="/guides/codex-switch/">Switch Codex Accounts</a><a href="/guides/claude-to-codex/">Move from Claude to Codex</a></div><div class="footer-col"><p class="footer-h">More Tools</p><a href="/guides/gemini-proxy/">Connect Gemini through the Official API</a><a href="/guides/grok-bot/">Install and Use Grok Bot</a><a href="/guides/openmausbot/">OpenMausBot in Practice</a><a href="/guides/rea/">REA in Practice</a><a href="/guides/craft-anything/">Craft Anything in Practice</a><a href="/guides/muse/">Sign Up for and Use Muse</a><a href="/guides/new-tools/">Recommended Tools</a><a href="/guides/more/">Learning Paths</a></div><div class="footer-col"><p class="footer-h">This Site</p><a href="/">Home</a><a href="/#guides">All Guides</a><a href="#">Back to Top</a></div></div>
+<div class="wordmark" aria-hidden="true">MUZHILI</div>
+<div class="footer-bar"><p>© 2026 MUZHILI · Illustrated Guides</p><p class="mono-s">BUILD 20261027v3a</p><p>By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="Close enlarged image">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/en/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/en/fx.js?v=paper6" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

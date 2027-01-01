@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>呼叫你的 dot：用手机查看电脑上的 OpenMausBot 团队 · MUZHILI</title><meta name="description" content="用手机呼叫 ChatGPT 里的 dot，在电脑上启动 Codex 打开 OpenMausBot 团队房间，查看 Claude 主脑及 Gemini、Codex 队友进度，并只提目标、限制和截止时间把新任务发给主脑。"><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="呼叫你的 dot：用手机查看电脑上的 OpenMausBot 团队"><meta property="og:description" content="用手机呼叫 ChatGPT 里的 dot，在电脑上启动 Codex 打开 OpenMausBot 团队房间，查看 Claude 主脑及 Gemini、Codex 队友进度，并只提目标、限制和截止时间把新任务发给主脑。"><meta property="og:type" content="website"><meta property="og:url" content="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/codex-dot-bot-team/"><meta property="og:image" content="/assets/img/codex-dot-bot-team/cover/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/assets/img/codex-dot-bot-team/cover/og.jpg">
+<meta name="author" content="小佛爷"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="MUZHILI"><meta name="application-name" content="MUZHILI">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/h3-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/h3-cover-motion-v1.css?v=paper4"><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/codex-dot-bot-team/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/codex-dot-bot-team/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/codex-dot-bot-team/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/codex-dot-bot-team/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/zh-CN/" aria-label="木智利 首页"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a>
+<nav class="topnav" id="topnav"><a href="/zh-CN/">首页</a><a href="/zh-CN/guides/virtual-card/">虚拟卡教程</a><a href="/zh-CN/#guides">全部教程</a><a href="/zh-CN/guides/claude/">Claude</a><a href="/zh-CN/guides/more/">路线</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">语言</span><select id="site-language" aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>简体中文</option></select></label><span class="sys"><i></i>28 篇在线</span><a class="btn btn-primary btn-sm mag" href="/zh-CN/#guides">开始阅读</a><button class="menu-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide h3-guide"><style id="cd-css">.cd-prompt{margin:1.1rem 0;padding:.9rem 1.1rem;border-left:3px solid #5fd0c0;background:rgba(95,208,192,.08);border-radius:0 10px 10px 0;font-style:normal}.cd-prompt p{margin:0}.cd-prompt .cd-tag{display:block;font-size:.72em;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:.35rem}.cd-prompt.cd-bad{border-left-color:#e57d6a;background:rgba(229,125,106,.08)}.cd-list{padding-left:1.2rem}.cd-list li{margin:.45rem 0}</style><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/zh-CN/">首页</a><span>/</span><a href="/zh-CN/#guides">全部教程</a><span>/</span><span>手机远程管 OpenMausBot 机器人团队</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>ChatGPT · Codex · OpenMausBot</span><h1 data-scramble>呼叫你的 dot：用手机查看电脑上的 OpenMausBot 团队</h1><p class="hero-desc">你的 OpenMausBot 机器人团队在电脑上的同一个房间里协作：主脑跑在 Claude 上，队友跑在 Gemini 和 Codex 上。人不在电脑旁时，用手机呼叫 ChatGPT 里的 dot（ChatGPT 的个人助理），它会在电脑上启动一条 Codex 任务，打开 OpenMausBot 房间查看每个机器人的状态并回报到手机。有新活要派时，Codex 只把任务要求发给 Claude 主脑：说清目标、限制和截止时间，具体做法和交付格式留给主脑自己决定。这是挺好玩的一种机器人团队玩法。</p><div class="meta"><span class="author-chip">作者：Xiao Foye (小佛爷) · <span class="author-tag">智能体先锋队成员</span></span><span><b>12</b> 步</span><span>呼叫 · 查进度 · 只提要求</span><span>核对日期 2026 年 12 月 10 日</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>图 32 · 远程团队</span><span class="live-dot">教程</span></div><div class="cover h3-cover" aria-hidden="true"><img src="/assets/img/codex-dot-bot-team/cover/cover.webp" alt="" width="1600" height="1000" style="width:100%;height:100%;object-fit:cover"></div><div class="gf-bot"><span>手机 · dot · Codex · Claude 主脑</span><span>OpenMausBot 团队</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section><div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>目录</span><span class="side-count"><b class="cur">1</b> / 12</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-need" data-step="need"><span class="n">01</span><span class="t">准备条件</span></a></li>
+<li><a href="#step-desktop" data-step="desktop"><span class="n">02</span><span class="t">安装 ChatGPT 桌面端</span></a></li>
+<li><a href="#step-dot" data-step="dot"><span class="n">03</span><span class="t">授权 dot 使用电脑</span></a></li>
+<li><a href="#step-pair" data-step="pair"><span class="n">04</span><span class="t">配对手机</span></a></li>
+<li><a href="#step-ready" data-step="ready"><span class="n">05</span><span class="t">保持电脑在线待命</span></a></li>
+<li><a href="#step-cu" data-step="cu"><span class="n">06</span><span class="t">开启 OpenMausBot 的电脑操控权限</span></a></li>
+<li><a href="#step-learn" data-step="learn"><span class="n">07</span><span class="t">先了解常用 AI 工具</span></a></li>
+<li><a href="#step-call" data-step="call"><span class="n">08</span><span class="t">呼叫 dot 查看房间进度</span></a></li>
+<li><a href="#step-read" data-step="read"><span class="n">09</span><span class="t">在手机上看回报</span></a></li>
+<li><a href="#step-ask" data-step="ask"><span class="n">10</span><span class="t">只提要求，不写做法</span></a></li>
+<li><a href="#step-post" data-step="post"><span class="n">11</span><span class="t">把新任务发给主脑</span></a></li>
+<li><a href="#step-safe" data-step="safe"><span class="n">12</span><span class="t">管好权限与安全</span></a></li>
+</ol><a class="side-faq" href="#faq">常见问题</a></div></aside><div class="steps">
+
+<section class="step" id="step-need" data-step="need"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 12</p><h2>准备条件</h2></header><div class="step-body prose">
+<p class="lead">你需要准备三样东西：装有最新版 ChatGPT 的手机、装有最新版 ChatGPT 桌面端的 Windows 电脑或 Mac，以及同一台电脑上保持打开的 <b>OpenMausBot</b> 桌面端（你的机器人团队都在同一个房间里）。手机和电脑两端要登录同一个 ChatGPT 账号和工作区。</p>
+<ul class="cd-list">
+<li><b>机器人团队：</b>一个房间里配好跑在 Claude 上的主脑，以及跑在 Gemini 和 Codex 上的队友。记下房间名和主脑名字。下面的示例以房间名<b>教程更新</b>、主脑名 <b>@Chief</b> 为例。</li>
+<li><b>订阅方案：</b>所有 ChatGPT 方案都包含 Codex，Free 和 Go 也可以用。dot 有单独的适用范围：OpenAI 列出的支持方案包括受支持国家/地区的 Plus、Pro、Business Standard 和 Business Premium，Enterprise 默认开启。实际可用情况仍可能因分批推送和工作区设置而异。</li>
+<li><b>团队/企业账号：</b>如果用的是受管工作区，可能需要管理员先开启远程访问、dot 对电脑的访问权限或 Computer Use（电脑操控）。</li>
+</ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：整体联动方式"><img src="/assets/img/codex-dot-bot-team/f-flow.webp" alt="整体联动方式" width="1280" height="800" loading="lazy"></div><figcaption><strong>整体联动方式</strong><span>手机呼叫 dot，dot 在电脑上启动 Codex，Codex 进入 OpenMausBot 房间查进度或发任务，由 Claude 主脑带着 Gemini 和 Codex 机器人干活。</span></figcaption></figure>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：ChatGPT Remote：用手机操控电脑上的任务"><img src="/assets/img/codex-dot-bot-team/s-01.webp" alt="ChatGPT Remote：用手机操控电脑上的任务" width="1280" height="800" loading="lazy"></div><figcaption><strong>ChatGPT Remote：用手机操控电脑上的任务</strong><span>OpenAI 官方页面，介绍如何通过 ChatGPT 手机端控制电脑上的 Codex 任务。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://chatgpt.com/remote/" rel="noopener noreferrer" target="_blank">打开 ChatGPT Remote</a><a class="btn btn-sm" href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" rel="noopener noreferrer" target="_blank">查看 Codex 适用方案</a></div>
+</div></section>
+
+<section class="step" id="step-desktop" data-step="desktop"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 12</p><h2>安装或更新 ChatGPT 桌面端</h2></header><div class="step-body prose">
+<p class="lead">在运行 OpenMausBot 的电脑上，从 OpenAI 官方下载页获取 Windows 或 Mac 版 ChatGPT 桌面端，登录账号并在里面打开 <b>Codex</b>。</p>
+<p>自 2026 年 7 月起，Windows 和 Mac 上的 Codex 都已整合进 ChatGPT 桌面端。如果电脑上还装着旧版独立 Codex 应用，请先更新。本教程以 Windows 电脑为例，Mac 上除特别说明外操作相同。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：ChatGPT 官方下载页"><img src="/assets/img/codex-dot-bot-team/s-02.webp" alt="ChatGPT 官方下载页" width="1280" height="800" loading="lazy"></div><figcaption><strong>ChatGPT 官方下载页</strong><span>按你的电脑系统选择对应的桌面端，只从 OpenAI 官方页面下载。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://chatgpt.com/download/" rel="noopener noreferrer" target="_blank">下载 ChatGPT 桌面端</a></div>
+</div></section>
+
+<section class="step" id="step-dot" data-step="dot"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 12</p><h2>授权 dot 使用这台电脑</h2></header><div class="step-body prose">
+<p class="lead"><b>dot</b> 是 ChatGPT 里可以发消息也能直接语音呼叫的个人助理。如果还没有创建，先在 ChatGPT 里打开 <b>dots</b>（助理入口）按引导完成初始化。接着在运行 OpenMausBot 的电脑上，打开你的 dot 资料页，在 <b>Computers</b>（电脑）下找到这台电脑，点击 <b>Allow</b>（允许），再点 <b>Allow access</b>（允许访问）确认。</p>
+<p>授权之后，你在手机上给 dot 打电话或发消息时，它就能在这台电脑上启动或继续运行 Codex 任务。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：把电脑连接到 dot"><img src="/assets/img/codex-dot-bot-team/s-03.webp" alt="把电脑连接到 dot" width="1280" height="800" loading="lazy"></div><figcaption><strong>把电脑连接到 dot</strong><span>OpenAI 的 dot 帮助页：在“Computers”下方允许 dot 使用你指定的电脑。</span></figcaption></figure>
+<aside class="callout"><strong>两项权限是分开的</strong><p>允许 dot 使用这台电脑（本步）和把手机与电脑配对（下一步）是两套独立开关，必须分别开启。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://learn.chatgpt.com/docs/dots/computers-and-apps?site_locale=en" rel="noopener noreferrer" target="_blank">将电脑连接到 dot</a><a class="btn btn-sm" href="https://learn.chatgpt.com/docs/dots/getting-started?site_locale=en" rel="noopener noreferrer" target="_blank">dot 入门说明</a></div>
+</div></section>
+
+<section class="step" id="step-pair" data-step="pair"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 12</p><h2>将手机与电脑配对</h2></header><div class="step-body prose">
+<p class="lead">在电脑上的 ChatGPT 里进入 <b>Settings → Connections → Control this Mac or PC</b>（设置 → 连接 → 控制这台 Mac 或 PC），点击 <b>Set up</b>（设置）或 <b>Add</b>（添加），同意远程访问并用手机扫描二维码。随后在手机版 ChatGPT 里用同一个账号和工作区完成配对。</p>
+<p>配对完成后，手机端的 <b>Codex</b>（部分版本显示为 <b>Remote</b>（远程））下就会出现这台电脑。通过这层配对，你可以在手机上直接点开 dot 启动的 Codex 任务，查看回复和截图，也能远程处理它的审批提示。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：OpenAI 远程连接官方指南"><img src="/assets/img/codex-dot-bot-team/s-04.webp" alt="OpenAI 远程连接官方指南" width="1280" height="800" loading="lazy"></div><figcaption><strong>OpenAI 远程连接官方指南</strong><span>通过 ChatGPT 手机端远程控制 Mac 或 PC 的官方配置步骤。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://learn.chatgpt.com/docs/remote-connections?site_locale=en" rel="noopener noreferrer" target="_blank">远程连接指南</a></div>
+</div></section>
+
+<section class="step" id="step-ready" data-step="ready"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 12</p><h2>保持电脑在线待命</h2></header><div class="step-body prose">
+<p class="lead">让 ChatGPT 和 OpenMausBot 都保持打开状态，并确保电脑不休眠、不掉线。插上电源，如果你的版本在 ChatGPT 的 <b>Settings → Connections</b> 里提供了防休眠选项，顺手打开它。</p>
+<p>一旦电脑进入睡眠、断网或关闭了 ChatGPT，远程控制就会暂停，直到恢复为止。如果用的是 Mac 笔记本，接通电源后保持开盖，或先接外接显示器再合盖。</p>
+</div></section>
+
+<section class="step" id="step-cu" data-step="cu"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 12</p><h2>为 OpenMausBot 开启 Computer Use</h2></header><div class="step-body prose">
+<p class="lead">Codex 是通过 <b>Computer Use</b> 来读取和操作 OpenMausBot 窗口的。在电脑上的 ChatGPT 里打开 <b>Settings → Computer use</b>（设置 → 电脑操控），在 <b>Control</b>（控制）下找到 <b>Any App</b>（任意应用）并按提示完成设置。当 Codex 首次请求操作 <b>OpenMausBot</b> 窗口时，批准这个应用即可。</p>
+<p>在 Mac 上，如果系统弹窗提示，请授予屏幕录制和辅助功能权限。在 Windows 上，Computer Use 在前台桌面运行：需要保持系统处于解锁状态，并让 OpenMausBot 窗口留在当前活动桌面上。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：OpenAI Computer Use 官方指南"><img src="/assets/img/codex-dot-bot-team/s-05.webp" alt="OpenAI Computer Use 官方指南" width="1280" height="800" loading="lazy"></div><figcaption><strong>OpenAI Computer Use 官方指南</strong><span>介绍如何允许 Codex 操作电脑上的应用以及应用授权方式。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://learn.chatgpt.com/docs/computer-use?site_locale=en" rel="noopener noreferrer" target="_blank">Computer Use 指南</a></div>
+</div></section>
+
+<section class="step" id="step-learn" data-step="learn"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 12</p><h2>先让 dot 了解你常用的 AI 工具</h2></header><div class="step-body prose">
+<p class="lead">正式交待任务前，先让 dot 看一遍你的电脑。Codex 会用 Computer Use 把你电脑上的 AI 工具列出来，整理成一份简短的笔记，交给你确认。之后你再安排做事时，它会直接结合你手头已有的工具来规划，不再靠猜。</p>
+<blockquote class="cd-prompt"><span class="cd-tag">语音说或打字发</span><p>在我连上的那台电脑上启动一条 Codex 任务。用 Computer Use 列出这台电脑上的 AI 工具：查看任务栏、「开始」菜单、已打开的窗口，以及浏览器的书签和已打开的标签页。在 OpenMausBot 里，列出我的所有房间以及每个房间里的机器人；如果界面上显示了每个机器人运行的模型，也一并记下来。把这些信息整理成一份简短的笔记，命名为「我的 AI 工具」，保存到我的「文档」文件夹里，写明每个工具的名称、我可能用它做什么（这一项标成推测，等我确认），以及怎么打开它。不要点开任何聊天记录、邮件或密码管理器，除了保存这份笔记，不要登录账号、安装软件或修改任何内容。</p></blockquote>
+<p>在 Codex 任务里看一遍这份笔记，写得不对的地方直接改掉。以后提新需求时，让 dot 用同一台电脑，开头加上一句“先读一下「文档」里的「我的 AI 工具」笔记”，这样它就会结合你电脑上现有的工具来安排活。需要团队来做的，就让它把需求发给 OpenMausBot 房间里的 <b>@Chief</b>，做法见第 11 步。以后换了或新装了工具，让它顺手更新这份笔记就行。</p>
+</div></section>
+
+<section class="step" id="step-call" data-step="call"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 12</p><h2>呼叫 dot 做一次只读进度检查</h2></header><div class="step-body prose">
+<p class="lead">在手机上打开 ChatGPT 里与 dot 的对话，点电话图标直接语音呼叫，或者打字也可以。说清要连哪台电脑、查 OpenMausBot 里哪个房间。挂断电话后，Codex 任务会在后台继续跑完。</p>
+<blockquote class="cd-prompt"><span class="cd-tag">语音说或打字发</span><p>在我连上的那台电脑上启动一条 Codex 任务。用 Computer Use 打开 OpenMausBot 并进入“教程更新”房间。读一下最新消息，告诉我哪些已经完成、哪些机器人正在干活或空闲、有没有卡在等我处理的地方。如果某个机器人的状态看不到，如实说明。把房间截图附到任务里。不要发送任何消息，也不要改动任何内容。</p></blockquote>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：在 ChatGPT 里呼叫 dot"><img src="/assets/img/codex-dot-bot-team/s-06.webp" alt="在 ChatGPT 里呼叫 dot" width="1280" height="800" loading="lazy"></div><figcaption><strong>在 ChatGPT 里呼叫 dot</strong><span>OpenAI 帮助页，介绍如何在 ChatGPT 应用中给 dot 发消息或打电话。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://learn.chatgpt.com/docs/dots/channels?site_locale=en" rel="noopener noreferrer" target="_blank">给 dot 发消息或打电话</a></div>
+</div></section>
+
+<section class="step" id="step-read" data-step="read"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 12</p><h2>在手机上查看进度回报</h2></header><div class="step-body prose">
+<p class="lead">从 dot 的回复里直接点开对应的 Codex 任务，或者在手机端的 <b>Codex</b>（或 <b>Remote</b>）里找到你的电脑再点进去。看看摘要和房间截图。</p>
+<p>核对每个机器人现在的状态：正在运行、空闲，还是在等你确认。如果 Codex 只看到一条较早的消息，可以看消息时间来判断这个机器人上次汇报是什么时候。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：Codex 在 OpenMausBot 房间里看到的画面"><img src="/assets/img/codex-dot-bot-team/f-room.webp" alt="Codex 在 OpenMausBot 房间里看到的画面" width="1280" height="800" loading="lazy"></div><figcaption><strong>Codex 在 OpenMausBot 房间里看到的画面</strong><span>示意图：左侧栏里的房间、最新消息记录以及各个机器人的状态。你自己的房间界面会有所不同。</span></figcaption></figure>
+</div></section>
+
+<section class="step" id="step-ask" data-step="ask"><header class="step-head"><span class="step-num">10</span><p class="kicker">STEP 10 / 12</p><h2>只提要求，不规定做法</h2></header><div class="step-body prose">
+<p class="lead">新任务只发给一个入口：房间里的 Claude 主脑。只说清做完时必须满足的条件——目标、限制和截止时间。不要规定具体步骤，不要指定哪个机器人干哪块，也不要写死交付格式。具体怎么拆、怎么分给 Gemini 和 Codex 机器人、怎么验收结果，全交给主脑决定。</p>
+<ul class="cd-list">
+<li>“@Chief 周五之前把中英文配置说明核对一致。作者署名和现有的分享链接保持原样不动。”</li>
+<li>“@Chief 设置页重启后要能记住用户选好的语言，原有偏好设置必须继续正常生效。”</li>
+<li>“@Chief 今天中午前，结账流程要能正常处理测试支付成功、拒付和重复提交三种情况，只用测试数据。”</li>
+<li>“@Chief 手机端配置指南要让第一次看的人也能轻松看懂，所有菜单名要和当前应用保持一致。我确认前先不要发布。”</li>
+<li>“@Chief 下午 4 点前把字幕准备好，保留原意，去掉所有个人隐私信息。”</li>
+</ul>
+<blockquote class="cd-prompt cd-bad"><span class="cd-tag">管得太细（反面）</span><p>@Chief 让 Gemini 打开帮助页面，把每条说明复制到表格里，再让 Codex 按顺序核对每一行，最后导出成 PDF。</p></blockquote>
+<blockquote class="cd-prompt"><span class="cd-tag">只提要求（正面）</span><p>@Chief 周四前把所有配置说明核对一遍，确保与当前官方文档一致。文档里没写清楚的地方标出来。不要修改线上网站。</p></blockquote>
+<p>第一条替主脑定死了派谁干、按哪几步走、交什么文件格式；第二条只交代了“什么算完成”和“不能碰什么”，把怎么做成留给主脑挑最好的办法。</p>
+</div></section>
+
+<section class="step" id="step-post" data-step="post"><header class="step-head"><span class="step-num">11</span><p class="kicker">STEP 11 / 12</p><h2>把新任务发到房间里给主脑</h2></header><div class="step-body prose">
+<p class="lead">给 dot 打电话或发消息，明确让它代发一条消息，并给出房间名和原文。Codex 会打开 OpenMausBot、切到指定房间、把消息发给 <b>@Chief</b>，并确认消息已经出现在房间里。之后在手机上打开这条 Codex 任务，看一眼发送确认即可。</p>
+<blockquote class="cd-prompt"><span class="cd-tag">语音说或打字发</span><p>在我连上的那台电脑上，用 Computer Use 打开 OpenMausBot 里的“教程更新”房间。一字不差地发送下面这条消息，并确认它已经出现在房间里：“@Chief 周四前把所有配置说明核对一遍，确保与当前官方文档一致。文档里没写清楚的地方标出来。不要修改线上网站。”</p></blockquote>
+<p>消息发出后，接下来的活由 Claude 主脑接手：它会自己拆分给 Gemini 和 Codex 机器人并复核结果，Codex 这边只负责把话带到。过一会儿想看进展，重复第 08 步的只读检查就行。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：把要求发给主脑后的分工"><img src="/assets/img/codex-dot-bot-team/f-post.webp" alt="把要求发给主脑后的分工" width="1280" height="800" loading="lazy"></div><figcaption><strong>把要求发给主脑后的分工</strong><span>示意图：Codex 把任务要求发给 @Chief，再由主脑拆给 Gemini 和 Codex 机器人并行推进。</span></figcaption></figure>
+</div></section>
+
+<section class="step" id="step-safe" data-step="safe"><header class="step-head"><span class="step-num">12</span><p class="kicker">STEP 12 / 12</p><h2>把访问权限始终握在自己手里</h2></header><div class="step-body prose">
+<p class="lead">每次点同意前先看清审批提示的内容。密码和验证码只在对应服务自己的登录界面输入，绝不要发进任何聊天框。用完记得锁屏。</p>
+<p>以后想收回权限，可以在 dot 的 <b>Computers</b> 下移除这台电脑，在电脑端 ChatGPT 的 <b>Settings → Connections</b> 里移除手机，再到 <b>Settings → Computer use</b> 检查并撤销 OpenMausBot 的应用授权。</p>
+<aside class="callout"><strong>说明</strong><p>本教程中的 OpenAI 菜单名称来自 OpenAI 官方页面，核对日期为 2026 年 12 月 10 日。OpenAI 后续可能调整菜单命名，如果界面显示有出入，请以当前官方页面为准。</p></aside>
+</div></section>
+<section class="guide-index prose" id="link-index"><style id="gi-css">.guide-index{margin:3.5rem 0 1rem}.guide-index h3{margin-top:1.6rem}.guide-index .gi-list{list-style:none;padding:0;margin:.6rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.5rem}.guide-index .gi-list li{margin:0;padding:.55rem .8rem;border:1px solid rgba(127,127,127,.25);border-radius:10px}.guide-index .gi-list a{font-weight:600}.guide-index .gi-list small{display:block;opacity:.6;font-size:.78em;word-break:break-all}</style>
+<h2>教程链接索引</h2>
+<p>可以通过以下链接直达任意步骤、打开官方页面，或阅读本站相关教程。</p>
+<h3>本教程步骤</h3>
+<ol class="gi-list">
+<li><a href="#step-need">01 准备条件</a><small>#step-need</small></li>
+<li><a href="#step-desktop">02 安装 ChatGPT 桌面端</a><small>#step-desktop</small></li>
+<li><a href="#step-dot">03 授权 dot 使用电脑</a><small>#step-dot</small></li>
+<li><a href="#step-pair">04 配对手机</a><small>#step-pair</small></li>
+<li><a href="#step-ready">05 保持电脑在线待命</a><small>#step-ready</small></li>
+<li><a href="#step-cu">06 开启 OpenMausBot 的电脑操控权限</a><small>#step-cu</small></li>
+<li><a href="#step-learn">07 让 dot 了解你常用的 AI 工具</a><small>#step-learn</small></li>
+<li><a href="#step-call">08 呼叫 dot 查看房间进度</a><small>#step-call</small></li>
+<li><a href="#step-read">09 在手机上看回报</a><small>#step-read</small></li>
+<li><a href="#step-ask">10 只提要求，不写做法</a><small>#step-ask</small></li>
+<li><a href="#step-post">11 把新任务发给主脑</a><small>#step-post</small></li>
+<li><a href="#step-safe">12 管好权限与安全</a><small>#step-safe</small></li>
+</ol>
+<h3>官方页面</h3>
+<ol class="gi-list">
+<li><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" rel="noopener noreferrer" target="_blank">在 ChatGPT 中向更多用户开放 dot</a><small>openai.com</small></li>
+<li><a href="https://learn.chatgpt.com/docs/dots/computers-and-apps?site_locale=en" rel="noopener noreferrer" target="_blank">将电脑和应用连接到你的 dot</a><small>learn.chatgpt.com</small></li>
+<li><a href="https://learn.chatgpt.com/docs/dots/channels?site_locale=en" rel="noopener noreferrer" target="_blank">给 dot 发消息或打电话</a><small>learn.chatgpt.com</small></li>
+<li><a href="https://learn.chatgpt.com/docs/remote-connections?site_locale=en" rel="noopener noreferrer" target="_blank">远程连接指南</a><small>learn.chatgpt.com</small></li>
+<li><a href="https://learn.chatgpt.com/docs/computer-use?site_locale=en" rel="noopener noreferrer" target="_blank">Computer Use 指南</a><small>learn.chatgpt.com</small></li>
+<li><a href="https://chatgpt.com/remote/" rel="noopener noreferrer" target="_blank">ChatGPT Remote</a><small>chatgpt.com/remote</small></li>
+<li><a href="https://chatgpt.com/download/" rel="noopener noreferrer" target="_blank">ChatGPT 桌面端下载</a><small>chatgpt.com/download</small></li>
+<li><a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" rel="noopener noreferrer" target="_blank">在不同 ChatGPT 方案中使用 Codex</a><small>help.openai.com</small></li>
+<li><a href="https://learn.chatgpt.com/docs/changelog?site_locale=en" rel="noopener noreferrer" target="_blank">ChatGPT 与 Codex 更新日志</a><small>learn.chatgpt.com/docs/changelog</small></li>
+</ol>
+<h3>本站相关教程</h3>
+<ol class="gi-list">
+<li><a href="/zh-CN/guides/openmausbot/">OpenMausBot 实战：组一支机器人团队，替代 Grok Bot</a><small>/guides/openmausbot/</small></li>
+<li><a href="/zh-CN/guides/claude/">Claude 使用</a><small>/guides/claude/</small></li>
+<li><a href="/zh-CN/guides/codex-switch/">使用官方登录切换 Codex 账号</a><small>/guides/codex-switch/</small></li>
+<li><a href="/zh-CN/guides/claude-to-codex/">Claude 迁移到 Codex</a><small>/guides/claude-to-codex/</small></li>
+<li><a href="/zh-CN/guides/more/">路线</a><small>/guides/more/</small></li>
+</ol>
+<h3>本站</h3>
+<ol class="gi-list">
+<li><a href="/zh-CN/">首页</a><small>/</small></li>
+<li><a href="/zh-CN/#guides">全部教程</a><small>/#guides</small></li>
+<li><a href="https://muzhili.toolstudio-global.workers.dev/zh-CN/wall/">留言墙（提问 · 求教程）</a><small>/wall/</small></li>
+</ol>
+</section>
+<div class="guide-outro prose"><p class="h3-version">OpenAI 官方页面核对日期 2026 年 12 月 10 日 · 房间名与消息均为示例 · OpenMausBot 配图为示意图。</p></div>
+<section class="faq" id="faq"><p class="eyebrow">常见问题</p><h2>远程机器人团队常见问题</h2><div class="faq-list">
+<details class="faq-item"><summary>“Codex dot”是官方名称吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>OpenAI 对这位个人助理的叫法是 <b>dot</b>。你在 ChatGPT 里给它发消息或打电话，它就能在你授权过的电脑上启动或继续 Codex 任务。<b>ChatGPT Remote</b> 则是手机和电脑之间的远程连接，用来查看并操控这条 Codex 任务。</p></div></details>
+<details class="faq-item"><summary>Windows 能用吗？需要什么版本？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>可以。OpenAI 在桌面端 26.527 版本（2026 年 5 月）加入了 Windows 远程访问和前台 Computer Use，并在 26.623 版本（2026 年 6 月）全面开放远程控制。OpenAI 官方配置指南要求使用最新版桌面端和手机端，开始前先把两端都更新到最新。</p></div></details>
+<details class="faq-item"><summary>为什么要把所有任务都交给主脑？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Claude 主脑在一条消息里就能拿到完整需求，再拆给 Gemini 和 Codex 机器人并行处理，并按同一个目标验收结果。如果挨个分别派活，最后就没人替整件事把关。</p></div></details>
+<details class="faq-item"><summary>OpenMausBot 弹出登录或确认提示怎么办？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>先让 Codex 告诉你 OpenMausBot 在等什么、是哪个机器人需要你介入。登录操作请自己到对应服务的登录页面完成，验证码不要发进任何聊天框。处理完后再让 Codex 查一次房间进度。</p></div></details>
+<details class="faq-item"><summary>Codex 看不到房间画面，该查哪里？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>按顺序检查这几项：电脑是否保持唤醒且联网、ChatGPT 和 OpenMausBot 是否都开着、Windows 是否已解锁且 OpenMausBot 窗口在当前活动桌面上，以及 OpenMausBot 是否已获得 Computer Use 授权。</p></div></details>
+<details class="faq-item"><summary>手机上实际会收到哪些信息？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>实际任务都在你的电脑上运行。OpenAI 的远程连接会通过安全中继把进展同步到已配对的手机，包括 Codex 回复、截图和审批提示。截图遵循你的 ChatGPT 数据控制设置，查进度前记得先关掉隐私窗口。</p></div></details>
+</div></section><nav class="pager"><a href="/zh-CN/guides/openmausbot/"><small>相关教程</small><strong>OpenMausBot 实战</strong></a><a class="next" href="/zh-CN/#guides"><small>返回</small><strong>全部教程</strong></a></nav></div></div></main>
+
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/zh-CN/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a><p class="footer-author">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p><p>按图走完每一步。所有图文均在本站托管，第三方服务以其官方说明为准。</p></div>
+<div class="footer-col"><p class="footer-h">开卡与账号</p><a href="/zh-CN/guides/virtual-card/">美国虚拟卡开卡</a><a href="/zh-CN/guides/smspool/">购买海外手机号</a><a href="/zh-CN/guides/saily-us-number/">Saily 美国号码</a><a href="/zh-CN/guides/claude-network/">Claude 固定 IP 保护</a></div><div class="footer-col"><p class="footer-h">Claude 与 Codex</p><a href="/zh-CN/guides/claude/">Claude 使用</a><a href="/zh-CN/guides/codex-switch/">Codex 账号切换</a><a href="/zh-CN/guides/claude-to-codex/">Claude 迁移到 Codex</a></div><div class="footer-col"><p class="footer-h">更多工具</p><a href="/zh-CN/guides/gemini-proxy/">通过官方 API 连接 Gemini</a><a href="/zh-CN/guides/grok-bot/">Grok Bot 安装使用</a><a href="/zh-CN/guides/openmausbot/">OpenMausBot 实战</a><a href="/zh-CN/guides/rea/">REA 实战</a><a href="/zh-CN/guides/craft-anything/">Craft Anything 实战</a><a href="/zh-CN/guides/gemini-student-unlock/">Gemini 学生优惠资格</a><a href="/zh-CN/guides/codex-dot-bot-team/">手机远程管 OpenMausBot 团队</a><a href="/zh-CN/guides/chatgpt-plus-virtual-card/">ChatGPT Plus 订阅</a><a href="/zh-CN/guides/ju-zhong-hua/">聚众华 (Ju Zhong Hua) 收件箱</a><a href="/zh-CN/guides/domain-email-feishu/">飞书域名邮箱</a><a href="/zh-CN/guides/yuanqi-ai-bid/">元麒AI标书实战</a><a href="/zh-CN/guides/obsidian-orca/">Obsidian + Orca</a><a href="/zh-CN/guides/google-account-troubleshooting/">Google 账号故障排查</a><a href="/zh-CN/guides/google-account-appeal/">Google 账号申诉</a><a href="/zh-CN/guides/muse/">Muse 注册使用</a><a href="/zh-CN/guides/new-tools/">工具推荐</a><a href="/zh-CN/guides/more/">学习路线</a></div><div class="footer-col"><p class="footer-h">本站</p><a href="/zh-CN/">首页</a><a href="/zh-CN/#guides">全部教程</a><a data-top="" href="#top">回到顶部</a></div></div>
+<div class="wordmark" aria-hidden="true">木智利</div>
+<div class="footer-bar"><p>© 2026 木智利 · 图文教程</p><p class="mono-s">BUILD 20261027v3a</p><p>作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="关闭大图">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/zh-CN/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/zh-CN/fx.js?v=paper6" defer></script><script src="/assets/js/vultr-cover.js?v=paper4" defer></script><script src="/assets/js/h3-cover-motion-v1.js?v=paper4" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

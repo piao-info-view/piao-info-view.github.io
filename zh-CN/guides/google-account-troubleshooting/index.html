@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Google 账号故障排查：手机验证和国家/地区设置 · MUZHILI</title><meta name="description" content="谷歌账号登录卡在二维码或短信验证：三种解决方法。另附 11 个 Google 官方设置直链，分清账号归属国、付款资料国家和 Play 商店地区。"><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Google 账号故障排查：手机验证和国家/地区设置"><meta property="og:description" content="谷歌账号登录卡在二维码或短信验证：三种解决方法。另附 11 个 Google 官方设置直链，分清账号归属国、付款资料国家和 Play 商店地区。"><meta property="og:type" content="website"><meta property="og:url" content="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/google-account-troubleshooting/"><meta property="og:image" content="/assets/img/google-account-troubleshooting/cover/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/assets/img/google-account-troubleshooting/cover/og.jpg">
+<meta name="author" content="小佛爷"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="MUZHILI"><meta name="application-name" content="MUZHILI">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/h3-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/h3-cover-motion-v1.css?v=paper4"><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/google-account-troubleshooting/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/google-account-troubleshooting/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/google-account-troubleshooting/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/google-account-troubleshooting/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/zh-CN/" aria-label="木智利 首页"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a>
+<nav class="topnav" id="topnav"><a href="/zh-CN/">首页</a><a href="/zh-CN/guides/virtual-card/">虚拟卡教程</a><a href="/zh-CN/#guides">全部教程</a><a href="/zh-CN/guides/claude/">Claude</a><a href="/zh-CN/guides/more/">路线</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">语言</span><select id="site-language" aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>简体中文</option></select></label><span class="sys"><i></i>28 篇在线</span><a class="btn btn-primary btn-sm mag" href="/zh-CN/#guides">开始阅读</a><button class="menu-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide h3-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/zh-CN/">首页</a><span>/</span><a href="/zh-CN/#guides">全部教程</a><span>/</span><span>Google 账号故障排查</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>Google 账号 · 登录与设置</span><h1 data-scramble>Google 账号故障排查</h1><p class="hero-desc">谷歌账号登录卡在二维码或短信验证：三种解决方法。另附 11 个 Google 官方设置直链，分清账号归属国、付款资料国家和 Play 商店地区。</p><div class="meta"><span class="author-chip">作者：Xiao Foye (小佛爷) · <span class="author-tag">智能体先锋队成员</span></span><span><b>15</b> 步</span><span>验证 · 国家/地区设置 · 账单</span><span>核对日期 2026 年 12 月 2 日</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>图 29 · 账号故障排查</span><span class="live-dot">教程</span></div><div class="cover h3-cover" aria-hidden="true"><img src="/assets/img/google-account-troubleshooting/cover/cover.webp" alt="" width="1600" height="1000" style="width:100%;height:100%;object-fit:cover"></div><div class="gf-bot"><span>登录 · 国家/地区 · 账单</span><span>Google 账号故障排查</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section><div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>目录</span><span class="side-count"><b class="cur">1</b> / 15</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-stuck" data-step="stuck"><span class="n">01</span><span class="t">卡住的场景</span></a></li>
+<li><a href="#step-youtube" data-step="youtube"><span class="n">02</span><span class="t">方法一：YouTube 扫码</span></a></li>
+<li><a href="#step-cloud-shell" data-step="cloud-shell"><span class="n">03</span><span class="t">方法二：Cloud Shell</span></a></li>
+<li><a href="#step-gmail-app" data-step="gmail-app"><span class="n">04</span><span class="t">方法三：Gmail App</span></a></li>
+<li><a href="#step-account-country" data-step="account-country"><span class="n">05</span><span class="t">① 查账号归属国</span></a></li>
+<li><a href="#step-country-form" data-step="country-form"><span class="n">06</span><span class="t">② 申请修改账号关联国家</span></a></li>
+<li><a href="#step-payments" data-step="payments"><span class="n">07</span><span class="t">③ Google Payments 付款中心</span></a></li>
+<li><a href="#step-play-country" data-step="play-country"><span class="n">08</span><span class="t">④ Google Play 商店地区</span></a></li>
+<li><a href="#step-personal-info" data-step="personal-info"><span class="n">09</span><span class="t">⑤ 账号基础信息</span></a></li>
+<li><a href="#step-maps" data-step="maps"><span class="n">10</span><span class="t">⑥ 地图常用地址</span></a></li>
+<li><a href="#step-youtube-region" data-step="youtube-region"><span class="n">11</span><span class="t">⑦ YouTube 显示地区</span></a></li>
+<li><a href="#step-google-one" data-step="google-one"><span class="n">12</span><span class="t">⑧ Google One / AI 会员</span></a></li>
+<li><a href="#step-student" data-step="student"><span class="n">13</span><span class="t">⑨ AI 学生优惠</span></a></li>
+<li><a href="#step-subscriptions" data-step="subscriptions"><span class="n">14</span><span class="t">⑩ Google Play 订阅</span></a></li>
+<li><a href="#step-delete-service" data-step="delete-service"><span class="n">15</span><span class="t">⑪ 删除特定服务（慎点）</span></a></li>
+</ol></div></aside><div class="steps">
+
+<section class="step" id="step-stuck" data-step="stuck"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 15</p><h2>卡住的场景</h2></header><div class="step-body prose">
+<p class="lead">登录时弹出二维码，手机扫了没反应；或者要短信验证码，一直收不到。账号卡在这一步登不进去。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：Google 验证页面"><img src="/assets/img/google-account-troubleshooting/verify-screen.webp" alt="Google 验证页面" width="1440" height="800" loading="lazy"></div><figcaption><strong>Google 验证页面</strong><span>登录时弹出的二维码验证页。</span></figcaption></figure>
+</div></section>
+
+<section class="step" id="step-youtube" data-step="youtube"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 15</p><h2>方法一：YouTube 扫码法（最简单）</h2></header><div class="step-body prose">
+<ol class="nt-steps">
+<li><p>手机安装 YouTube，随便登录一个谷歌账号。</p></li>
+<li><p>用手机扫登录时弹出的那个二维码。</p></li>
+<li><p>会跳转到 YouTube，点<b>验证</b>。</p></li>
+<li><p>回到电脑重新登录，账号就正常了。</p></li>
+</ol>
+</div></section>
+
+<section class="step" id="step-cloud-shell" data-step="cloud-shell"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 15</p><h2>方法二：Cloud Shell 法（最常用）</h2></header><div class="step-body prose">
+<ol class="nt-steps">
+<li><p>电脑打开 Google Cloud 控制台，登录被卡的那个账号。</p></li>
+<li><p>点右上角的<b>激活 Cloud Shell</b>。</p></li>
+<li><p>在终端里输入 <code>gemini</code>，按回车。</p></li>
+<li><p>点终端给出的验证链接，选择手机号短信验证。</p></li>
+<li><p>验证完回去重新登录，直接就能过。</p></li>
+</ol>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://console.cloud.google.com/" rel="noopener noreferrer" target="_blank">打开 Google Cloud 控制台</a></div>
+</div></section>
+
+<section class="step" id="step-gmail-app" data-step="gmail-app"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 15</p><h2>方法三：Gmail App 挂载法（成功率最高）</h2></header><div class="step-body prose">
+<ol class="nt-steps">
+<li><p>手机 Gmail 先登录一个平时没有风控的正常账号。</p></li>
+<li><p>点头像 → <b>添加其他账号</b>，登录被卡的账号。</p></li>
+<li><p>会弹出手机号验证页。</p></li>
+<li><p>用这个账号注册时的手机号接收短信，验证完就恢复正常。</p></li>
+</ol>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：在 Gmail 中添加其他账号"><img src="/assets/img/google-account-troubleshooting/s-05-gmail-add-account.webp" alt="在 Gmail 中添加其他账号" width="1440" height="800" loading="lazy"></div><figcaption><strong>在 Gmail 中添加其他账号</strong><span>点头像，再点「添加其他账号」。</span></figcaption></figure>
+<aside class="callout"><strong>注意</strong><p>国内手机号收不到短信的，把手机节点切到新加坡或香港，再重新发送。一台手机大概只能给两三个账号扫码，别贪多。频繁跳验证时别硬刷，换个干净节点重新登录。</p></aside>
+</div></section>
+
+<section class="step" id="step-account-country" data-step="account-country"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 15</p><h2>① 查账号真实归属国（服务条款页）</h2></header><div class="step-body prose">
+<p class="lead">看一眼你的 Google 账号被判定在哪个国家。此处只能查看，不能直接改。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：三套独立的国家设置"><img src="/assets/img/google-account-troubleshooting/three-countries.webp" alt="三套独立的国家设置" width="1440" height="800" loading="lazy"></div><figcaption><strong>三套独立的国家设置</strong><span>账号归属国、付款资料国家、Play 商店地区互相独立，改了一个，另外两个不会跟着变。</span></figcaption></figure>
+<aside class="callout"><strong>排查顺序</strong><p>账号归属国 ≠ 付款中心国家 ≠ Play 商店国家。遇到「此地区不支持」或「无法完成交易」时，按 ① → ③ → ④ 挨个排查一遍。</p></aside>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://policies.google.com/terms" rel="noopener noreferrer" target="_blank">打开服务条款页</a></div>
+</div></section>
+
+<section class="step" id="step-country-form" data-step="country-form"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 15</p><h2>② 申请修改「账号关联国家」</h2></header><div class="step-body prose">
+<p class="lead">发现归属国不对（比如被锁错区），这是官方唯一的申请改区通道，需要人工审核。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：申请修改账号关联国家"><img src="/assets/img/google-account-troubleshooting/s-02-country-form.webp" alt="申请修改账号关联国家" width="1440" height="800" loading="lazy"></div><figcaption><strong>申请修改账号关联国家</strong><span>Google 的地区更改申请入口。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://policies.google.com/country-association-form" rel="noopener noreferrer" target="_blank">打开申请表单</a></div>
+</div></section>
+
+<section class="step" id="step-payments" data-step="payments"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 15</p><h2>③ Google Payments 付款中心</h2></header><div class="step-body prose">
+<p class="lead">查看和管理账单地址、外币卡和付款资料国家。</p>
+<aside class="callout"><strong>注意</strong><p>已有付款资料的国家改不了。要换区，在这里新建一份对应国家的付款资料（或关闭旧资料）。</p></aside>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：付款资料的国家/地区"><img src="/assets/img/google-account-troubleshooting/s-03-payments-country.webp" alt="付款资料的国家/地区" width="1440" height="800" loading="lazy"></div><figcaption><strong>付款资料的国家/地区</strong><span>Google 关于付款资料国家的说明。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://payments.google.com/settings" rel="noopener noreferrer" target="_blank">打开付款中心</a></div>
+</div></section>
+
+<section class="step" id="step-play-country" data-step="play-country"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 15</p><h2>④ Google Play 商店地区设置</h2></header><div class="step-body prose">
+<p class="lead">决定你能下载哪些 App，能不能用对应地区的 Play 余额和内购。</p>
+<aside class="callout"><strong>注意</strong><p>官方限制切换地区的次数，别乱切：两次更改之间至少间隔 90 天。</p></aside>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：Google Play 的国家/地区"><img src="/assets/img/google-account-troubleshooting/s-04-play-country.webp" alt="Google Play 的国家/地区" width="1440" height="800" loading="lazy"></div><figcaption><strong>Google Play 的国家/地区</strong><span>Google 关于更改 Play 国家/地区的说明。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://play.google.com/settings" rel="noopener noreferrer" target="_blank">打开 Play 设置</a></div>
+</div></section>
+
+<section class="step" id="step-personal-info" data-step="personal-info"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 15</p><h2>⑤ Google 账号基础信息</h2></header><div class="step-body prose">
+<p class="lead">修改姓名、生日、绑定的邮箱和手机号，以及个人资料地址。</p>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://myaccount.google.com/personal-info" rel="noopener noreferrer" target="_blank">打开个人信息</a></div>
+</div></section>
+
+<section class="step" id="step-maps" data-step="maps"><header class="step-head"><span class="step-num">10</span><p class="kicker">STEP 10 / 15</p><h2>⑥ Google Maps 常用地址</h2></header><div class="step-body prose">
+<p class="lead">设置家庭和公司地址。改地图地址不会改变账号归属国。</p>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://www.google.com/maps" rel="noopener noreferrer" target="_blank">打开 Google 地图</a></div>
+</div></section>
+
+<section class="step" id="step-youtube-region" data-step="youtube-region"><header class="step-head"><span class="step-num">11</span><p class="kicker">STEP 11 / 15</p><h2>⑦ YouTube 内容显示地区</h2></header><div class="step-body prose">
+<p class="lead">只影响首页推荐和热门榜单的地区，和会员结算地区无关，随时可改。</p>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://www.youtube.com/account" rel="noopener noreferrer" target="_blank">打开 YouTube 设置</a></div>
+</div></section>
+
+<section class="step" id="step-google-one" data-step="google-one"><header class="step-head"><span class="step-num">12</span><p class="kicker">STEP 12 / 15</p><h2>⑧ Google One / AI 会员总后台</h2></header><div class="step-body prose">
+<p class="lead">查看和管理 Google AI Plus / Pro / Ultra 套餐和云盘空间（Ultra 为 20 TB 起），可以升级、降级和退订。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：Google AI 套餐"><img src="/assets/img/google-account-troubleshooting/s-06-one-plans.webp" alt="Google AI 套餐" width="1440" height="1120" loading="lazy"></div><figcaption><strong>Google AI 套餐</strong><span>Google One 的套餐页面。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://one.google.com/" rel="noopener noreferrer" target="_blank">打开 Google One</a></div>
+</div></section>
+
+<section class="step" id="step-student" data-step="student"><header class="step-head"><span class="step-num">13</span><p class="kicker">STEP 13 / 15</p><h2>⑨ Google AI 学生优惠</h2></header><div class="step-body prose">
+<p class="lead">查询当前地区是否支持学生免费或折扣优惠，并验证资格。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：Google AI 学生优惠"><img src="/assets/img/google-account-troubleshooting/s-07-ai-student.webp" alt="Google AI 学生优惠" width="1440" height="800" loading="lazy"></div><figcaption><strong>Google AI 学生优惠</strong><span>学生优惠页面。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://one.google.com/ai-student" rel="noopener noreferrer" target="_blank">打开学生优惠</a></div>
+</div></section>
+
+<section class="step" id="step-subscriptions" data-step="subscriptions"><header class="step-head"><span class="step-num">14</span><p class="kicker">STEP 14 / 15</p><h2>⑩ Google Play 订阅管理</h2></header><div class="step-body prose">
+<p class="lead">管理或取消通过安卓 Google Play 内购扣费的各类会员。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看：Google Play 订阅"><img src="/assets/img/google-account-troubleshooting/s-08-play-subscriptions.webp" alt="Google Play 订阅" width="1440" height="800" loading="lazy"></div><figcaption><strong>Google Play 订阅</strong><span>Play 的订阅管理页面。</span></figcaption></figure>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://play.google.com/store/account/subscriptions" rel="noopener noreferrer" target="_blank">打开订阅管理</a></div>
+</div></section>
+
+<section class="step" id="step-delete-service" data-step="delete-service"><header class="step-head"><span class="step-num">15</span><p class="kicker">STEP 15 / 15</p><h2>⑪ 删除特定 Google 服务（慎点）</h2></header><div class="step-body prose">
+<p class="lead">用来删除账号下的某项服务（比如单独清空某个产品的数据）。这里不是普通退订会员的地方，点之前务必看清。</p>
+<div class="entry-links"><a class="btn btn-primary btn-sm" href="https://myaccount.google.com/deleteservices" rel="noopener noreferrer" target="_blank">打开删除服务</a></div>
+</div></section>
+
+<div class="guide-outro prose"><p class="h3-version">核对日期 2026 年 12 月 2 日</p></div><nav class="pager"><a href="/zh-CN/guides/claude/"><small>相关教程</small><strong>Claude 使用教程</strong></a><a class="next" href="/zh-CN/#guides"><small>返回</small><strong>全部教程</strong></a></nav></div></div></main>
+
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/zh-CN/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a><p class="footer-author">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p><p>按图走完每一步。所有图文均在本站托管，第三方服务以其官方说明为准。</p></div>
+<div class="footer-col"><p class="footer-h">开卡与账号</p><a href="/zh-CN/guides/virtual-card/">美国虚拟卡开卡</a><a href="/zh-CN/guides/smspool/">购买海外手机号</a><a href="/zh-CN/guides/saily-us-number/">Saily 美国号码</a><a href="/zh-CN/guides/claude-network/">Claude 固定 IP 保护</a></div><div class="footer-col"><p class="footer-h">Claude 与 Codex</p><a href="/zh-CN/guides/claude/">Claude 使用</a><a href="/zh-CN/guides/codex-switch/">Codex 账号切换</a><a href="/zh-CN/guides/claude-to-codex/">Claude 迁移到 Codex</a></div><div class="footer-col"><p class="footer-h">更多工具</p><a href="/zh-CN/guides/gemini-proxy/">通过官方 API 连接 Gemini</a><a href="/zh-CN/guides/grok-bot/">Grok Bot 安装使用</a><a href="/zh-CN/guides/openmausbot/">OpenMausBot 实战</a><a href="/zh-CN/guides/rea/">REA 实战</a><a href="/zh-CN/guides/craft-anything/">Craft Anything 实战</a><a href="/zh-CN/guides/chatgpt-plus-virtual-card/">ChatGPT Plus 订阅</a><a href="/zh-CN/guides/ju-zhong-hua/">聚众华 (Ju Zhong Hua) 收件箱</a><a href="/zh-CN/guides/domain-email-feishu/">飞书域名邮箱</a><a href="/zh-CN/guides/yuanqi-ai-bid/">元麒AI标书实战</a><a href="/zh-CN/guides/obsidian-orca/">Obsidian + Orca</a><a href="/zh-CN/guides/google-account-troubleshooting/">Google 账号故障排查</a><a href="/zh-CN/guides/muse/">Muse 注册使用</a><a href="/zh-CN/guides/new-tools/">工具推荐</a><a href="/zh-CN/guides/more/">学习路线</a></div><div class="footer-col"><p class="footer-h">本站</p><a href="/zh-CN/">首页</a><a href="/zh-CN/#guides">全部教程</a><a data-top="" href="#top">回到顶部</a></div></div>
+<div class="wordmark" aria-hidden="true">木智利</div>
+<div class="footer-bar"><p>© 2026 木智利 · 图文教程</p><p class="mono-s">BUILD 20261027v3a</p><p>作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="关闭大图">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/zh-CN/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/zh-CN/fx.js?v=paper6" defer></script><script src="/assets/js/vultr-cover.js?v=paper4" defer></script><script src="/assets/js/h3-cover-motion-v1.js?v=paper4" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

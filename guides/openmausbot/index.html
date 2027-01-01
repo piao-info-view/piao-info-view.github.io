@@ -1,0 +1,507 @@
+<!doctype html><html lang="en"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpenMausBot in Practice: Build a Team of Bots to Replace Grok Bot · MUZHILI</title><meta name="description" content="The free Grok Bot alternative: a chat app with a whole roster of bots, each with its own model, computer and connected apps. Install, sign in to Claude, Codex or Grok, split the work across a team, add cloud computers, routines and approvals."><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="OpenMausBot in Practice: Build a Team of Bots to Replace Grok Bot · MUZHILI"><meta property="og:description" content="The free Grok Bot alternative: a chat app with a whole roster of bots, each with its own model, computer and connected apps. Install, sign in to Claude, Codex or Grok, split the work across a team, add cloud computers, routines and approvals."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta name="author" content="Xiao Foye"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="MUZHILI"><meta name="application-name" content="MUZHILI">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/claude-isolation.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/guides/openmausbot/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/openmausbot/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/openmausbot/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/openmausbot/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="MUZHILI home"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">MUZHILI</span></a>
+<nav class="topnav" id="topnav"><a href="/">Home</a><a href="/guides/virtual-card/">Virtual Cards</a><a href="/#guides">All Guides</a><a href="/guides/claude/">Claude</a><a href="/guides/more/">Paths</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">Language</span><select id="site-language" aria-label="Language"><option value="en" selected>English</option><option value="zh-CN">简体中文</option></select></label><span class="sys"><i></i>28 guides online</span><a class="btn btn-primary btn-sm mag" href="/#guides">Start Reading</a><button class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide vultr-guide iso-guide omb-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/#guides">All Guides</a><span>/</span><span>OpenMausBot in Practice</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>Bot teams · Free app · Local first</span><h1 data-scramble>One person.<br>A whole team.</h1><p class="hero-desc">OpenMausBot is the free Grok Bot alternative: one chat app with a whole team of AI bots. One writes code, one reviews it, one sorts your inbox, one does research, each on its own model and its own computer, all working at once, and they come back to you only when a decision is yours. Install, sign in, build the team, add computers, automation and approvals: all on one page.</p><div class="meta"><span class="author-chip">By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></span><span><b>11</b> steps</span><span>Copyable commands</span><span>A completion check per step</span><span>12 screenshot placeholders</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>FIG 17 · BOT.TEAM</span><span class="live-dot">GUIDE</span></div><div class="cover" aria-hidden="true"><img src="/assets/img/openmausbot/cover.svg?v=omb1" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div><div class="gf-bot"><span>One chat app · a whole team of bots</span><span>11 steps</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section>
+<div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>Contents</span><span class="side-count"><b class="cur">1</b> / 11</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-what" data-step="what"><span class="n">01</span><span class="t">What it is, and why it matters</span></a></li>
+<li><a href="#step-cost" data-step="cost"><span class="n">02</span><span class="t">Do the math before "free"</span></a></li>
+<li><a href="#step-install" data-step="install"><span class="n">03</span><span class="t">Install: every method</span></a></li>
+<li><a href="#step-engines" data-step="engines"><span class="n">04</span><span class="t">Sign in to every engine</span></a></li>
+<li><a href="#step-first-bot" data-step="first-bot"><span class="n">05</span><span class="t">Your first bot</span></a></li>
+<li><a href="#step-team" data-step="team"><span class="n">06</span><span class="t">Build a team: the core</span></a></li>
+<li><a href="#step-computers" data-step="computers"><span class="n">07</span><span class="t">Give every bot a computer</span></a></li>
+<li><a href="#step-automate" data-step="automate"><span class="n">08</span><span class="t">Apps, routines, voice</span></a></li>
+<li><a href="#step-safety" data-step="safety"><span class="n">09</span><span class="t">Approvals, security, privacy</span></a></li>
+<li><a href="#step-advanced" data-step="advanced"><span class="n">10</span><span class="t">Advanced: MCP, CLI, custom</span></a></li>
+<li><a href="#step-fix" data-step="fix"><span class="n">11</span><span class="t">Troubleshooting and limits</span></a></li>
+</ol><a class="side-faq" href="#faq">FAQ</a><a class="side-faq" href="#limits">Limits</a></div></aside><div class="steps">
+
+<div class="guide-intro prose"><p><b>In one sentence:</b> you stop chatting with "an AI" and start running an AI team: one bot per job, one model and one computer each, and you only hand out work and make the calls.</p>
+<div class="nt-pick n3"><div><b>Free to use</b><p>The app itself is free. The models come from the Claude, ChatGPT or Grok account you already have.</p></div><div><b>Local first</b><p>One local server that listens only on 127.0.0.1 runs every bot; transcripts live on your disk in <code>~/.openmausbot</code>.</p></div><div><b>You make the calls</b><p>Shell commands, file edits and bots handing work to each other can all be set to stop and ask you with a card first.</p></div></div>
+<aside class="callout"><strong>How this guide was written</strong><p>Official download, release and pricing pages checked on 15 November 2026. The latest desktop release is v0.1.160: it improves phone pairing and connection diagnostics, adds pausing a bot or department, app themes, and the Devin and Mistral Vibe engines. The built-in browser can stay available alongside a cloud computer. The pinned 0.1.139 Linux commands below remain historical examples. No fresh installation or sign-in test was performed; all 12 screenshots remain placeholders.</p></aside></div>
+
+<section class="step" id="step-what" data-step="what"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 11</p><h2>What it actually is: a chat app with a whole team of bots</h2></header><div class="step-body prose">
+<p class="lead"><b>OpenMausBot</b> (official site mausbot.com; also called MausBot, formerly OpenGrokBot) is the free Grok Bot alternative: every contact in the sidebar is an AI bot that does real work, with its own personality (standing instructions), model, memory, computer and connected apps. You hand out work like sending a message, watch it work, and approve what matters.</p>
+<h3>What it is not</h3>
+<ul><li><b>Not an official Grok Bot product.</b> It is an independent project inspired by Grok Bot, and it is not affiliated with xAI, Meta, OpenAI or Manus.</li>
+<li><b>No models of its own.</b> Each bot runs an agent CLI you have installed and signed in to on your computer: <code>claude</code>, <code>codex</code>, <code>grok</code>, plus Cursor, Copilot, Command Code, Kimi, OpenCode and more engines (step 04).</li>
+<li><b>Not an IDE.</b> The project says so plainly: no diff pane, no pull request review, no worktree manager. For heavy coding, Codex and Claude Code remain the right tools; OpenMausBot handles how a team of bots splits the work.</li></ul>
+<h3>Why it deserves a guide of its own</h3>
+<p>Grok Bot made "AI as a messaging app with a roster of bots" popular, but the model, the computer and the data all stay with the vendor. OpenMausBot rebuilds the same shape free to use and local first, and every selling point rests on a concrete mechanism:</p>
+<ul><li><b>Models you can swap:</b> the model is a per-bot setting, and one conversation can switch from Codex to Claude midway, because OpenMausBot keeps the conversation record itself.</li>
+<li><b>Computers you choose:</b> each bot works on your computer, a local VM, a Boat cloud computer or your own VPS (step 07).</li>
+<li><b>Actions you can stop:</b> commands, file edits, questions and bot-to-bot hand-offs can become approval cards in the chat (step 09).</li>
+<li><b>Records you can inspect:</b>transcripts, keys and events live in <code>~/.openmausbot</code> on your computer; review activity and approval records locally.</li></ul>
+<h3>Five products side by side</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Product</th><th>Where it runs</th><th>Model choice</th><th>Whose computer</th><th>Where the data lives</th><th>App access</th><th>Subscription required</th></tr></thead><tbody>
+<tr><th><b>Grok Bot</b><small>xAI</small></th><td>xAI's cloud</td><td>Picked automatically by the platform; no model picker</td><td>All bots on an account share one cloud computer</td><td>xAI's cloud</td><td>Hosted service</td><td>An eligible plan (such as X Subscription Premium / Super / Ultra, SuperGrok, Grok Business)</td></tr>
+<tr><th><b>Muse</b><small>Meta</small></th><td>Muse Secure VM in Meta's cloud</td><td>Muse Spark</td><td>A dedicated cloud VM run by Meta</td><td>Inside that VM (Meta's cloud)</td><td>Hosted service</td><td>Free for most uses, with paid subscriptions; rolling out in the US first</td></tr>
+<tr><th><b>dots</b><small>OpenAI</small></th><td>An always-on agent inside ChatGPT</td><td>Provided by ChatGPT</td><td>Its own OpenAI cloud computer; access to your computer is optional and off by default</td><td>OpenAI (ChatGPT)</td><td>Hosted service</td><td>ChatGPT Pro (not in the EEA, Switzerland or the UK) or Business Premium</td></tr>
+<tr><th><b>Cue</b><small>Manus</small></th><td>Manus's apps (Windows, macOS, mobile)</td><td>Not stated on the official pages</td><td>Each agent has its own computer, plus a phone number, email and wallet</td><td>Manus's platform</td><td>Hosted service</td><td>See Manus's official pages</td></tr>
+<tr><th><b>OpenMausBot</b><small>Free app</small></th><td>Your computer; or your own server, or the paid MausBot Cloud</td><td>Engine and model chosen per bot, switchable mid-conversation</td><td>Your computer / a local VM / a Boat cloud computer / your VPS, chosen per bot</td><td><code>~/.openmausbot</code> on your disk</td><td>Free app; separate terms for <code>enterprise/</code> production features</td><td>The app is free; models use your own subscription sign-in or API key</td></tr>
+</tbody></table></div>
+<p>The table only states what each company's own pages say; prices, regions and plans change quickly, so check each official site.</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You can say in one sentence what OpenMausBot is, and name its three differences from Grok Bot: model, computer, data ownership.</li><li>You know it works only with your own Claude / ChatGPT / Grok sign-in or an API key.</li></ul></div></div></section>
+<section class="step" id="step-cost" data-step="cost"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 11</p><h2>Do the math first: the app is free, the models are not</h2></header><div class="step-body prose">
+<p class="lead">The app is free. Three things cost money: the <b>models</b> (required), <b>cloud computers</b> (optional) and an <b>always-on cloud</b> (optional).</p>
+<h3>Models: whose account, whose quota</h3>
+<table><thead><tr><th>Engine</th><th>How it connects</th><th>Whose quota it uses</th></tr></thead><tbody>
+<tr><td>Codex</td><td>The local <code>codex</code> CLI + your ChatGPT sign-in</td><td>The Codex limits of your ChatGPT plan</td></tr>
+<tr><td>Claude</td><td>The local <code>claude</code> CLI + your Claude sign-in</td><td>The limits of your Claude plan</td></tr>
+<tr><td>Grok</td><td>The local <code>grok</code> CLI + your xAI sign-in</td><td>The limits of your xAI account</td></tr>
+<tr><td>API key</td><td>Entered in the app's settings</td><td>Billed by the provider's API usage</td></tr>
+</tbody></table>
+<ul><li><b>A Codex bot is the codex CLI itself.</b> It drives the local <code>codex</code> with your ChatGPT sign-in, so its messages count against your plan's Codex limits. OpenMausBot adds no charge and gives you no second quota; on OpenAI's side, local messages and cloud tasks share one pool, so codex in a terminal, Codex cloud tasks and Codex bots in OpenMausBot all draw from the same allowance.</li>
+<li><b>The same goes for Claude and Grok.</b> Each bot uses the sign-in and quota of the engine it runs on; a subscription to one provider does not include access to another.</li>
+<li><b>API tools depend on the engine.</b>OpenAI-compatible chat connections and Mistral can use supported structured tools; that alone does not grant filesystem or terminal access. For coding, use a supported agent CLI such as Claude, Codex or OpenCode and follow that engine’s authentication instructions. Provider API usage is billed separately from ChatGPT or Claude subscriptions.</li>
+<li><b>No Codex Cloud.</b> OpenMausBot does not use Codex cloud tasks. Bots running on your computer stop while it is asleep, offline or shut down; to keep working with the laptop closed you need an always-on host: a server you set up (the VPS deployment in step 03) or the paid MausBot Cloud.</li></ul>
+<h3>Optional: MausBot Cloud (keep the whole team always on)</h3>
+<table><thead><tr><th>Plan</th><th>Per month</th><th>Cloud computer-hours / month</th><th>Cloud machine</th><th>Voice replies / month</th><th>Storage</th></tr></thead><tbody>
+<tr><td>Starter</td><td>$15</td><td>100</td><td>2 shared CPUs · 2 GB memory</td><td>about 30 minutes</td><td>up to 20 GB, daily backups kept 14 days</td></tr>
+<tr><td>Pro</td><td>$49</td><td>300</td><td>4 shared CPUs · 4 GB memory</td><td>about an hour</td><td>up to 100 GB, daily backups kept 14 days</td></tr>
+<tr><td>Max</td><td>$99</td><td>800</td><td>8 shared CPUs · 8 GB memory</td><td>about 3 hours</td><td>up to 100 GB, daily backups kept 14 days</td></tr>
+</tbody></table>
+<p>Every plan includes always-on automations, 2,000 app events a day and your bots on your phone. Prices are in USD, billed monthly; tax may be added at checkout depending on where you live, and you can cancel any time. Allowances reset on the 1st of each month (UTC). Bring your own Claude or ChatGPT account or an API key; model usage is still billed by your provider.</p>
+<h3>Optional: Boat cloud computers (a Linux desktop in the cloud for a bot)</h3>
+<table><thead><tr><th>Size</th><th>CPU / memory</th><th>Per hour</th></tr></thead><tbody>
+<tr><td>small</td><td>2 vCPU · 4 GB</td><td>$0.018</td></tr><tr><td>default</td><td>4 vCPU · 8 GB</td><td>$0.036</td></tr><tr><td>large</td><td>8 vCPU · 16 GB</td><td>$0.072</td></tr><tr><td>xlarge ($100+ plans)</td><td>16 vCPU · 32 GB</td><td>$0.200</td></tr>
+</tbody></table>
+<ul><li>Billed per second, only while running, with a $20 minimum per month (the $20 is $20 of VM time).</li><li>A 7-day free trial (25 compute hours), then paid.</li><li>A stopped computer uses no VM time; saved snapshots beyond the plan cost $0.056 a day each.</li><li>OpenMausBot puts a Boat to sleep after 10 minutes of no use (step 07).</li></ul>
+<aside class="callout"><strong>About prices</strong><p>These are the prices shown on the official sites (mausbot.com/pro, boat.dev) on 2026-11-15; prices are as shown on the official site at publication time. Model costs are separate.</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You have chosen which engine your first bot uses and which account it signs in with.</li><li>API tools depend on the engine.</li><li>You have decided whether you need an always-on host: none / your own server / MausBot Cloud.</li></ul></div></div></section>
+<section class="step" id="step-install" data-step="install"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 11</p><h2>Install: seven ways, pick yours</h2></header><div class="step-body prose">
+<p class="lead">The desktop builds have the local server built in, so there is no separate server to set up. Use the table to choose; every method below has copyable commands and a way to check it worked.</p>
+<table><thead><tr><th>Method</th><th>Who it suits</th><th>Prerequisites</th><th>How you know it worked</th></tr></thead><tbody>
+<tr><td>A. Windows installer</td><td>Everyday Windows x64 use</td><td>No admin rights needed</td><td>OpenMausBot opens from the Start menu</td></tr>
+<tr><td>B. macOS .dmg</td><td>Apple silicon or Intel Macs</td><td>—</td><td>It opens from Applications</td></tr>
+<tr><td>C. Ubuntu .deb / AppImage</td><td>Ubuntu 24.04 x64 (beta)</td><td>GNOME is the supported desktop</td><td>The checksum says OK and the app opens</td></tr>
+<tr><td>D. From source</td><td>Changing code or contributing</td><td>Node 24+, pnpm 10.33.0, git</td><td>127.0.0.1:5199 opens in a browser</td></tr>
+<tr><td>E. npm / npx</td><td>Terminal users and servers</td><td>Node 24+</td><td>The UI opens in your browser</td></tr>
+<tr><td>F. VPS deployment</td><td>Bots online around the clock</td><td>A Linux server</td><td>A paired device opens it</td></tr>
+<tr><td>G. Phone / a second computer</td><td>Checking and approving on the go</td><td>A running host</td><td>The same bots and chats appear</td></tr>
+</tbody></table>
+<h3>A. Windows (x64)</h3>
+<p>Run this in PowerShell to download the official installer and open it:</p>
+<pre data-copy-label="Copy the Windows download and install commands"><code>$f = "$env:USERPROFILE\Downloads\OpenMausBot-setup.exe"
+Invoke-WebRequest -ErrorAction Stop -Uri (Read-Host "Paste the Windows download URL from https://mausbot.com/download") -OutFile $f
+Start-Process $f</code></pre>
+<p>The installer is one click, per user, and needs no admin rights. It is <b>not code-signed yet</b>, so SmartScreen shows "unknown publisher": first make sure the file came from the official releases repository <code>mausbot.com/download</code>, then choose <b>More info → Run anyway</b>.</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 1: SmartScreen: unknown publisher (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-01.svg?v=omb1" alt="Figure 1: SmartScreen: unknown publisher (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 1: SmartScreen: unknown publisher (screenshot placeholder)</strong><span>Windows SmartScreen showing &quot;unknown publisher&quot;, with More info expanded and the Run anyway button visible. Mask: the user name in the file path</span></figcaption></figure>
+<h3>B. macOS (Apple silicon / Intel)</h3>
+<pre data-copy-label="Copy the Apple silicon download commands"><code>printf "Apple silicon download URL from https://mausbot.com/download: "
+IFS= read -r DOWNLOAD_URL
+curl -fL -o ~/Downloads/OpenMausBot.dmg "$DOWNLOAD_URL" || exit 1
+open ~/Downloads/OpenMausBot.dmg</code></pre>
+<pre data-copy-label="Copy the Intel Mac download commands"><code>printf "Intel download URL from https://mausbot.com/download: "
+IFS= read -r DOWNLOAD_URL
+curl -fL -o ~/Downloads/OpenMausBot-intel.dmg "$DOWNLOAD_URL" || exit 1
+open ~/Downloads/OpenMausBot-intel.dmg</code></pre>
+<p>Both .dmg files are signed and notarized by Apple. Open one and drag OpenMausBot to Applications.</p>
+<h3>C. Ubuntu 24.04 x64 (beta)</h3>
+<p>The following 0.1.139 commands are a historical example, not a claim about the latest version. Open https://mausbot.com/download and follow Latest release. Select the same tagged release for the package and SHA256SUMS-ubuntu-x64.txt; paste its /releases/download/v0.1.139 base URL when prompted. If that release or checksum file is unavailable, stop and use a currently published release, updating every version and filename together. Continue only when <code>sha256sum</code> prints <code>OK</code>; the old AppImage runtime did not need <code>libfuse2</code>.</p>
+<pre data-copy-label="Copy the .deb download, check and install commands"><code>set -e
+cd /tmp
+read -r -p "Tagged release download base URL from https://mausbot.com/download (v0.1.139): " RELEASE_BASE
+RELEASE_BASE="${RELEASE_BASE%/}"
+curl -fLO "$RELEASE_BASE"/OpenMausBot-0.1.139-amd64.deb
+curl -fLO "$RELEASE_BASE"/SHA256SUMS-ubuntu-x64.txt
+sha256sum --ignore-missing -c SHA256SUMS-ubuntu-x64.txt || exit 1
+sudo apt install ./OpenMausBot-0.1.139-amd64.deb</code></pre>
+<pre data-copy-label="Copy the AppImage download, check and run commands"><code>set -e
+cd ~/Downloads
+read -r -p "Tagged release download base URL from https://mausbot.com/download (v0.1.139): " RELEASE_BASE
+RELEASE_BASE="${RELEASE_BASE%/}"
+curl -fLO "$RELEASE_BASE"/OpenMausBot-0.1.139-x86_64.AppImage
+curl -fLO "$RELEASE_BASE"/SHA256SUMS-ubuntu-x64.txt
+sha256sum --ignore-missing -c SHA256SUMS-ubuntu-x64.txt || exit 1
+chmod +x OpenMausBot-0.1.139-x86_64.AppImage
+./OpenMausBot-0.1.139-x86_64.AppImage</code></pre>
+<p>The Ubuntu build is still a beta and GNOME is the supported desktop; under a Wayland session "control this computer" is disabled (step 07).</p>
+<h3>D. From source</h3>
+<p>You need Node.js 24 or newer, pnpm 10.33.0 (the version the repository pins; <code>corepack enable</code> turns it on) and git. Node's LTS release today is v26.13.0, which qualifies.</p>
+<pre data-copy-label="Copy the source install commands"><code>node --version
+read -r -p "Repository URL from https://mausbot.com/download (Source code): " REPO_URL
+git clone "$REPO_URL" OpenMausBot || exit 1
+cd OpenMausBot
+corepack enable
+pnpm install --frozen-lockfile</code></pre>
+<p>Then run these in three terminals (keep the first two running):</p>
+<pre data-copy-label="Copy the three start commands"><code>pnpm dev:server    # terminal 1: harness → 127.0.0.1:8799
+pnpm dev           # terminal 2: app → http://127.0.0.1:5199
+pnpm dev:desktop   # terminal 3: Electron shell</code></pre>
+<p>The local server is on <code>127.0.0.1:8799</code> and the app on <code>http://127.0.0.1:5199</code>.</p>
+<h3>E. npm / npx (terminal and server)</h3>
+<pre data-copy-label="Copy the npm global install commands"><code>node --version
+npm install -g openmausbot
+openmausbot</code></pre>
+<pre data-copy-label="Copy the npx run and reconfigure commands"><code>npx openmausbot
+openmausbot setup</code></pre>
+<p>The first launch guides you with arrow-key choices: choose AI access, sign in or paste a hidden API key, choose a model, and optionally connect a phone. Later runs reuse the saved setup. Keep the terminal open; <code>Ctrl-C</code> stops the server, not your saved work; <code>--no-open</code> skips opening the browser; <code>openmausbot setup</code> reconfigures without resetting bots or conversations. Note that API keys entered this way are saved as plaintext in the private <code>config.json</code> (mode 0600 on Unix).</p>
+<h3>F. Deploy to a VPS: three paths, one login</h3>
+<p>Any Linux VPS works; the docs suggest Ubuntu 22.04 or 24.04 with 2 CPUs and 4 GB of RAM. Paths A and C need Node 24+ and the same unprivileged account for setup and running:</p>
+<pre data-copy-label="Copy the commands that create the service account"><code>sudo useradd --create-home --shell /bin/bash maus
+sudo -iu maus</code></pre>
+<pre data-copy-label="Copy the Node 24 install command for Ubuntu"><code>curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash - &amp;&amp; sudo apt-get install -y nodejs</code></pre>
+<table><thead><tr><th>Path</th><th>You need</th><th>Who can reach it</th><th>Best for</th></tr></thead><tbody>
+<tr><td>A. Public address, no domain</td><td>An OpenMausBot account (email code)</td><td>Anyone with a pairing code, over HTTPS</td><td>The fastest path; a phone on cellular</td></tr>
+<tr><td>B. Your own domain (Docker + Caddy)</td><td>A domain, ports 80/443 open</td><td>Anyone with a pairing code, over HTTPS</td><td>A permanent address you own</td></tr>
+<tr><td>C. Your Tailscale network</td><td>Tailscale on the server and your devices</td><td>Only your tailnet</td><td>The most private; nothing public</td></tr>
+</tbody></table>
+<p><b>Path A:</b> <code>login</code> asks for your email, sends an 8-digit code and reserves an address like <code>https://c-xxxxxx.openmausbot.com</code> for this machine; <code>serve --tunnel</code> connects it through a Cloudflare tunnel and prints the pairing link and a QR code.</p>
+<pre data-copy-label="Copy the path A commands"><code>npx openmausbot login
+npx openmausbot serve --tunnel</code></pre>
+<p><b>Path B:</b> add an A record pointing at the server's IP with your DNS provider; in <code>.env</code> set <code>DOMAIN</code> (your domain) and <code>ENGINES</code> (the engine CLIs baked into the image, for example <code>@anthropic-ai/claude-code @openai/codex</code>). Caddy gets the certificate itself; a page asking for a pairing code at your domain means it is working.</p>
+<pre data-copy-label="Copy the path B commands"><code>curl -fsSL https://get.docker.com | sh
+read -r -p "Repository URL from https://mausbot.com/download (Source code): " REPO_URL
+git clone "$REPO_URL" OpenMausBot || exit 1
+cd OpenMausBot/deploy || exit 1
+cp .env.example .env
+nano .env
+docker compose pull omb &amp;&amp; docker compose up -d
+docker compose ps</code></pre>
+<pre data-copy-label="Copy the path B pairing command"><code>docker compose exec omb node dist-server/openmausbot.js pair --label "My MacBook"</code></pre>
+<p><b>Path C:</b> enable HTTPS certificates for your tailnet in the Tailscale admin console (DNS → HTTPS Certificates), then:</p>
+<pre data-copy-label="Copy the path C commands"><code>curl -fsSL https://tailscale.com/install.sh | sh &amp;&amp; sudo tailscale up
+npx openmausbot serve --tailscale</code></pre>
+<p><b>Sign the engines in on the server (paths A and C):</b> the npm OpenMausBot package does not install model CLIs. Install and sign in to the engines you use in the service account; Codex signs in with a device code that you complete in your own browser. For path B, run the CLI inside the container, for example <code>docker compose exec omb claude</code>.</p>
+<pre data-copy-label="Copy the server engine install and sign-in commands"><code>npm install --global --prefix "$HOME/.local" @anthropic-ai/claude-code @openai/codex
+export PATH="$HOME/.local/bin:$PATH"
+claude
+codex login --device-auth</code></pre>
+<p>Engine sign-ins live in the service account's home (<code>~/.claude</code>, <code>~/.codex</code>), separate from OpenMausBot's <code>~/.openmausbot</code>; keep that home when restarting or upgrading.</p>
+<p><b>Pairing rules:</b> each device pairs once with a short code, and there is no password. A code works once and expires after five minutes. A session lasts 30 days; using it with half that or less left renews it to a full 30, up to 180 days from pairing. A device in regular use re-pairs twice a year, and one that goes quiet for a month re-pairs.</p>
+<pre data-copy-label="Copy the pairing-code command for a new device"><code>npx openmausbot pair --label "My phone"</code></pre>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 2: VPS pairing code and link (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-02.svg?v=omb1" alt="Figure 2: VPS pairing code and link (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 2: VPS pairing code and link (screenshot placeholder)</strong><span>The server terminal after openmausbot pair: the pairing code, its expiry time and the pairing link. Mask: the pairing code, domain and server IP</span></figcaption></figure>
+<p>Everything runs on a server: every engine CLI, chats, groups, bot-to-bot coordination, routines, connected apps, webhooks, computer use on cloud or container computers, text-to-speech and the web UI. Only dictation and controlling the server's own desktop need the desktop app.</p>
+<h3>G. Phone companions and "computer as remote"</h3>
+<ul><li><b>The iOS and Android companion apps</b> (the official site says they are shared in the project's Discord) are thin clients: bots, chats, keys and computers stay on your host. A phone can read and send messages, answer approvals and questions, and interrupt work.</li>
+<li><b>Pairing:</b> the desktop opens a two-minute pairing window; scan the QR code or enter the six-digit code.</li>
+<li><b>Networks:</b> directly on the same trusted Wi-Fi; Tailscale when away; or a hosted HTTPS address you provision by signing in with your email on the desktop.</li>
+<li><b>Web app:</b> the web UI can also be installed to a phone's home screen from Safari or Chrome.</li>
+<li><b>A computer as the remote:</b> any desktop build can be the host or the client. On the host, finish <b>Settings → Remote access</b> secure HTTPS pairing; on the client, choose <b>Settings → Remote access → Connect to another computer → Desktop companion</b> and enter the six-digit code. A desktop can also pair as a client to another Windows, macOS or Ubuntu host over Tailscale.</li></ul>
+<p>Pairing a phone does not move your bots to the cloud. With the free desktop app, keep the host on, awake and online.</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>At least one method is installed and the OpenMausBot UI opens.</li><li>Ubuntu users: the <code>sha256sum</code> line says <code>OK</code>.</li><li>(VPS) At least one device is paired with a pairing code.</li></ul></div></div></section>
+<section class="step" id="step-engines" data-step="engines"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 11</p><h2>Sign in to the engines: get Claude, Codex and Grok online</h2></header><div class="step-body prose">
+<p class="lead">OpenMausBot never signs in to a model account for you; it starts the CLIs you have already installed and signed in to. The order is always: <b>install and sign in at a terminal → restart OpenMausBot → see the engine in the model picker</b>. Every sign-in happens in the official CLI's own browser or device-code flow; never type a password into OpenMausBot.</p>
+<h3>Claude (Claude Code)</h3>
+<p>Official requirements: macOS 13.0+, Windows 10 1809+ or Windows Server 2019+, Ubuntu 20.04+, Debian 10+ or Alpine 3.19+; 4 GB+ of RAM.</p>
+<pre data-copy-label="Copy the macOS / Linux install commands"><code>curl -fsSL https://claude.ai/install.sh | bash
+claude --version
+claude</code></pre>
+<pre data-copy-label="Copy the Windows PowerShell install commands"><code>irm https://claude.ai/install.ps1 | iex
+claude --version
+claude</code></pre>
+<p>If <code>claude --version</code> prints a version number, it is installed; the first run of <code>claude</code> opens a browser to sign in. To use a work and a personal Claude account: <b>Settings → Engines → Add Claude account</b>, copy the sign-in command it gives you, run it on the computer hosting OpenMausBot, then choose <b>Check account</b>; each bot can then pick the account in the model picker's <b>Account</b> menu.</p>
+<h3>Codex</h3>
+<pre data-copy-label="Copy the macOS / Linux install and sign-in commands"><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex login
+codex login status</code></pre>
+<pre data-copy-label="Copy the npm install and sign-in commands (works on Windows)"><code>npm install -g @openai/codex
+codex login
+codex login status</code></pre>
+<p><code>codex login</code> opens a browser to sign in with ChatGPT. On a server without a browser, use a <b>device code</b>: first enable device code login in your ChatGPT security settings (personal account) or workspace permissions (workspace admin), then run the commands below, open the link it prints in your own browser and enter the one-time code.</p>
+<pre data-copy-label="Copy the device-code sign-in and check commands"><code>codex login --device-auth
+codex login status</code></pre>
+<p><b>Self-check:</b> <code>codex login status</code> shows the active sign-in method. Codex caches its credentials in <code>~/.codex/auth.json</code> or your OS credential store; treat them like a password and never paste them into a chat or a ticket.</p>
+<aside class="callout"><strong>"Signed in, but it says I'm not"</strong><p>Codex CLI 0.147.0 writes <code>Logged in using ChatGPT</code> to stderr, and OpenMausBot builds before 2026-08-19 read only stdout, so they reported a valid sign-in as signed out. Current builds read both. If it still says signed out, update OpenMausBot first, then confirm with <code>codex login status</code> in a terminal.</p></aside>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 3: codex login status self-check (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-03.svg?v=omb1" alt="Figure 3: codex login status self-check (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 3: codex login status self-check (screenshot placeholder)</strong><span>A terminal running codex login status and showing the active sign-in method. Mask: email and workspace name</span></figcaption></figure>
+<h3>Grok (Grok Build CLI)</h3>
+<pre data-copy-label="Copy the macOS / Linux / WSL install commands"><code>curl -fsSL https://x.ai/cli/install.sh | bash
+grok</code></pre>
+<pre data-copy-label="Copy the Windows PowerShell install commands"><code>irm https://x.ai/cli/install.ps1 | iex
+grok</code></pre>
+<p>Per xAI's documentation, the first run of <code>grok</code> opens a browser to sign in.</p>
+<h3>Every engine on one page</h3>
+<p>Built-in engines: Claude, Codex, Grok, Cursor, Copilot, Command Code, Kimi, Droid, Antigravity, OpenCode, Qwen, Hermes, Pi, Devin and Mistral Vibe. <b>App settings → Agent engines</b> shows each engine's install and sign-in state; engines that are missing or signed out still appear, with what is missing. If detection fails (version managers, wrappers, unusual install paths), set the full executable path in <b>Settings → Engines</b>.</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 4: The Agent engines page (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-04.svg?v=omb1" alt="Figure 4: The Agent engines page (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 4: The Agent engines page (screenshot placeholder)</strong><span>App settings → Agent engines, showing the install and sign-in state of Claude, Codex and Grok. Mask: account names and emails</span></figcaption></figure>
+<h3>Custom engines, zero code</h3>
+<ul><li><b>A custom CLI binary:</b> point any engine at a custom executable (a pinned build or a wrapper) in <b>Settings → Engines</b>.</li>
+<li><b>Any agent that speaks ACP:</b> add a <code>customAcp</code> instance under <code>"instances"</code> in <code>~/.openmausbot/config.json</code>. Sign in to that CLI in a terminal first; OpenMausBot starts it with your login intact.</li>
+<li><b>Any OpenAI-compatible endpoint:</b> a local vLLM, LM Studio or Ollama's OpenAI-compatible endpoint, or a hosted service such as OpenRouter, is one <code>openai-compat</code> instance. You fill in the key value yourself on your own machine.</li></ul>
+<pre data-copy-label="Copy the ACP engine example"><code>{
+  "instances": {
+    "my-agent": {
+      "driver": "customAcp",
+      "displayName": "My Agent",
+      "config": { "cli": "my-agent acp" }
+    }
+  }
+}</code></pre>
+<pre data-copy-label="Copy the OpenAI-compatible endpoint example"><code>{
+  "instances": {
+    "local-llm": {
+      "driver": "openai-compat",
+      "displayName": "Local LLM",
+      "environment": { "MY_ENDPOINT_KEY": "…" },
+      "config": {
+        "url": "http://127.0.0.1:1234/v1",
+        "apiKeyEnv": "MY_ENDPOINT_KEY",
+        "model": "my-model"
+      }
+    }
+  }
+}</code></pre>
+<p>Restart the app after editing <code>config.json</code>. Mistral's API is built in: save a Mistral API key in <b>Settings → Connections</b>.</p>
+<h3>Where the configuration lives</h3>
+<ul><li>Codex bots read the MCP servers in your <code>~/.codex/config.toml</code>, so the tools you set up for the terminal are there in the chat.</li>
+<li>Each engine keeps its sign-in in its own home: <code>~/.claude</code>, <code>~/.codex</code>, <code>~/.grok</code>, never mixed into OpenMausBot's <code>~/.openmausbot</code>.</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li><code>claude --version</code> prints a version, or <code>codex login status</code> shows you signed in, or <code>grok</code> has finished its browser sign-in.</li><li>After restarting OpenMausBot, the model picker shows at least one available engine.</li></ul></div></div></section>
+<section class="step" id="step-first-bot" data-step="first-bot"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 11</p><h2>Your first bot: one bot, one job</h2></header><div class="step-body prose">
+<p class="lead">A new install already has one bot: <b>MausBot</b>, your Chief of Staff. Its first message lists what is left to set up and it can do each step with you. Now give it a dedicated teammate.</p>
+<h3>Create it</h3>
+<ol><li>Select <b>New or share</b> in the sidebar (or press Ctrl+N, ⌘N on a Mac) and choose <b>New bot</b>. The bot is made at once from your saved defaults, with a name no other bot has, and its chat opens.</li>
+<li>Choose <b>Set me up</b> under its greeting and describe the job in one sentence, or open <b>Bot settings</b> for name, picture, AI (engine and model), instructions, working folder and permissions.</li>
+<li><b>The instructions are its personality.</b> Say what it does, what it does not do, and what its output should look like.</li>
+<li><b>The working folder matters:</b> it is the bot's starting context and limits accidental edits elsewhere. Use a dedicated project folder for coding, research or content work.</li></ol>
+<p>To start from a ready-made bot: open <b>Templates</b>, choose <b>Add</b> on one, review its settings and pick a preset under <b>Starting role</b> before it is created.</p>
+<h3>Pick the model</h3>
+<p>The model picker groups models by provider and marks defaults; unavailable providers are dimmed with the reason. Different bots can use different engines and folders at the same time. Changing the model affects future turns and does not rewrite earlier history; one conversation of a bot can also use its own model.</p>
+<h3>Switch the approval level to Ask for approval first</h3>
+<p>This is the step people miss: <b>every new bot and conversation starts at Full access</b>, where each engine runs in its most permissive mode and commands and file edits run without a card. To see approval cards, pick another level in Bot settings:</p>
+<table><thead><tr><th>Level</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Ask for approval</td><td>Asks before commands and file changes</td></tr>
+<tr><td>Auto-accept edits</td><td>Approves file edits automatically; other actions can still ask (offered for Claude, Grok, Antigravity)</td></tr>
+<tr><td>Approve for me</td><td>Uses the engine's automatic review to approve routine actions and asks about others (Codex, Claude, Cursor, Grok)</td></tr>
+<tr><td>Full access</td><td>The default: commands, edits and actions on the selected computer run directly, including potentially destructive ones</td></tr>
+<tr><td>Custom (config.toml)</td><td>Codex only: reapplies the approval and sandbox settings of your Codex configuration</td></tr>
+</tbody></table>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 5: Bot settings and approval level (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-05.svg?v=omb1" alt="Figure 5: Bot settings and approval level (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 5: Bot settings and approval level (screenshot placeholder)</strong><span>A new bot&#x27;s Bot settings: name, AI (a Codex model), working folder, and the approval level set to Ask for approval. Mask: the user name in folder paths</span></figcaption></figure>
+<h3>Send the first message</h3>
+<p>The docs suggest a first task that diagnoses without changing anything; once you trust the diagnosis, ask the bot to implement the change:</p>
+<pre data-copy-label="Copy the first task"><code>Review this project, run the tests, and explain the three highest-impact issues.
+Do not change files yet. Link each finding to the relevant file.</code></pre>
+<p>The reply streams in, with tool runs shown as activity chips; at Ask for approval a command becomes an approval card: choose <b>Allow</b> or <b>Deny</b>. Denying sends control back to the bot so it can choose a safer path. For every tool call and the engine's own output, open <b>Inspector</b>.</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 6: First reply and approval card (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-06.svg?v=omb1" alt="Figure 6: First reply and approval card (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 6: First reply and approval card (screenshot placeholder)</strong><span>The bot&#x27;s streaming reply, tool-run chips and a command approval card with Allow / Deny. Mask: file paths and project names</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>You have 1 Codex bot at Ask for approval with a dedicated working folder.</li><li>Its reply included at least one tool call (running tests or listing files, say) and an approval card, and you chose Allow or Deny.</li></ul></div></div></section>
+<section class="step" id="step-team" data-step="team"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 11</p><h2>Build a team: a whole team of bots at work, you just make the calls</h2></header><div class="step-body prose">
+<p class="lead">One bot is an assistant; a team of bots is what makes one person a whole team. Every mechanism below is a feature that exists in the app.</p>
+<h3>Groups: one bot per job, one room per project</h3>
+<p>Groups (called channels or rooms in older versions) put several bots in one conversation, each keeping its own model and session state. Split them by context: work, personal and one per project, each with its own transcript, shared instructions, working folder, rules for who replies and an editable member list. Use <b>@name</b> to address a bot; when the same request goes to several members, the group shows one message and each answers with its own model.</p>
+<h3>Hand out work without a group chat</h3>
+<p>Any bot can hand work to any other bot, in any department. A <b>Sent to …</b> line appears where the work went out, and the answer comes back with its status: completed, failed or cancelled. The receiving bot does not need to be in the current group: the work goes to it directly, in a thread of its own, and the group shows "Sent to … directly: it isn't in this room", with nobody added to the chat.</p>
+<p>Hand-offs can also be set to <b>ask you first</b>: it is a per-bot permission, and with it on, the bot shows a <b>peer-communication approval card</b> before it contacts, delegates to or posts in something. The card has no deadline and waits until you answer or the turn is cancelled; if you deny it, that hand-off is never sent.</p>
+<h3>The Chief of Staff and departments</h3>
+<ul><li><b>Departments</b> are sidebar folders, not walls: every bot can talk to every other bot. What a department decides is who is in charge.</li>
+<li><b>A Chief of Staff</b> looks after its department: it hears about its bots' problems, can retry their work and can suggest changes to their setup. When a job needs it, it creates a specialist on its own (with an engine, model and reasoning effort you can choose), tells you in one line and offers <b>Undo</b>. A new specialist starts with connected apps off and at Full access.</li>
+<li><b>Automatic routing:</b> add a TypeSafe Jev key, or an OpenRouter key and model, in <b>Settings → Decision model</b>, and groups set to <b>Auto</b> pick the bot that fits each un-addressed message in a few hundred milliseconds, falling back to the group's lead when the decision model is off or unsure.</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 7: A hand-off in a group (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-07.svg?v=omb1" alt="Figure 7: A hand-off in a group (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 7: A hand-off in a group (screenshot placeholder)</strong><span>A group chat between @Coder and @Reviewer with the &quot;Sent to …&quot; hand-off line and a peer-communication approval card. Mask: repository names and private code</span></figcaption></figure>
+<h3>Install a whole team in one click</h3>
+<ul><li><b>BotMRR:</b> browse outcome-driven teams on botmrr.io and choose <b>Add to OpenMausBot</b>, or import the same <code>.md</code> file or paste its public URL in <b>Teams → Import</b>. A review screen comes first, listing the bots, Chief of Staff, groups, playbooks, connector checklist and suggested routines.</li>
+<li><b>Imports start safe:</b> connections stay off until you approve them, routines arrive paused, and packages never carry credentials, conversations, permissions, memory or computer access.</li>
+<li><b>Share a whole department:</b> right-click a department → <b>Share department…</b> saves its bots (instructions, pictures, skills), group chats, routines, shared instructions, Chief of Staff, connection slots and the bots' starter notes as one file, and shows what the file holds before you save. Chat history, keys and passwords, model choices and computers never go in, and anything that looks like a secret is replaced. Whoever imports it gets skills switched off, routines paused and bots at the default level (Full access on the desktop; switch them to Ask for approval after importing).</li>
+<li><b>Preset bots:</b> <b>Share as preset…</b> shares your New bot defaults, which then appear in someone else's New bot (name, look, instructions, skills; never the model, folder, computer, approval level or connected apps).</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 8: The team import review screen (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-08.svg?v=omb1" alt="Figure 8: The team import review screen (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 8: The team import review screen (screenshot placeholder)</strong><span>The Teams → Import review screen: bots to be created, groups, the connector checklist (off) and routines (paused). Mask: organization names</span></figcaption></figure>
+<h3>Three playbooks to copy</h3>
+<div class="iso-alt"><p class="iso-alt-tag">Playbook 1 · One writes the patch, one reviews it</p>
+<p>Create two bots, put them in one group, and point both working folders at the same repository.</p>
+<pre data-copy-label="Copy Coder&#x27;s settings"><code>Name: Coder
+AI: Codex (pick a model your account can use)
+Working folder: your project repository
+Approval level: Ask for approval
+Instructions:
+You write patches. Change only the files the task needs. Write a failing test first,
+then fix it, then run the whole test suite. When done, explain in one paragraph what you
+changed and why, then hand the work to @Reviewer. Never commit or push; I decide that.</code></pre>
+<pre data-copy-label="Copy Reviewer&#x27;s settings"><code>Name: Reviewer
+AI: Claude (pick a model your account can use)
+Working folder: the same project repository
+Approval level: Ask for approval
+Instructions:
+You only review; you never change files. Read @Coder's changes and test results and list
+your findings as "must fix / should fix / fine", each with its file and line.
+Where you and @Coder disagree, put both reasons side by side and leave the call to me.</code></pre>
+<p>Send the first instruction in the group:</p>
+<pre data-copy-label="Copy the first instruction"><code>@Coder Fix the bug where users are sometimes sent back to the home page after signing in:
+write a test that reproduces it first, then fix it. Then hand it to @Reviewer, and finally
+summarize the review and anything I need to decide.</code></pre>
+<p><b>Why this is powerful:</b> Codex writes and Claude reviews, so two vendors' models check each other; the hand-off runs through the app's delegation and can be set to ask you with a card each time; both bots are at Ask for approval, so every command and edit goes through you; and whether it merges is your decision.</p></div>
+<div class="iso-alt"><p class="iso-alt-tag">Playbook 2 · Inbox triage</p>
+<p>First authorize Gmail with OAuth in <b>Connected apps</b> (step 08), then create the bot:</p>
+<pre data-copy-label="Copy Inbox&#x27;s settings"><code>Name: Inbox
+AI: Claude or Codex
+Connected app: Gmail (authorize it in Connected apps)
+Approval level: Ask for approval
+Instructions:
+You keep watch over my inbox. Sort new mail into: needs my reply / for my information / can be archived.
+Draft replies for "needs my reply", but never send any email without my approval.
+Each time, output one list: sender, a one-line summary, your suggested action.</code></pre>
+<pre data-copy-label="Copy the first instruction (it creates a routine)"><code>Every weekday at 7:30 AM (time zone America/New_York), check the last 24 hours of new mail,
+sort it and draft replies as your instructions say, and post the list in this chat.
+Run it once now so I can see it.</code></pre>
+<p><b>Why this is powerful:</b> the bot turns that sentence into a routine in the same turn, with a card you can edit, pause or undo; only Full access skips the "Send on your behalf?" card, so at Ask for approval it asks before any email goes out. To keep it on watch with your laptop closed, use an always-on host (steps 02 and 03).</p></div>
+<div class="iso-alt"><p class="iso-alt-tag">Playbook 3 · Research in parallel, then conclude</p>
+<p>One Chief, three research bots and one bot that writes the conclusions:</p>
+<pre data-copy-label="Copy Chief&#x27;s settings"><code>Name: Chief (the built-in MausBot in the sidebar is your Chief of Staff; you can also make another)
+AI: any model you can use
+Instructions:
+You split research questions. Break the question into non-overlapping parts and give one each to
+@Scout-A, @Scout-B and @Scout-C, all three at the same time. When all three are back, hand the
+material to @Summary for the conclusions. Do not write the conclusions yourself.</code></pre>
+<pre data-copy-label="Copy the Scouts&#x27; settings"><code>Name: Scout-A / Scout-B / Scout-C (three bots; they can use different engines)
+Computer: a Boat cloud computer or a Local VM when it has to browse; none when it only reads files
+Instructions:
+You handle only the part you were given. Give every finding a source link and the date you found it.
+Where you cannot confirm something or sources disagree, write "unconfirmed". Do not guess.</code></pre>
+<pre data-copy-label="Copy Summary&#x27;s settings"><code>Name: Summary
+AI: any model you can use
+Instructions:
+Write conclusions only from what the three Scouts handed back; do not search on your own.
+Start with three lines of conclusions, then the evidence, then the open "unconfirmed" questions
+so I can decide whether to dig further.</code></pre>
+<pre data-copy-label="Copy the first instruction"><code>@Chief I need to choose a computer for my bots: Boat, a Local VM, or my own VPS.
+Split the comparison into "cost", "isolation" and "maintenance work", give one part to each Scout
+at the same time, and have @Summary give me one conclusion at the end.</code></pre>
+<p><b>Why this is powerful:</b> each Scout works in its own thread at the same time, with a status line for every hand-off and every answer; the three Scouts can run on different engines and cross-check each other; Summary concludes only from what came back. Note: three Scouts all on Codex draw from the same Codex quota (step 02), so mixing engines is safer.</p></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>At least 2 bots completed a hand-off in one group: you saw the "Sent to …" line and the answer that came back.</li><li>You copied at least one of the three playbooks and ran it once with its first instruction.</li><li>(If you imported a team) you checked each connection and routine before turning it on.</li></ul></div></div></section>
+<section class="step" id="step-computers" data-step="computers"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 11</p><h2>Give every bot a computer: four kinds, and how they differ</h2></header><div class="step-body prose">
+<p class="lead">A bot can work without a computer, on your computer, or inside an isolated desktop. The choice is explicit per bot; <b>Auto</b> may reuse a computer that is already ready, but it never quietly creates every backend or turns on host control.</p>
+<table><thead><tr><th>Computer</th><th>Isolation</th><th>Best for</th><th>Cost</th></tr></thead><tbody>
+<tr><td>This computer</td><td>None</td><td>Local apps and files you explicitly approve</td><td>Free</td></tr>
+<tr><td>Local VM</td><td>Containerized desktop</td><td>Repeatable browser and desktop work</td><td>Free; uses your machine's resources</td></tr>
+<tr><td>Boat cloud computer</td><td>Hosted remote desktop</td><td>Always-available isolated Linux</td><td>Boat bills per second (step 02)</td></tr>
+<tr><td>Your own VPS</td><td>Hardened container over SSH</td><td>Using infrastructure you own</td><td>Your server's cost</td></tr>
+</tbody></table>
+<p>With a MausBot Cloud plan, cloud computer-hours are included (100 / 300 / 800 hours, step 02), with no Boat account or key to set up.</p>
+<h3>Boat cloud computers</h3>
+<ul><li>Add a Boat API key in App Settings (you paste it into the app yourself) to give bots an isolated hosted Linux desktop.</li>
+<li>A Boat bills while it is on, so OpenMausBot turns it on and off by itself: it sleeps after 10 minutes with no bot turn, routine run or anyone watching its screen, and stays on when a routine that uses it runs within the next 30 minutes. It starts again in a few seconds with its files and installed apps as they were.</li>
+<li>Every engine with computer tools can use it; on an API connection, choose a model that supports both images and tools.</li>
+<li>Boat is a third-party service that is paid after its trial.</li></ul>
+<h3>Local VM</h3>
+<ul><li>Needs Docker Desktop, Docker Engine or a supported Podman setup; on Windows, Podman is preferred.</li>
+<li>In <b>App Settings → Bot desktops</b>, prepare the desktop image, choose <b>Per bot</b>, set <b>Maximum per-bot desktops</b>, then give bots <b>Private desktop</b>.</li>
+<li>Each bot's workspace and browser profile live in a durable folder; recreating the desktop does not delete them.</li></ul>
+<h3>Bring your own VPS</h3>
+<p>OpenMausBot controls Docker on an x86_64 Linux server through an SSH config alias; the agent process stays on your computer and only Docker commands and the managed desktop container run on the VPS. Connect once by hand to approve the host key, then check:</p>
+<pre data-copy-label="Copy the VPS connection check"><code>ssh my-vps true
+docker -H ssh://my-vps info</code></pre>
+<ul><li>The managed container <b>publishes no ports</b>, has no host mounts and is checked before every attach.</li>
+<li><b>Take control</b> opens the VPS desktop in the app through a temporary SSH tunnel: noVNC stays on the container's private bridge network, only a random loopback port opens on your computer, and the tunnel closes with the viewer.</li>
+<li>The SSH user's Docker access is root-equivalent: use a dedicated VPS and allow only SSH inbound.</li>
+<li>To let Auto create or wake the container, turn on <b>Start VPS automatically</b> for that bot; it is off by default.</li></ul>
+<h3>Controlling your own computer: the honest boundaries</h3>
+<table><thead><tr><th>Capability</th><th>macOS</th><th>Ubuntu 24.04 Xorg</th><th>Ubuntu 24.04 Wayland</th></tr></thead><tbody>
+<tr><td>Bot control of this computer</td><td>Supported</td><td>Beta, explicit opt-in</td><td>Disabled (Wayland safety gate)</td></tr>
+<tr><td>Preview-only local screen capture</td><td>Supported</td><td>Beta</td><td>Beta</td></tr>
+<tr><td>Dictation (Apple locally / Fish Audio cloud)</td><td>Supported</td><td>Fish Audio (API key)</td><td>Fish Audio (API key)</td></tr>
+</tbody></table>
+<ul><li><b>Windows:</b> the official capability table has no Windows desktop GUI control, so do not expect a bot to click around your Windows desktop like a person. On Windows, use a Local VM (Podman), Boat or a VPS.</li>
+<li>Local control is off by default. Enabling it globally assigns it to no bot; choose <b>This computer</b> for each bot that should have it.</li>
+<li>On macOS, grant Accessibility and Screen Recording and restart the control session when prompted. On Ubuntu 24.04 GNOME Xorg, host control is a beta requiring Settings → Enable local control (Beta), a Ready status and explicit assignment to This computer. Wayland host control remains disabled; use Local VM or a cloud computer there. Do not start the bundled control program manually or bypass the safety gate. <b>Local VM</b> / <b>Boat</b>.</li>
+<li>At Ask for approval a bot asks before each computer action; at Full access (the default) it acts without a card.</li></ul>
+<h3>The computer panel: watch it work, take over any time</h3>
+<p>The Screen panel shows live frames while a bot works; supported cloud desktops also offer an interactive viewer. When a bot needs you to sign in to a website, it sends a <b>Sign in needed</b> card instead of asking for a password in chat: <b>Open</b> goes to the computer or browser it is working in, <b>Take control</b> lets you take over, and <b>Done</b> hands it back. Starting a preview is not permission to control.</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 9: The computer panel (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-09.svg?v=omb1" alt="Figure 9: The computer panel (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 9: The computer panel (screenshot placeholder)</strong><span>The Screen panel with live frames of the bot&#x27;s computer and the Take control button. Mask: accounts, emails and URLs on screen</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>At least one bot has a computer, and you saw live frames in the Screen panel.</li><li>You know that computer's cost and sleep rule (a Boat sleeps after 10 minutes of no use).</li><li>Windows users: you chose a Local VM, Boat or a VPS, not host GUI control.</li></ul></div></div></section>
+<section class="step" id="step-automate" data-step="automate"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 11</p><h2>Connect apps, set routines, and let the bots run on their own</h2></header><div class="step-body prose">
+<p class="lead">With a brain (the model) and hands (the computer), a bot still needs keys (apps) and an alarm clock (routines).</p>
+<h3>Connected apps: OAuth once, every bot can use them</h3>
+<p>The marketplace runs on Composio: Gmail, Slack, Notion, Linear and 500+ more. Authorize once with OAuth and every bot can use them as tools; you never give a bot a password.</p>
+<ul><li><b>App events:</b> automations like "whenever I get an email from Acme, draft a reply". Gmail is checked every 15 minutes; Slack and other push apps arrive at once. A desktop keeps up to 500 events a day and a paid Cloud 2,000; what is skipped shows on the automation.</li>
+<li>Events are queued by OpenMausBot's connected-apps service and the desktop collects them with a long poll, so it needs no public address and events wait while it is closed. A server using its own Composio key cannot watch apps yet.</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 10: Connected apps (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-10.svg?v=omb1" alt="Figure 10: Connected apps (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 10: Connected apps (screenshot placeholder)</strong><span>The Connected apps page showing Gmail, Notion and other apps authorized through Composio. Mask: account emails</span></figcaption></figure>
+<h3>Triggers: schedules, webhooks, app events</h3>
+<p>Just tell a bot "every weekday at 9, send me a summary of my inbox": it sets up the trigger in that turn with its <code>trigger</code> tool, and the chat shows a card with <b>Edit</b>, <b>Pause</b> and <b>Undo</b>. <b>Triggers</b>, first in the sidebar, lists every schedule and webhook, with a calendar and the run history.</p>
+<ul><li><b>Schedules (routines):</b> once, on selected weekdays, or every 5–1,440 minutes. Time zones take IANA names such as <code>America/New_York</code>, <code>Asia/Kolkata</code> or <code>UTC</code>, defaulting to your browser's zone for a new one. An occurrence is skipped while the previous run is still active, so slow work cannot pile up.</li>
+<li>If your computer is often off when a routine is due, turn on <b>Also run when OpenMausBot starts</b> under the routine's <b>Advanced</b> options; it then also runs once each time the app opens.</li>
+<li><b>Webhooks:</b> a webhook-only receiver runs on <code>127.0.0.1:8800</code> by default; the secret is shown once when the trigger is created or rotated, and Bearer authentication is recommended. The app must be running to accept a delivery; for delivery from the internet, proxy only this receiver through a relay or a tool such as Tailscale Funnel, and never expose the main server port.</li>
+<li>Local routines and webhooks are not hosted jobs: closing the desktop app stops them.</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 11: A routine card (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-11.svg?v=omb1" alt="Figure 11: A routine card (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 11: A routine card (screenshot placeholder)</strong><span>A routine card in a chat: the rule, the time zone and the Edit, Pause and Undo buttons. Mask: emails and recipients</span></figcaption></figure>
+<h3>Voice: bots that talk back</h3>
+<ul><li>Press the speaker on any reply, or set a bot to read every reply aloud.</li>
+<li>Voices: ElevenLabs, Fish Audio, Grok (xAI), built-in Mac voices or a local Chatterbox server. Cloud voices need their key pasted once in the app; Mac voices and local Chatterbox need none. For Grok, save your xAI API key in <b>Settings → Connections</b>, then choose <b>Grok (xAI)</b> and a voice under the bot's <b>Voice &amp; alerts</b>.</li>
+<li><b>Calls:</b> Live calls use your own OpenAI API key (from a project with GPT-Live access) and work in any desktop build with a microphone, in a browser or on your phone, with one bot at a time; OpenAI bills Live audio at about $0.05 a minute, and your voice and the chat's recent messages are sent to OpenAI. On macOS, composer dictation uses on-device Apple recognition. Windows and Linux now support Fish Audio dictation and Take turns calls with a Fish Audio key in Settings → API keys; each trimmed recording is sent to Fish Audio. A server page in a browser has no composer dictation.</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>At least 1 app is connected (Gmail or Notion, for example).</li><li>A routine card appeared in a chat and you tried Pause or Undo.</li><li>(Optional) you heard a bot read a reply aloud.</li></ul></div></div></section>
+<section class="step" id="step-safety" data-step="safety"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 11</p><h2>Approvals, security and privacy: powerful, and still yours to control</h2></header><div class="step-body prose">
+<p class="lead">A team of bots with hands is only useful if it stays under control. Every control point in OpenMausBot is a concrete mechanism; here is each one, and what it does not cover.</p>
+<h3>Local first, but model requests leave your computer</h3>
+<ul><li>The local server listens only on <code>127.0.0.1</code> (port 8799 by default, the webhook receiver on 8800) and owns every agent process.</li>
+<li>Transcripts, keys and events live in <code>~/.openmausbot</code>, not in a vendor's cloud.</li>
+<li>Local storage does not mean model requests stay on your device: your prompts and relevant context go to the model provider you choose; connected apps receive the data their actions need; a Cloud workspace stores and processes its data on the hosted server.</li></ul>
+<h3>Approval cards: every risky action becomes your decision</h3>
+<ul><li>Commands, file edits and questions appear as inline cards in the chat: Allow / Deny, or answer. A permission broker turns each request into a decision you make, on local and cloud computers alike.</li>
+<li>Bot-to-bot hand-offs have their own approval card (step 06). On an open card, 👍 allows and 👎 denies.</li>
+<li>Whether a card appears depends on the approval level (step 05) and on the engine and tool; the project says plainly that this is not a guarantee that every action will pause. Start with small tasks and a dedicated working folder.</li>
+<li>When a bot changes its own skills, profile, working folder or default model, or a Chief changes a teammate or sets up the team, the change applies at once and shows as one line in the conversation with <b>Undo</b>; deleting a bot has no Undo.</li></ul>
+<h3>Keys: write-only</h3>
+<ul><li>Credentials pasted in App Settings are write-only: the UI only ever sees "configured" flags and never shows the key back. Packaged builds use operating-system-backed encryption where supported.</li>
+<li>The exception to know: API keys entered in the npm terminal setup or on a server are saved as plaintext in the private <code>config.json</code> (mode 0600 on Unix).</li>
+<li>Website sign-ins go through the <b>Sign in needed</b> card, where you sign in yourself in the bot's browser; saved logins are typed into the page by the app, and the bot never sees the password.</li>
+<li>Shared team files never include keys, conversations or computers (step 06).</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="Enlarge to view: Figure 12: Keys show only &quot;configured&quot; (screenshot placeholder)"><img src="/assets/img/openmausbot/shot-12.svg?v=omb1" alt="Figure 12: Keys show only &quot;configured&quot; (screenshot placeholder)" loading="lazy" width="1200" height="675"></div><figcaption><strong>Figure 12: Keys show only &quot;configured&quot; (screenshot placeholder)</strong><span>The App Settings key area, where every entry shows only &quot;configured&quot; and no key is echoed. Mask: account names (the keys themselves are never shown)</span></figcaption></figure>
+<h3>Use and production terms</h3>
+<p>The app is free to use. The <code>enterprise/</code> folder has separate terms: read, build and evaluate it for development and testing; production use of its features requires an organization license key. Read the <code>LICENSE*</code> files shipped with the app before production use. Removing this optional folder leaves the rest of the app buildable.</p>
+<p>Usage analytics are optional and anonymous: product events and a once-a-day count of what is set up, never keys, names, addresses or conversations. Turn them off in <b>Settings → General → Usage analytics</b>.</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>Your bot is at Ask for approval (or another level you chose on purpose).</li><li>You know the data folder is <code>~/.openmausbot</code>, and what is sent to the model provider.</li><li>Keys in Settings show only as "configured".</li></ul></div></div></section>
+<section class="step" id="step-advanced" data-step="advanced"><header class="step-head"><span class="step-num">10</span><p class="kicker">STEP 10 / 11</p><h2>Advanced: let outside tools and scripts direct your team</h2></header><div class="step-body prose">
+<p class="lead">Once the team runs smoothly, outside tools such as Claude Desktop or Cursor, or a CI script, can hand it work.</p>
+<h3>The stdio MCP server: a deliberately bounded control plane</h3>
+<table><thead><tr><th>What it can do</th><th>What it deliberately cannot do</th></tr></thead><tbody>
+<tr><td>List bots and groups, with their active task and current activity</td><td>Approve requests or remember permission grants</td></tr>
+<tr><td>Read bounded transcript pages and search local transcripts (no screenshot pixels)</td><td>Delete data</td></tr>
+<tr><td>Create and safely edit bot profiles, groups and separate task conversations</td><td>Import teams, change credentials or arbitrary settings</td></tr>
+<tr><td>Send work to a bot or group, wait until it settles or needs help, interrupt the active turn</td><td>Control computer or VM lifecycle</td></tr>
+<tr><td>List available models and switch an idle bot to one</td><td>—</td></tr>
+</tbody></table>
+<p>With the <code>openmausbot</code> npm package installed, configure your MCP client like this:</p>
+<pre data-copy-label="Copy the MCP client configuration"><code>{
+  "mcpServers": {
+    "openmausbot": { "command": "openmausbot", "args": ["mcp"], "env": { "OMB_PORT": "8799" } }
+  }
+}</code></pre>
+<p>In packaged desktop builds, tools that create, change, send, switch, interrupt or run anything need a paired session; read-only tools work on loopback without one. To pair, open <b>Settings → Phone → Set up a phone</b>, reveal the one-time code and exchange it locally as the official documentation describes.</p>
+<h3>The openmausbot CLI: scripts and CI</h3>
+<pre data-copy-label="Copy the team and run commands"><code>openmausbot team apply team.yaml --dry-run
+openmausbot team apply team.yaml
+openmausbot run "Room Lead" "Rehearse the launch of https://example.com" --export ./out
+openmausbot team export --team "Launch Room" --out exported.yaml</code></pre>
+<ul><li><code>team apply</code> prints a plan, then applies it; <code>--dry-run</code> only prints the plan; <code>--check</code> exits with code 6 if anything would change, for CI.</li>
+<li><code>run</code> gives one bot a job, waits until it and every teammate it asked are done, and <code>--export</code> writes out what they made.</li>
+<li><code>--json</code> prints one JSON document; exit codes are meant for scripts to branch on; everything printed has secrets removed.</li></ul>
+<h3>Custom MCP servers and engines</h3>
+<ul><li><b>Apps → MCP servers → Add server</b>: paste a server link, a <code>claude mcp add …</code> command, an <code>npx</code> / <code>uvx</code> / <code>docker run</code> line or an <code>mcpServers</code> JSON block into one box and the app works out the rest; placeholders such as <code>YOUR_API_KEY</code> are never saved as written. <b>Add</b> connects, completes the handshake and lists the tools.</li>
+<li>Custom engines (ACP, OpenAI-compatible endpoints, custom CLIs) are zero-code too; see step 04.</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>(Optional) an outside MCP client can list your bots.</li><li>(Optional) <code>openmausbot team apply team.yaml --dry-run</code> printed a plan.</li><li>You know the MCP server cannot approve requests, delete data or control computer lifecycle.</li></ul></div></div></section>
+<section class="step" id="step-fix" data-step="fix"><header class="step-head"><span class="step-num">11</span><p class="kicker">STEP 11 / 11</p><h2>Troubleshooting: check here first</h2></header><div class="step-body prose">
+<p class="lead">Every row matches a cause and a fix the official documentation describes. The limits list is further down this page, and the FAQ is at the end.</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
+<tr><th><b>Windows says "unknown publisher"</b></th><td>The installer is not code-signed yet</td><td>Confirm it came from the official releases repository, then More info → Run anyway</td></tr>
+<tr><th><b>This computer is unavailable on Ubuntu</b></th><td>On Ubuntu 24.04 GNOME Xorg, host control is a beta requiring Settings → Enable local control (Beta), a Ready status and explicit assignment to This computer. Wayland host control remains disabled; use Local VM or a cloud computer there. Do not start the bundled control program manually or bypass the safety gate.</td><td>On Ubuntu 24.04 GNOME Xorg, host control is a beta requiring Settings → Enable local control (Beta), a Ready status and explicit assignment to This computer. Wayland host control remains disabled; use Local VM or a cloud computer there. Do not start the bundled control program manually or bypass the safety gate.</td></tr>
+<tr><th><b>Codex is signed in but shows as signed out</b></th><td>Codex CLI 0.147.0 writes its status to stderr; older OpenMausBot builds read only stdout</td><td>Update OpenMausBot; confirm with <code>codex login status</code></td></tr>
+<tr><th><b>Bots stop when the laptop closes</b></th><td>Bots on a computer cannot work while it is asleep, offline or off</td><td>Use an always-on host: your own server (step 03) or MausBot Cloud; routines can use Also run when OpenMausBot starts</td></tr>
+<tr><th><b>An API-key bot cannot edit files or run commands</b></th><td>API tools depend on the engine.</td><td>OpenAI-compatible chat connections and Mistral can use supported structured tools; that alone does not grant filesystem or terminal access. For coding, use a supported agent CLI such as Claude, Codex or OpenCode and follow that engine’s authentication instructions. Provider API usage is billed separately from ChatGPT or Claude subscriptions.</td></tr>
+<tr><th><b>The cloud computer starts charging after the trial</b></th><td>Boat bills per second after its trial, with a $20 monthly minimum</td><td>Let it sleep or stop it when idle; check usage in the Boat dashboard; or use a Local VM</td></tr>
+<tr><th><b>The quota runs out fast with several bots</b></th><td>All bots on one account share its quota; Codex in a terminal, cloud tasks and OpenMausBot draw from the same one</td><td>Watch the usage chip in the chat header; spread parallel work across engines; run fewer bots at once</td></tr>
+<tr><th><b>An imported team has connections off and routines paused</b></th><td>That is how imports work; it is normal</td><td>Check each one, then turn connections on and resume routines</td></tr>
+<tr><th><b>"CLI not found"</b></th><td>The desktop app inherits a different environment than your terminal</td><td>Set the executable path in Settings → Engines, then restart</td></tr>
+<tr><th><b>401 Unauthorized</b></th><td>The Codex process did not receive a valid sign-in</td><td>Run <code>codex login status</code>, sign in again if needed, then restart OpenMausBot</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>Completion Check</div><ul><li>When something goes wrong, you can find its row in the table and follow it.</li><li>You have read the limits list below and know what it cannot do.</li></ul></div></div></section>
+
+<div class="guide-outro prose"><section class="iso-limits" id="limits"><p class="hud"><i class="pulse"></i>LIMITS</p><h2>Limits: what it cannot do</h2>
+<ul><li><b>It is not an IDE.</b> No diff pane, pull request review or worktree manager; for heavy coding use Codex or Claude Code themselves.</li><li><b>Bots on your computer need it to be on.</b> They stop while it is asleep, offline or off, unless you use your own always-on server or the paid MausBot Cloud.</li><li><b>Host GUI control has platform limits.</b>On macOS, grant Accessibility and Screen Recording and restart the control session when prompted. On Ubuntu 24.04 GNOME Xorg, host control is a beta requiring Settings → Enable local control (Beta), a Ready status and explicit assignment to This computer. Wayland host control remains disabled; use Local VM or a cloud computer there. Do not start the bundled control program manually or bypass the safety gate.</li><li><b>API tools depend on the engine.</b>OpenAI-compatible chat connections and Mistral can use supported structured tools; that alone does not grant filesystem or terminal access. For coding, use a supported agent CLI such as Claude, Codex or OpenCode and follow that engine’s authentication instructions. Provider API usage is billed separately from ChatGPT or Claude subscriptions.</li><li><b>Approval coverage depends on the engine and tool.</b> It is not a guarantee that every action pauses, and the default level is Full access.</li><li><b>Local storage is not the same as data staying home.</b> Prompts and context go to the model provider you choose; connected apps receive the data their actions need.</li><li><b>Webhooks rely on a local receiver.</b> The app must be running, and delivery from the internet needs a proxy you set up.</li><li><b>The phone app is a remote control.</b> It does not move your bots to the cloud.</li><li><b><code>enterprise/</code> has separate production terms.</b> Read the license files shipped with the app.</li><li><b>This guide follows the official documentation and was not run step by step.</b> Button names, prices and versions follow the app and the official sites you see; the screenshots are placeholders for now.</li></ul></section></div>
+
+<section class="faq" id="faq"><p class="eyebrow">FAQ</p><h2>The five questions people ask most</h2><div class="faq-list">
+<details class="faq-item"><summary>Can it replace Grok Bot?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>For a roster of bots in a messaging app, yes: contacts, groups, hand-offs and routines, with a model and computer choice per bot and local data. Grok Bot is hosted by xAI and keeps running when your computer is off. OpenMausBot runs locally by default; install and authenticate your engines, or use your own server or paid MausBot Cloud for always-on work.</p></div></details>
+<details class="faq-item"><summary>How much does a cloud computer cost?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Two sources. Boat: billed per second, only while running; small $0.018 an hour, default $0.036, large $0.072, xlarge $0.200 (on $100+ plans); a $20 monthly minimum; a 7-day trial with 25 compute hours. MausBot Cloud: Starter $15 a month with 100 computer-hours, Pro $49 with 300, Max $99 with 800. These are the prices shown on the official sites on 2026-11-15; prices are as shown on the official site at publication time, and model costs are separate.</p></div></details>
+<details class="faq-item"><summary>Can I use my own machine?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>A bot can chat and work with its folder without a desktop, use an isolated Local VM, or use supported host control. On macOS, grant Accessibility and Screen Recording and restart the control session when prompted. On Ubuntu 24.04 GNOME Xorg, host control is a beta requiring Settings → Enable local control (Beta), a Ready status and explicit assignment to This computer. Wayland host control remains disabled; use Local VM or a cloud computer there. Do not start the bundled control program manually or bypass the safety gate.</p></div></details>
+<details class="faq-item"><summary>I have a Codex account. How do I play?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Install the Codex CLI, run <code>codex login</code> (on a server, <code>codex login --device-auth</code>), confirm with <code>codex login status</code> and restart OpenMausBot. Create a bot, pick a Codex model in the model picker and set the level to Ask for approval. Add a Claude bot to the same group and you have step 06's "patch + review". Codex bots follow the Codex engine’s authentication: your ChatGPT sign-in or your organization’s available models. A generic API connection is a separate engine; it does not turn into Codex by entering a key.</p></div></details>
+<details class="faq-item"><summary>Does it consume my Codex quota?<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Yes, exactly as using Codex itself does. A Codex bot drives your local codex CLI with your ChatGPT sign-in, so its messages count against your plan's Codex limits; OpenMausBot adds no charge and no second quota. On OpenAI's side, local messages and cloud tasks share one pool, so several Codex bots running at once use it up faster.</p></div></details>
+</div></section>
+<nav class="pager"><a href="/guides/grok-bot/"><small>Related tutorial</small><strong>Install and Use Grok Bot</strong></a><a class="next" href="/#guides"><small>Back</small><strong>All Guides</strong></a></nav></div></div></main>
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">MUZHILI</span></a><p class="footer-author">By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p><p>Follow each step with illustrated guidance. All text and images are hosted here; third-party services follow their own official terms and instructions.</p></div>
+<div class="footer-col"><p class="footer-h">Cards &amp; Accounts</p><a href="/guides/virtual-card/">Open a US Virtual Card</a><a href="/guides/smspool/">Get an International Phone Number</a><a href="/guides/claude-network/">Claude Fixed-IP Protection</a></div><div class="footer-col"><p class="footer-h">Claude &amp; Codex</p><a href="/guides/claude/">Get Started with Claude</a><a href="/guides/codex-switch/">Switch Codex Accounts</a><a href="/guides/claude-to-codex/">Move from Claude to Codex</a></div><div class="footer-col"><p class="footer-h">More Tools</p><a href="/guides/gemini-proxy/">Connect Gemini through the Official API</a><a href="/guides/grok-bot/">Install and Use Grok Bot</a><a href="/guides/muse/">Sign Up for and Use Muse</a><a href="/guides/new-tools/">Recommended Tools</a><a href="/guides/more/">Learning Paths</a></div><div class="footer-col"><p class="footer-h">This Site</p><a href="/">Home</a><a href="/#guides">All Guides</a><a href="#">Back to Top</a></div></div>
+<div class="wordmark" aria-hidden="true">MUZHILI</div>
+<div class="footer-bar"><p>© 2026 MUZHILI · Illustrated Guides</p><p class="mono-s">BUILD 20261027v3a</p><p>By Xiao Foye · <span class="author-tag">Agent Vanguard member</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="Close enlarged image">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/en/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/en/fx.js?v=paper6" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

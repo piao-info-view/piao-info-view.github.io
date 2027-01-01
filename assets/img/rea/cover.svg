@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#2c2e2f" stroke-opacity=".04"/></pattern></defs><rect width="1200" height="900" fill="#eef0f1"/><rect width="1200" height="900" fill="url(#g)"/>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#30888f" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="7 9"><path d="M295 225V335"/><path d="M295 445V555"/><path d="M440 390H560"/><path d="M440 610C520 610 500 490 560 450"/><path d="M440 172C520 172 500 300 560 335"/></g>
+<g font-size="20" text-anchor="middle">
+<rect x="150" y="120" width="290" height="105" rx="22" fill="#fff" stroke="#595b5c" stroke-opacity=".45" stroke-width="2"/><text x="295" y="165" fill="#14181c" font-weight="600">renderer.js</text><text x="295" y="197" fill="#595b5c" font-size="16">notes.exportCsv()</text>
+<rect x="150" y="335" width="290" height="110" rx="22" fill="#fff" stroke="#595b5c" stroke-opacity=".45" stroke-width="2"/><text x="295" y="382" fill="#14181c" font-weight="600">preload.js</text><text x="295" y="414" fill="#595b5c" font-size="16">"notes:export"</text>
+<rect x="150" y="555" width="290" height="110" rx="22" fill="#fff" stroke="#595b5c" stroke-opacity=".45" stroke-width="2"/><text x="295" y="602" fill="#14181c" font-weight="600">main.js:8</text><text x="295" y="634" fill="#595b5c" font-size="16">ipcMain.handle</text>
+</g>
+<rect x="560" y="250" width="490" height="300" rx="30" fill="#14181c"/>
+<g font-size="21"><text x="600" y="308" fill="#7fd6cf" font-weight="600">$ rea trace-application-feature</text><text x="600" y="358" fill="#fff">matched_seeds: 5</text><text x="600" y="396" fill="#fff">observed_facts: 31</text><text x="600" y="434" fill="#fff">inferred_facts: 46</text><text x="600" y="472" fill="#fff">unknown_facts: 0</text><text x="600" y="520" fill="#ff8a3d" font-size="17">EVIDENCE, NOT GUESSES</text></g>
+<text x="150" y="775" fill="#1e817f" font-size="19" letter-spacing="3">YOUR AGENT ASKS · REA ANSWERS WITH EVIDENCE</text>
+</g></svg>

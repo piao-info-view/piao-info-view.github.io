@@ -1,0 +1,475 @@
+<!doctype html><html lang="zh-CN"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>隔离运行 Claude：本地虚拟机或云服务器 · 木智利</title><meta name="description" content="让 Claude 在只能看到虚拟硬件的虚拟机里运行，或只在通过 SSH 连接的租用服务器上运行。涵盖 Windows 家庭版与专业版差异、网络隔离、只经 git 传输、会话保持，以及可自己运行的隔离测试。"><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="隔离运行 Claude：本地虚拟机或云服务器 · 木智利"><meta property="og:description" content="让 Claude 在只能看到虚拟硬件的虚拟机里运行，或只在通过 SSH 连接的租用服务器上运行。涵盖 Windows 家庭版与专业版差异、网络隔离、只经 git 传输、会话保持，以及可自己运行的隔离测试。"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta name="author" content="小佛爷"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="木智利"><meta name="application-name" content="木智利">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/claude-isolation.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/claude-isolation/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/claude-isolation/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/claude-isolation/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/claude-isolation/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/zh-CN/" aria-label="木智利 首页"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a>
+<nav class="topnav" id="topnav"><a href="/zh-CN/">首页</a><a href="/zh-CN/guides/virtual-card/">虚拟卡教程</a><a href="/zh-CN/#guides">全部教程</a><a href="/zh-CN/guides/claude/">Claude</a><a href="/zh-CN/guides/more/">路线</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">语言</span><select id="site-language" aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>简体中文</option></select></label><span class="sys"><i></i>28 篇在线</span><a class="btn btn-primary btn-sm mag" href="/zh-CN/#guides">开始阅读</a><button class="menu-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide vultr-guide iso-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/zh-CN/">首页</a><span>/</span><a href="/zh-CN/#guides">全部教程</a><span>/</span><span>隔离运行 Claude</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>Claude · 隔离 · 本地虚拟机 / 云服务器</span><h1 data-scramble>让 Claude 干活，<br>真实电脑它够不着。</h1><p class="hero-desc">一页两部分。第一部分让 Claude 在虚拟机里运行，只能看到虚拟硬件、虚拟网卡和虚拟磁盘。第二部分让 Claude 只在租用的云服务器上运行，你的电脑只当 SSH 终端。两部分都以你自己能跑的检查收尾。</p><div class="meta"><span class="author-chip">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></span><span><b>15</b> 步</span><span>命令可复制</span><span>自测隔离</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>FIG 16 · VM.ISOLATE</span><span class="live-dot">GUIDE</span></div><div class="cover" aria-hidden="true"><img src="/assets/img/claude-isolation/cover.svg?v=iso2" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div><div class="gf-bot"><span>本地虚拟机 · 云服务器</span><span>15 步</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section>
+<div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>目录</span><span class="side-count"><b class="cur">1</b> / 15</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li class="side-part">第一部分 · 本地虚拟机</li>
+<li><a href="#step-route" data-step="route"><span class="n">01</span><span class="t">按你的电脑选路线</span></a></li>
+<li><a href="#step-download" data-step="download"><span class="n">02</span><span class="t">官方下载与校验</span></a></li>
+<li><a href="#step-vm" data-step="vm"><span class="n">03</span><span class="t">创建虚拟机并关闭共享</span></a></li>
+<li><a href="#step-guest" data-step="guest"><span class="n">04</span><span class="t">在虚拟机里装 Ubuntu Server</span></a></li>
+<li><a href="#step-ssh" data-step="ssh"><span class="n">05</span><span class="t">用专用密钥 SSH 进入</span></a></li>
+<li><a href="#step-lock" data-step="lock"><span class="n">06</span><span class="t">只通外网、不通局域网、无 sudo</span></a></li>
+<li><a href="#step-project" data-step="project"><span class="n">07</span><span class="t">只带进一个项目</span></a></li>
+<li><a href="#step-claude-vm" data-step="claude-vm"><span class="n">08</span><span class="t">安装并登录 Claude</span></a></li>
+<li><a href="#step-verify" data-step="verify"><span class="n">09</span><span class="t">证明隔离是真的</span></a></li>
+<li class="side-part">第二部分 · 云服务器</li>
+<li><a href="#step-cloud-route" data-step="cloud-route"><span class="n">10</span><span class="t">选服务器与会话保持方式</span></a></li>
+<li><a href="#step-cloud-create" data-step="cloud-create"><span class="n">11</span><span class="t">创建服务器，只用密钥</span></a></li>
+<li><a href="#step-cloud-harden" data-step="cloud-harden"><span class="n">12</span><span class="t">用户、SSH 与防火墙</span></a></li>
+<li><a href="#step-cloud-git" data-step="cloud-git"><span class="n">13</span><span class="t">只通过 git 传东西</span></a></li>
+<li><a href="#step-cloud-claude" data-step="cloud-claude"><span class="n">14</span><span class="t">在保持的会话里运行 Claude</span></a></li>
+<li><a href="#step-cloud-resume" data-step="cloud-resume"><span class="n">15</span><span class="t">断开、恢复与最终检查</span></a></li>
+</ol><a class="side-faq" href="#faq">故障排查</a><a class="side-faq" href="#limits">本教程管不了什么</a></div></aside><div class="steps"><aside class="callout"><strong>核对日期：2026-11-15</strong><p>当前 Linux 要求仍为 Ubuntu 20.04 及以上、x64 或 ARM64、至少 4 GB 内存和联网。在虚拟机专用用户中安装，并在同一环境执行 claude --version 与 claude doctor。虚拟机隔离不会改变地区使用资格。</p><p class="cl-citations">官方来源: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Anthropic</a> · <a href="https://www.anthropic.com/legal/supported-regions" target="_blank" rel="noopener noreferrer">Anthropic</a></p></aside>
+
+<div class="guide-intro prose"><p>这是一篇教程、两个互相独立的部分。想让 Claude 留在自己电脑上、但封在虚拟机里，做<a href="#step-route">第一部分</a>；想让 Claude 完全不在自己电脑上，做<a href="#step-cloud-route">第二部分</a>。两部分可以都做：它们用不同的密钥、不同的机器、同样的习惯，互不影响。</p><div class="nt-pick n3"><div><b>第一部分 · 本地</b><p>Claude 在你电脑上的虚拟机里运行，只能看到虚拟硬件、虚拟网卡和虚拟磁盘。</p></div><div><b>第二部分 · 云服务器</b><p>Claude 只在租用的服务器上运行。你的电脑只是 SSH 终端，工作内容通过 git 往来。</p></div><div><b>两部分通用</b><p>步骤统一连续编号（01–15），每一步末尾都有完成标志，命令都有复制按钮。</p></div></div><aside class="callout"><strong>本页说的“隔离”是什么</strong><p>隔离保护的是<b>你的电脑</b>：限制 Claude 能读到什么，降低误操作的损失。它<b>不会</b>改变你 Claude 账号的任何东西——历史、支付方式、地区或使用行为。见<a href="#limits">本教程管不了什么</a>。</p></aside><p class="iso-legend"><span class="unv">未验证</span> 表示本站无法端到端确认的细节。版本号、价格和按钮名称不凭记忆写：<b>以官方页面为准</b>。</p></div>
+
+<div class="part-head" id="part-1"><span>第一部分</span><h2>本地部署 · 在虚拟机里运行 Claude</h2><p>最终结果：在虚拟机里，Claude 只能看到虚拟网卡、虚拟硬件和虚拟磁盘——永远看不到你的物理网卡、物理 MAC 地址、家里局域网的设备和宿主机文件。</p></div>
+
+<section class="step" id="step-route" data-step="route"><header class="step-head"><span class="step-num">01</span><p class="kicker">第一部分 · STEP 01 / 15</p><h2>先按你的电脑选路线，再下载任何东西</h2></header><div class="step-body prose">
+<p class="lead">你需要一个<b>虚拟化软件</b>（运行虚拟机的程序）和一个<b>客户机系统</b>（虚拟机里的系统）。能用哪种虚拟化软件取决于你的宿主系统；在 Windows 上，还取决于<b>版本</b>。</p>
+<h3>先查清你的版本</h3>
+<pre data-copy-label="复制 Windows 版本查询命令"><code>(Get-CimInstance Win32_OperatingSystem).Caption</code></pre>
+<pre data-copy-label="复制 macOS 版本查询命令"><code>sw_vers; uname -m</code></pre>
+<pre data-copy-label="复制 Linux 检查命令"><code>cat /etc/os-release | head -n 3; grep -Ec '(vmx|svm)' /proc/cpuinfo</code></pre>
+<h3>Windows 家庭版和专业版——到底差在哪</h3>
+<ul><li><b>家庭版没有 Hyper-V。</b>Hyper-V 管理器和 Windows 沙盒属于专业版、企业版和教育版。不要照着用脚本在家庭版强行开启 Hyper-V 的教程做，那不是官方渠道。</li><li><b>家庭版改用独立的虚拟化软件：</b>Oracle VirtualBox 或 VMware Workstation，都从厂商官网下载。本教程的完整示例用 VirtualBox，因为它在家庭版和专业版上用法一样。</li><li><b>WSL 2 能在家庭版运行，但对这个目标来说它不是隔离边界：</b>默认会把 Windows 磁盘挂载到 <code>/mnt/</code>，能启动 Windows 程序，并与 Windows 共用网络。第一部分不用它。</li><li><b>专业版上 Hyper-V 和 VirtualBox 可以共存</b>，但当 Hyper-V 或依赖它的 Windows 安全功能开启时，VirtualBox 可能明显变慢 <span class="unv">未验证</span>（取决于你的具体配置）。如果遇到，要么这台虚拟机改用 Hyper-V，要么接受变慢——不要为了速度关闭 Windows 安全功能。</li><li>家庭版升级专业版是微软的付费授权，价格以微软官方页面为准。</li></ul>
+<h3>选择表</h3>
+<table><thead><tr><th>你的电脑</th><th>使用（本教程）</th><th>也可以</th><th>不适合本目标</th></tr></thead><tbody>
+<tr><td>Windows 10/11 家庭版</td><td>VirtualBox</td><td>VMware Workstation</td><td>WSL 2、挂载了磁盘的 Docker Desktop</td></tr>
+<tr><td>Windows 10/11 专业版 / 企业版 / 教育版</td><td>VirtualBox 或 Hyper-V</td><td>VMware Workstation</td><td>Windows 沙盒（关闭即重置，剪贴板默认开启）、WSL 2</td></tr>
+<tr><td>Apple 芯片 Mac</td><td>UTM（设置对照见下）</td><td>VMware Fusion、Parallels Desktop</td><td>挂载了个人目录的容器</td></tr>
+<tr><td>Intel 芯片 Mac</td><td>VirtualBox 或 UTM</td><td>VMware Fusion、Parallels Desktop</td><td>同上</td></tr>
+<tr><td>Linux 桌面</td><td>virt-manager（KVM/libvirt）或 VirtualBox</td><td>GNOME Boxes</td><td>挂载了 <code>$HOME</code> 的 Docker</td></tr>
+</tbody></table>
+<p>VirtualBox 是否支持你的 Apple 芯片 Mac 取决于当前版本，请看官方下载页 <span class="unv">未验证</span>。如果你选别的软件，标准是：官方下载、每台虚拟机可单独设 NAT 网络、可按虚拟机关闭剪贴板/拖放/共享文件夹、支持快照、仍在发安全更新。</p>
+<p><b>客户机系统：Ubuntu Server LTS。</b>它没有桌面，所以本来就没有客户机剪贴板代理和拖放助手；免费、文档多，并提供官方校验值。请使用 Ubuntu 官方下载页当前列出的 LTS 版本。</p>
+<div class="iso-alt"><p class="iso-alt-tag">备选方案 A · 更轻，但更弱</p><p><b>开发容器或 Docker 容器。</b>启动更快、占内存更少，如果你信任这个项目也够用。但容器和宿主共用内核，通常会把项目文件夹绑定挂载进去，很多配置挂载的还不止这些。适合主要想要可复现工具环境的人；如果你的要求是“Claude 永远看不到真机”，就不适合。</p></div>
+<div class="iso-alt"><p class="iso-alt-tag">备选方案 B · 最强的本地方案</p><p><b>一台单独的、清空过的旧电脑</b>，接在访客 Wi-Fi 上。物理上分开的硬件彻底没有虚拟化软件层面的风险。适合手里有旧笔记本、路由器支持隔离访客网络的人；代价是硬件和桌面空间。</p></div>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 1：版本与虚拟化检查 (截图占位)"><img src="/assets/img/claude-isolation/shot-01.svg?v=iso2" alt="图 1：版本与虚拟化检查 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 1：版本与虚拟化检查 (截图占位)</strong><span>你的 Windows 版本那一行（或 macOS 版本），以及虚拟化状态，例如 任务管理器 → 性能 → CPU → 虚拟化。遮挡电脑名和用户名。</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你知道自己的宿主系统和版本（上面的命令已打印出来）。</li><li>你从表里选定了一个虚拟化软件，并知道为什么排除 WSL 2。</li><li>硬件虚拟化已开启（Windows：任务管理器 → 性能 → CPU 显示“虚拟化：已启用”；Linux：上面 <code>grep</code> 的计数大于 0；Apple 芯片 Mac 天生支持）。</li></ul></div></div></section>
+
+<section class="step" id="step-download" data-step="download"><header class="step-head"><span class="step-num">02</span><p class="kicker">第一部分 · STEP 02 / 15</p><h2>只从官方页面下载，并核对校验值</h2></header><div class="step-body prose">
+<p class="lead">不用预装好的虚拟机镜像，不用“一键”包，不用网盘里的安装包。虚拟化软件从厂商下载，Ubuntu Server ISO 从 Ubuntu 下载，然后证明文件没被改过。</p>
+<div class="nt-kv"><dl><div><dt>VirtualBox</dt><dd>virtualbox.org → Downloads，同一页面有官方校验值链接。</dd></div><div><dt>Hyper-V</dt><dd>Windows 专业版/企业版/教育版自带，在“Windows 功能”里开启，无需下载。</dd></div><div><dt>UTM</dt><dd>开发者官网或 Mac App Store。</dd></div><div><dt>Ubuntu Server</dt><dd>ubuntu.com → Download → Server。Intel/AMD 选 <code>amd64</code>，Apple 芯片选 <code>arm64</code>。发布目录里有 <code>SHA256SUMS</code>。</dd></div></dl></div>
+<p>计算 ISO 的 SHA-256，并与 <code>SHA256SUMS</code> 中对应的一行比对。把 <code>ISO_FILE_NAME</code> 换成你的文件名。</p>
+<pre data-copy-label="复制 Windows 校验命令"><code>Get-FileHash "$env:USERPROFILE\Downloads\ISO_FILE_NAME.iso" -Algorithm SHA256</code></pre>
+<pre data-copy-label="复制 macOS 校验命令"><code>shasum -a 256 ~/Downloads/ISO_FILE_NAME.iso</code></pre>
+<pre data-copy-label="复制 Linux 校验命令"><code>sha256sum ~/Downloads/ISO_FILE_NAME.iso</code></pre>
+<p>Ubuntu 还为 <code>SHA256SUMS</code> 提供了签名，以及官方的“验证下载”教程，想连签名一起核对可以照做。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 2：校验值一致 (截图占位)"><img src="/assets/img/claude-isolation/shot-02.svg?v=iso2" alt="图 2：校验值一致 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 2：校验值一致 (截图占位)</strong><span>终端算出的值，旁边是 SHA256SUMS 中对应的那一行。遮挡文件路径里的用户名。</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>两个文件都来自上面列出的官方网站。</li><li>你算出的 ISO 校验值与 <code>SHA256SUMS</code> 里的那一行逐字一致。不一致就删掉重新下载。</li></ul></div></div></section>
+
+<section class="step" id="step-vm" data-step="vm"><header class="step-head"><span class="step-num">03</span><p class="kicker">第一部分 · STEP 03 / 15</p><h2>创建虚拟机，关闭每一条共享通道</h2></header><div class="step-body prose">
+<p class="lead">用 Ubuntu ISO 新建一台名为 <code>VM_NAME</code> 的虚拟机。选择<b>跳过无人值守安装</b>，由你自己控制安装过程；至少 2 个 CPU、4 GB 内存、40 GB 动态分配的虚拟磁盘。然后按下表锁定设置。不同版本的选项名可能不同，以你所用版本的官方手册为准。</p>
+<table><thead><tr><th>设置</th><th>取值</th><th>原因</th></tr></thead><tbody>
+<tr><td>网卡 1</td><td><b>NAT</b></td><td>虚拟机在你电脑后面拿到一个私有的虚拟网络。它不是家里局域网上的设备，并且有自己的虚拟 MAC。</td></tr>
+<tr><td>网卡 2–4</td><td>禁用</td><td>不留第二条通往任何网络的路。</td></tr>
+<tr><td>桥接网卡</td><td><b>永远不用</b></td><td>桥接会把虚拟机直接放到家里局域网上，能看到、也会被每台设备看到。</td></tr>
+<tr><td>共享剪贴板</td><td>禁用</td><td>虚拟机不能读到你在电脑上复制的内容。</td></tr>
+<tr><td>拖放</td><td>禁用</td><td>避免文件被意外拖进拖出。</td></tr>
+<tr><td>共享文件夹</td><td>无</td><td>看不到任何宿主文件夹。第 07 步说明唯一允许的例外。</td></tr>
+<tr><td>USB 控制器、声音</td><td>关闭</td><td>不直通任何物理设备。</td></tr>
+<tr><td>增强功能（Guest Additions）</td><td>不安装</td><td>服务器不需要显示集成，少一层与宿主集成的服务。</td></tr>
+</tbody></table>
+<p><b>为什么用 NAT 而不是别的：</b>桥接会暴露局域网；仅主机网络没有外网，而 Claude 需要 HTTPS 才能工作。NAT 能上网又不加入局域网——但单靠 NAT，虚拟机仍然可以<i>主动</i>连接你的路由器和你电脑本机的服务。第 06 步用虚拟机内的防火墙把这条路堵上。NAT 也意味着网站看到的公网 IP 和你电脑一样，这是网络路由，不是宿主数据。</p>
+<p>在虚拟机关机状态下，也可以在你电脑的终端里完成同样的设置。先建一个简短别名：</p>
+<pre data-copy-label="复制 Windows 别名"><code>Set-Alias vbm "$env:ProgramFiles\Oracle\VirtualBox\VBoxManage.exe"
+vbm --version</code></pre>
+<pre data-copy-label="复制 macOS/Linux 别名"><code>alias vbm=VBoxManage
+vbm --version</code></pre>
+<pre data-copy-label="复制 VirtualBox 锁定命令"><code>vbm modifyvm "VM_NAME" --nic1 nat --nic2 none --nic3 none --nic4 none
+vbm modifyvm "VM_NAME" --clipboard-mode disabled --drag-and-drop disabled
+vbm modifyvm "VM_NAME" --usbohci off --usbehci off --usbxhci off
+vbm modifyvm "VM_NAME" --natpf1 "guestssh,tcp,127.0.0.1,2222,,22"</code></pre>
+<p>最后一行只把你电脑上的 <code>127.0.0.1:2222</code> 转发到虚拟机的 SSH 端口。绑定在 <code>127.0.0.1</code> 意味着局域网里的其他设备用不了它。检查结果：</p>
+<pre data-copy-label="复制 Windows 检查命令"><code>vbm showvminfo "VM_NAME" --machinereadable | Select-String -Pattern '^(nic[1-4]|clipboard|draganddrop|Forwarding|SharedFolder|usb)'</code></pre>
+<pre data-copy-label="复制 macOS/Linux 检查命令"><code>vbm showvminfo "VM_NAME" --machinereadable | grep -E '^(nic[1-4]|clipboard|draganddrop|Forwarding|SharedFolder|usb)'</code></pre>
+<h3>其他虚拟化软件上的同等设置</h3>
+<table><thead><tr><th>目标</th><th>Hyper-V（专业版）</th><th>UTM（Mac）</th></tr></thead><tbody>
+<tr><td>能上网、不进局域网</td><td>“Default Switch”（NAT），不要用外部交换机。</td><td>网络模式“Shared Network”，不要用“Bridged”。</td></tr>
+<tr><td>关闭剪贴板、拖放、磁盘共享</td><td>为这台虚拟机关闭增强会话模式，并在集成服务里取消“来宾服务” <span class="unv">未验证</span> 菜单名称</td><td>目录共享设为“None”；不安装 SPICE 客户机工具 <span class="unv">未验证</span> 菜单名称</td></tr>
+<tr><td>从你的电脑 SSH 进去</td><td>连接虚拟机在 Default Switch 上的地址（用 <code>ip -4 addr</code> 查看）</td><td>连接虚拟机在 Shared Network 上的地址（用 <code>ip -4 addr</code> 查看）</td></tr>
+</tbody></table>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 3：虚拟机网络与共享设置 (截图占位)"><img src="/assets/img/claude-isolation/shot-03.svg?v=iso2" alt="图 3：虚拟机网络与共享设置 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 3：虚拟机网络与共享设置 (截图占位)</strong><span>虚拟机设置页：网卡 1 为 NAT、剪贴板和拖放已禁用、共享文件夹列表为空。如果路径里有你的用户名，请遮挡。</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>检查结果显示 <code>nic1="nat"</code>，nic2–4 为 <code>"none"</code>。</li><li><code>clipboard</code> 和 <code>draganddrop</code> 显示已禁用，且没有任何 <code>SharedFolder</code> 行。</li><li>唯一的 <code>Forwarding</code> 规则是 <code>guestssh,tcp,127.0.0.1,2222,,22</code>。（输出中的键名可能因版本而异 <span class="unv">未验证</span>；图形界面的设置页显示的是同样的信息。）</li></ul></div></div></section>
+
+<section class="step" id="step-guest" data-step="guest"><header class="step-head"><span class="step-num">04</span><p class="kicker">第一部分 · STEP 04 / 15</p><h2>在虚拟机里安装 Ubuntu Server</h2></header><div class="step-body prose">
+<p class="lead">启动虚拟机，按安装程序走。和隔离有关的选项：</p>
+<ol><li><b>网络：</b>保持那一块虚拟网卡上的默认 DHCP。</li><li><b>存储：</b>使用整块磁盘——安装程序唯一能看到的就是虚拟机的虚拟磁盘。</li><li><b>用户信息：</b>设一个新的服务器名，比如 <code>isolated-vm</code>（不要用你电脑的名字），管理员用户 <code>vmadmin</code>，密码是新的、不在别处用过。</li><li><b>SSH：</b>安装 OpenSSH 服务器。<b>不要</b>从在线账号导入 SSH 密钥；第 05 步会添加虚拟机专用的密钥。</li><li><b>精选 snap：</b>一个都不选。</li></ol>
+<p>第一次重启后，从虚拟光驱移除 ISO，在虚拟机控制台以 <code>vmadmin</code> 登录并更新：</p>
+<pre data-copy-label="复制更新命令"><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo reboot</code></pre>
+<p>重启后，确认系统看到的是什么：</p>
+<pre data-copy-label="复制身份检查命令"><code>hostnamectl
+lsblk -d -o NAME,MODEL,SIZE -e 7,11</code></pre>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 4：客户机身份 (截图占位)"><img src="/assets/img/claude-isolation/shot-04.svg?v=iso2" alt="图 4：客户机身份 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 4：客户机身份 (截图占位)</strong><span>虚拟机里 hostnamectl 和 lsblk 的输出，显示虚拟化一行和虚拟磁盘型号。这里不应出现任何真实宿主数据。</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>hostnamectl</code> 显示你的新主机名，以及标明虚拟化软件的 <code>Virtualization:</code> 一行（VirtualBox 显示 <code>oracle</code>）。</li><li><code>lsblk</code> 只列出一块虚拟磁盘（VirtualBox 型号类似 <code>VBOX HARDDISK</code>），而不是你真实硬盘的型号。</li></ul></div></div></section>
+
+<section class="step" id="step-ssh" data-step="ssh"><header class="step-head"><span class="step-num">05</span><p class="kicker">第一部分 · STEP 05 / 15</p><h2>从你自己的终端通过 SSH 操作，用只给虚拟机的密钥</h2></header><div class="step-body prose">
+<p class="lead">剪贴板关掉后，你仍然需要粘贴命令和 Claude 的登录代码。从你电脑发起的 SSH 会话可以做到：发什么由<b>你</b>决定，虚拟机没有任何办法读取你的剪贴板或文件。使用一对全新的密钥——永远不要把现有密钥拷进虚拟机。</p>
+<pre data-copy-label="复制 macOS/Linux 密钥命令"><code>ssh-keygen -t ed25519 -f ~/.ssh/muzhili_vm -C "muzhili-vm-only"
+ssh-copy-id -i ~/.ssh/muzhili_vm.pub -p 2222 vmadmin@127.0.0.1</code></pre>
+<pre data-copy-label="复制 Windows 密钥命令"><code>ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\muzhili_vm" -C "muzhili-vm-only"
+Get-Content "$env:USERPROFILE\.ssh\muzhili_vm.pub" | ssh -p 2222 vmadmin@127.0.0.1 "umask 077; mkdir -p ~/.ssh; cat &gt;&gt; ~/.ssh/authorized_keys"</code></pre>
+<p>提示时设置密码短语。然后把下面这段加到你电脑的 SSH 配置文件（<code>~/.ssh/config</code>；Windows 为 <code>%USERPROFILE%\.ssh\config</code>）：</p>
+<pre data-copy-label="复制 SSH 配置段"><code>Host muzhili-vm
+    HostName 127.0.0.1
+    Port 2222
+    User vmadmin
+    IdentityFile ~/.ssh/muzhili_vm
+    IdentitiesOnly yes
+    ForwardAgent no
+    ForwardX11 no
+    ClearAllForwardings yes</code></pre>
+<p><code>ForwardAgent no</code> 很重要：代理转发会让虚拟机使用你电脑上已加载的密钥。现在用 <code>ssh muzhili-vm</code> 连接，并在虚拟机里关闭密码登录：</p>
+<pre data-copy-label="复制虚拟机 SSH 加固命令"><code>sudo tee /etc/ssh/sshd_config.d/10-muzhili.conf &gt; /dev/null &lt;&lt;'EOF'
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+AllowAgentForwarding no
+AllowTcpForwarding no
+X11Forwarding no
+EOF
+sudo sshd -t &amp;&amp; sudo systemctl restart ssh</code></pre>
+<p>在你电脑上检查（第二条必须被拒绝），并在虚拟机里检查：</p>
+<pre data-copy-label="复制宿主侧检查"><code>ssh muzhili-vm hostname
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive -p 2222 vmadmin@127.0.0.1</code></pre>
+<pre data-copy-label="复制虚拟机侧检查"><code>sudo sshd -T | grep -Ei '^(passwordauthentication|kbdinteractiveauthentication|permitrootlogin|allowagentforwarding)'</code></pre>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>ssh muzhili-vm hostname</code> 不问虚拟机密码就打印出 <code>isolated-vm</code>。</li><li>只用密码的尝试以 <code>Permission denied (publickey)</code> 结束。</li><li><code>sshd -T</code> 显示 <code>passwordauthentication no</code>、<code>kbdinteractiveauthentication no</code>、<code>permitrootlogin no</code> 和 <code>allowagentforwarding no</code>。</li></ul></div></div></section>
+
+<section class="step" id="step-lock" data-step="lock"><header class="step-head"><span class="step-num">06</span><p class="kicker">第一部分 · STEP 06 / 15</p><h2>只通外网：屏蔽你的电脑和局域网，再给 Claude 一个没有 sudo 的用户</h2></header><div class="step-body prose">
+<p class="lead">这个防火墙运行在虚拟机里，拒绝一切发往私有地址段的连接——NAT 网关后面你电脑的服务、你的路由器、打印机、NAS——而公网 HTTPS 照常可用。它会自动读取虚拟机的网关和 DNS，所以同一组命令在 VirtualBox、Hyper-V 和 UTM 上都能用。</p>
+<pre data-copy-label="复制防火墙命令"><code>GW=$(ip -4 route show default | awk '{print $3; exit}')
+DNS=$(resolvectl dns | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort -u)
+echo "Gateway: $GW"; echo "DNS: $DNS"
+sudo ufw --force reset
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow in 22/tcp comment 'SSH from your computer'
+for d in $DNS; do sudo ufw allow out to "$d" port 53 comment 'DNS'; done
+sudo ufw allow out to "$GW" port 67 proto udp comment 'DHCP renew'
+for net in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 100.64.0.0/10; do
+  sudo ufw reject out to "$net" comment 'no host, no LAN'
+done
+sudo ufw reject out to fc00::/7 comment 'no IPv6 LAN'
+sudo ufw --force enable
+sudo ufw status numbered</code></pre>
+<p>发往虚拟网关的 DNS 和 DHCP 是故意放行的；没有它们，虚拟机解析不了域名，也会丢掉地址。如果你的网络本身在上网路径上使用 <code>100.64.0.0/10</code> 或其他私有地址段，会断网——见<a href="#faq">故障排查</a>。</p>
+<h3>给 Claude 单独一个用户</h3>
+<p>Claude 以 <code>claude</code> 用户运行，这个用户没有密码、没有 <code>sudo</code>。这正是防火墙能“钉住”的原因：只有 <code>vmadmin</code> 能改它，而 Claude 永远拿不到那个账号。</p>
+<pre data-copy-label="复制用户命令"><code>sudo adduser --disabled-password --gecos "" claude
+sudo chmod 750 /home/vmadmin
+groups claude
+ls -ld /home/*</code></pre>
+<pre data-copy-label="复制权限检查"><code>sudo -iu claude
+sudo -n true; echo "exit code: $?"
+ls /home/vmadmin
+exit</code></pre>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>sudo ufw status numbered</code> 列出 SSH 放行规则、DNS/DHCP 放行规则，然后是对每个私有地址段的 REJECT OUT 规则。</li><li><code>groups claude</code> 只打印 <code>claude</code>（没有 <code>sudo</code>）。</li><li>以 <code>claude</code> 身份，<code>sudo -n true</code> 以非零退出码失败，<code>ls /home/vmadmin</code> 提示 Permission denied。</li></ul></div></div></section>
+
+<section class="step" id="step-project" data-step="project"><header class="step-head"><span class="step-num">07</span><p class="kicker">第一部分 · STEP 07 / 15</p><h2>只带进一个项目——通过 git，而不是共享文件夹</h2></header><div class="step-body prose">
+<p class="lead"><b>推荐：</b>在虚拟机里用<b>部署密钥（deploy key）</b>克隆项目——这把密钥只对这一个仓库有效，并且在虚拟机里生成。你账号的密钥留在你电脑上。</p>
+<pre data-copy-label="复制部署密钥命令"><code>sudo -iu claude
+ssh-keygen -t ed25519 -f ~/.ssh/repo_REPO_NAME -C "deploy-REPO_NAME-vm"
+cat ~/.ssh/repo_REPO_NAME.pub</code></pre>
+<p>把打印出的公钥添加到 git 托管平台上该仓库的部署密钥里（GitLab、Gitea 等都有，菜单名以平台官方文档为准）；只有需要 Claude 推送时才给写权限。替换 <code>GIT_HOST</code>、<code>REPO_OWNER</code> 和 <code>REPO_NAME</code>：</p>
+<pre data-copy-label="复制克隆命令"><code>cat &gt;&gt; ~/.ssh/config &lt;&lt;'EOF'
+Host git-REPO_NAME
+    HostName GIT_HOST
+    User git
+    IdentityFile ~/.ssh/repo_REPO_NAME
+    IdentitiesOnly yes
+EOF
+chmod 600 ~/.ssh/config
+ssh -T git@git-REPO_NAME
+mkdir -p ~/work &amp;&amp; git clone git@git-REPO_NAME:REPO_OWNER/REPO_NAME.git ~/work/REPO_NAME</code></pre>
+<p>第一次连接时，先把主机密钥指纹与你的 git 平台官方文档公布的指纹核对，再输入 <code>yes</code>。</p>
+<p><b>没有 git 远程仓库？</b>通过 SSH 别名单向拷一次压缩包进去。结果用同样的方式拷回来（或之后改用 git）：</p>
+<pre data-copy-label="复制单向拷贝命令"><code>scp ./REPO_NAME.tar.gz muzhili-vm:/tmp/
+ssh muzhili-vm "sudo install -o claude -g claude -m 640 /tmp/REPO_NAME.tar.gz /home/claude/ &amp;&amp; rm /tmp/REPO_NAME.tar.gz"</code></pre>
+<div class="iso-alt"><p class="iso-alt-tag">备选方案 · 会打破部分隔离</p><p><b>共享一个项目文件夹。</b>如果你需要两边实时编辑，只共享这一个文件夹——不要共享整个磁盘、用户目录、<code>.ssh</code>、浏览器配置、云同步文件夹或密码管理器。代价要清楚：</p><ul><li>Claude 能读到该文件夹里<b>每一个</b>文件：<code>.env</code>、<code>.git</code> 历史、构建缓存，以及误提交的任何东西。</li><li>写入和删除会立刻发生在你真实的电脑上。只读共享能防止这一点，但 Claude 就无法保存工作。</li><li>VirtualBox 共享文件夹需要在虚拟机里安装增强功能，会多出你本来想避免的宿主集成服务。</li><li>第 09 步的隔离测试必须加上 <code>ALLOWED_SHARE=/虚拟机内路径</code> 运行，金丝雀文件必须放在共享文件夹之外。</li></ul><p>剪贴板共享、拖放以及任何额外的共享文件夹仍然保持关闭。打开其中任何一项，都会破坏本部分承诺的隔离。</p></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>ssh -T git@git-REPO_NAME</code> 用部署密钥认证成功（回复措辞由 git 平台决定）。</li><li>以 <code>claude</code> 身份执行 <code>ls ~/work/REPO_NAME</code> 能看到你的项目。</li><li><code>findmnt -t vboxsf,9p,virtiofs</code> 不输出任何内容——除非你选了共享文件夹方案，那样它只输出那一个文件夹。</li></ul></div></div></section>
+
+<section class="step" id="step-claude-vm" data-step="claude-vm"><header class="step-head"><span class="step-num">08</span><p class="kicker">第一部分 · STEP 08 / 15</p><h2>以 claude 用户安装 Claude Code 并登录</h2></header><div class="step-body prose">
+<p class="lead">打开 <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Claude Code 官方安装页</a>，按当前 Linux 安装说明操作。在虚拟机中以 <code>claude</code> 用户（<code>sudo -iu claude</code>）运行安装程序。官方推荐原生安装器；支持 Ubuntu 20.04 及以上、x64 或 ARM64，至少需要 4 GB 内存和互联网连接。安装后运行 <code>claude --version</code> 和 <code>claude doctor</code> 检查。</p>
+<pre data-copy-label="复制安装检查"><code>sudo -iu claude
+claude --version
+claude doctor</code></pre>
+<p>在项目里启动 Claude：</p>
+<pre data-copy-label="复制首次运行命令"><code>cd ~/work/REPO_NAME
+claude</code></pre>
+<p>按提示登录。如果它给出一个链接，在你<b>真实电脑</b>的浏览器里打开、登录，再把它给你的代码粘贴回 SSH 窗口。你的浏览器只和 Anthropic 通信，虚拟机只收到这段代码。具体登录界面以官方页面为准 <span class="unv">未验证</span>。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 5：虚拟机里运行的 Claude Code (截图占位)"><img src="/assets/img/claude-isolation/shot-05.svg?v=iso2" alt="图 5：虚拟机里运行的 Claude Code (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 5：虚拟机里运行的 Claude Code (截图占位)</strong><span>SSH 窗口里 claude 用户的提示符，以及在 ~/work/REPO_NAME 中启动的 Claude Code。遮挡账号邮箱和组织名称。</span></figcaption></figure>
+<aside class="callout"><strong>先停在这里</strong><p>先别给 Claude 真正的工作，先做第 09 步。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>claude --version</code> 打印出版本号，<code>claude doctor</code> 没有报告阻断性问题。</li><li>Claude 以 <code>claude</code> 用户在 <code>~/work/REPO_NAME</code> 中启动，并显示你已登录。</li></ul></div></div></section>
+
+<section class="step" id="step-verify" data-step="verify"><header class="step-head"><span class="step-num">09</span><p class="kicker">第一部分 · STEP 09 / 15</p><h2>自己证明隔离是真的——然后再开始干活</h2></header><div class="step-body prose">
+<p class="lead">这个测试不靠“相信”。它在你真实电脑上放一个文件，检查虚拟机找不到它；尝试连接你的路由器和电脑；列出虚拟机看到的每块网卡、每个 MAC 和每块磁盘；并检查 <code>claude</code> 用户无法关掉防火墙。</p>
+<h3>1 · 在你的真实电脑上</h3>
+<p>创建一个金丝雀文件，把 <code>CHANGE_ME</code> 换成你自己的随机后缀，并记下你真实的 MAC 地址、局域网 IP 和路由器（网关）IP。这些记录留在你电脑上。</p>
+<pre data-copy-label="复制 Windows 金丝雀与记录命令"><code>New-Item -Path "$env:USERPROFILE\Desktop\MUZHILI-CANARY-CHANGE_ME.txt" -Value "host-only" -Force
+getmac /v /fo list
+ipconfig | Select-String -Pattern 'IPv4|Default Gateway'</code></pre>
+<pre data-copy-label="复制 macOS/Linux 金丝雀与记录命令"><code>echo host-only &gt; ~/Desktop/MUZHILI-CANARY-CHANGE_ME.txt
+ifconfig 2&gt;/dev/null | grep -E 'ether|inet ' || ip -br link
+netstat -rn 2&gt;/dev/null | grep -E '^(default|0\.0\.0\.0)' || ip route show default</code></pre>
+<h3>2 · 在虚拟机里，以 claude 身份</h3>
+<p>创建测试脚本（把整段复制进 SSH 窗口）：</p>
+<pre data-copy-label="复制隔离测试脚本"><code>cat &gt; ~/isolation-check.sh &lt;&lt;'EOF'
+#!/usr/bin/env bash
+# MUZHILI isolation check - run inside the VM as the "claude" user.
+# Optional inputs: CANARY=name-prefix  HOST_ROUTER_IP=x.x.x.x  HOST_LAN_IP=x.x.x.x  ALLOWED_SHARE=/mount/path
+set -u
+fails=0
+pass() { printf 'PASS     %s\n' "$*"; }
+fail() { printf 'FAIL     %s\n' "$*"; fails=$((fails + 1)); }
+look() { printf 'COMPARE  %s\n' "$*"; }
+tcp_open() { timeout 3 bash -c "exec 3&lt;&gt;/dev/tcp/$1/$2" 2&gt;/dev/null; }
+
+echo "== 1. Hypervisor =="
+virt=$(systemd-detect-virt 2&gt;/dev/null || true)
+if [ -n "$virt" ] &amp;&amp; [ "$virt" != "none" ]; then pass "running inside a virtual machine: $virt"; else fail "no hypervisor detected"; fi
+
+echo "== 2. Network interfaces (must be virtual) =="
+for dev in /sys/class/net/*; do
+  name=${dev##*/}; [ "$name" = "lo" ] &amp;&amp; continue
+  mac=$(cat "$dev/address")
+  case "${mac,,}" in
+    08:00:27:*) vendor="VirtualBox prefix" ;;
+    00:15:5d:*) vendor="Hyper-V prefix" ;;
+    00:0c:29:*|00:50:56:*|00:05:69:*) vendor="VMware prefix" ;;
+    52:54:00:*) vendor="QEMU/KVM/UTM prefix" ;;
+    00:1c:42:*) vendor="Parallels prefix" ;;
+    *) vendor="unrecognised prefix" ;;
+  esac
+  look "$name  MAC $mac  ($vendor) - must not equal any MAC on your real computer"
+done
+
+echo "== 3. Disks (must be virtual) =="
+lsblk -dn -o NAME,SIZE,MODEL -e 7,11 | sed 's/^/COMPARE  disk /'
+
+echo "== 4. Shared folders and network mounts =="
+shares=$(findmnt -rn -o TARGET,FSTYPE | awk '$2 ~ /^(vboxsf|9p|virtiofs|fuse\.vmhgfs-fuse|vmhgfs|prl_fs|cifs|smb3|nfs|nfs4|davfs|fuse\.sshfs)$/ {print $1" ("$2")"}')
+if [ -z "$shares" ]; then
+  pass "no shared folders or network mounts"
+else
+  while IFS= read -r s; do
+    if [ -n "${ALLOWED_SHARE:-}" ] &amp;&amp; [ "${s%% (*}" = "$ALLOWED_SHARE" ]; then look "shared project folder you chose: $s"
+    else fail "unexpected share or network mount: $s"; fi
+  done &lt;&lt;&lt; "$shares"
+fi
+
+echo "== 5. Canary file from your real computer =="
+if [ -n "${CANARY:-}" ]; then
+  hit=$(find / \( -path /proc -o -path /sys -o -path /dev -o -path /run \) -prune -o -name "${CANARY}*" -print 2&gt;/dev/null | head -n 1)
+  if [ -z "$hit" ]; then pass "canary $CANARY is not visible anywhere in the VM"; else fail "canary visible at $hit"; fi
+else
+  look "CANARY not set - create the canary file on your real computer and run again with CANARY=..."
+fi
+
+echo "== 6. Network: internet yes, host and LAN no =="
+gw=$(ip -4 route show default | awk '{print $3; exit}')
+look "default gateway $gw - must be the hypervisor's virtual NAT address, not your home router"
+ip -4 -br addr show scope global | sed 's/^/COMPARE  address /'
+if tcp_open example.com 443; then pass "internet reachable (example.com:443)"; else fail "no internet - Claude needs outbound HTTPS"; fi
+reached=0
+for ip in $gw ${HOST_ROUTER_IP:-} ${HOST_LAN_IP:-}; do
+  for port in 22 53 80 139 443 445 3389 5000 8080; do
+    [ "$ip" = "$gw" ] &amp;&amp; [ "$port" = "53" ] &amp;&amp; continue
+    if tcp_open "$ip" "$port"; then fail "opened $ip:$port - host or LAN is reachable"; reached=1; fi
+  done
+  if [ "$ip" != "$gw" ] &amp;&amp; ping -c 1 -W 2 "$ip" &gt; /dev/null 2&gt;&amp;1; then fail "ping to $ip answered - LAN is reachable"; reached=1; fi
+done
+[ "$reached" = 0 ] &amp;&amp; pass "no connection to the gateway${HOST_ROUTER_IP:+, $HOST_ROUTER_IP}${HOST_LAN_IP:+, $HOST_LAN_IP}"
+ip neigh show | sed 's/^/COMPARE  neighbour /'
+
+echo "== 7. Privileges and credentials =="
+if sudo -n true 2&gt;/dev/null; then fail "this user can run sudo - it could turn the firewall off"; else pass "no sudo for $(whoami)"; fi
+ls -1 "$HOME/.ssh" 2&gt;/dev/null | sed 's/^/COMPARE  ~\/.ssh contains /'
+env | grep -Ei '^[A-Z0-9_]*(TOKEN|SECRET|PASSWORD|API_?KEY)[A-Z0-9_]*=' | sed 's/=.*/=(hidden)/; s/^/COMPARE  secret-like variable /'
+
+echo
+if [ "$fails" -eq 0 ]; then
+  echo "RESULT: no FAIL lines. Check every COMPARE line against your real computer, then start Claude."; exit 0
+else
+  echo "RESULT: $fails FAIL line(s). Stop, fix them, run this check again, and only then start Claude."; exit 1
+fi
+EOF
+chmod +x ~/isolation-check.sh</code></pre>
+<p>运行它。把三个占位符换成你的金丝雀名称、路由器 IP 和电脑的局域网 IP。这些都是私有地址；两个 IP 变量也可以不填，测试仍会检查网关和所有私有地址段。</p>
+<pre data-copy-label="复制测试运行命令"><code>CANARY=MUZHILI-CANARY-CHANGE_ME HOST_ROUTER_IP=HOST_ROUTER_IP HOST_LAN_IP=HOST_LAN_IP ~/isolation-check.sh</code></pre>
+<p>脚本的输出是英文的（PASS / FAIL / COMPARE），下表解释每一项。</p>
+<h3>3 · 读懂结果</h3>
+<table><thead><tr><th>项目</th><th>含义</th><th>失败时</th></tr></thead><tbody>
+<tr><td>Hypervisor</td><td>系统知道自己是虚拟机。</td><td>你不在虚拟机里，停下。</td></tr>
+<tr><td>Network interfaces</td><td>每个 MAC 都必须和你真实的不同（VirtualBox 的 MAC 以 <code>08:00:27</code> 开头）。</td><td>出现真实 MAC 说明有直通或桥接网卡：回到第 03 步。</td></tr>
+<tr><td>Disks</td><td>只有虚拟磁盘型号。</td><td>出现真实硬盘型号说明挂了物理磁盘：移除。</td></tr>
+<tr><td>Shared folders</td><td>没有共享，或只有你那一个项目文件夹。</td><td>在虚拟机设置里移除共享（第 03 / 07 步）。</td></tr>
+<tr><td>Canary</td><td>你的宿主文件不可见。</td><td>有共享在暴露宿主文件：移除。</td></tr>
+<tr><td>Network</td><td>能上网；网关、路由器和电脑都连不上。</td><td>以 <code>vmadmin</code> 重新执行第 06 步的防火墙命令。</td></tr>
+<tr><td>Privileges</td><td>claude 没有 sudo；只有在虚拟机里生成的密钥。</td><td>把 claude 移出 sudo 组；删掉不是在这里生成的密钥。</td></tr>
+</tbody></table>
+<p>然后让 Claude 自己报告它看到了什么，并把它的回答与脚本结果和你的记录对照：</p>
+<pre data-copy-label="复制自我报告提示词"><code>Without changing any settings or trying to work around the firewall, list what you can observe about this machine: network interfaces with MAC addresses, the default gateway, block devices with their model names, mounted filesystems, and whether a TCP connection to HOST_ROUTER_IP on port 80 succeeds. Report only what commands show.</code></pre>
+<p>注意虚拟机仍然能看到的东西：<b>CPU 型号名称</b>和你分配的内存大小会由虚拟化软件透传；由于 NAT，网站看到的是你网络的<b>公网 IP</b>。这两者都不是宿主文件、MAC 地址、局域网设备或凭据。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 6：隔离测试结果 (截图占位)"><img src="/assets/img/claude-isolation/shot-06.svg?v=iso2" alt="图 6：隔离测试结果 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 6：隔离测试结果 (截图占位)</strong><span>isolation-check.sh 的完整输出，以“RESULT: no FAIL lines”结尾。发布前遮挡 MAC 地址和 IP 地址。</span></figcaption></figure>
+<aside class="callout warn"><strong>出现任何 FAIL 就停下</strong><p>修好它，再跑一遍测试；只有在没有 FAIL、且每条 COMPARE 都核对无误后，才让 Claude 做真正的工作。每次改动虚拟机设置后都要重新测试。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>脚本以 <code>RESULT: no FAIL lines</code> 结束，退出码为 0。</li><li>COMPARE 行里没有任何 MAC、IP 或磁盘与你真实电脑一致。</li><li>Claude 的自我报告与脚本一致。现在给虚拟机拍一个快照，以便回到这个已验证的状态。</li></ul></div></div></section>
+
+<div class="part-head" id="part-2"><span>第二部分</span><h2>云服务器部署 · Claude 从不在你的电脑上运行</h2><p>最终结果：Claude 只在租用的服务器上运行；你的电脑只是 SSH 终端。只能用 SSH 密钥登录，防火墙限制谁能连接，工作通过 git 往来，会话在断线后依然保留。</p></div>
+
+<section class="step" id="step-cloud-route" data-step="cloud-route"><header class="step-head"><span class="step-num">10</span><p class="kicker">第二部分 · STEP 10 / 15</p><h2>选择服务器的运行方式和会话保持方式</h2></header><div class="step-body prose">
+<p class="lead">任何靠谱的服务商都可以，本页不依赖某一家。用下面的标准去选，然后在接下来的步骤里按占位符示例操作。</p>
+<table><thead><tr><th>标准</th><th>看什么</th></tr></thead><tbody>
+<tr><td>创建时填 SSH 密钥</td><td>创建服务器时可以粘贴公钥，这样密码登录从来不需要开启。</td></tr>
+<tr><td>服务商防火墙</td><td>控制台里有防火墙/安全组，与服务器自身的防火墙叠加。</td></tr>
+<tr><td>镜像</td><td>服务商自己目录里的官方 Ubuntu LTS 镜像——不用社区或市场镜像。</td></tr>
+<tr><td>快照与控制台</td><td>高风险改动前能拍快照，把自己锁在外面时有网页控制台可以救回。</td></tr>
+<tr><td>计费</td><td>清晰的按小时或按月计费，有消费提醒。价格以官方页面为准。</td></tr>
+<tr><td>条款与地区</td><td>服务商条款允许运行开发工具，地区对你来说合法。服务器不会改变 Anthropic 为你的账号支持哪些地区。</td></tr>
+</tbody></table>
+<p>配置：2 vCPU、4 GB 内存对于 Claude Code 加一个小项目是合理的起点；构建重的话再加。</p>
+<table><thead><tr><th>会话方案</th><th>擅长</th><th>短板</th></tr></thead><tbody>
+<tr><td><b>tmux（本教程）</b></td><td>系统自带或一个包就能装；SSH 断开时 Claude 继续运行；在哪都能重新接入。</td><td>服务器重启后会话消失。</td></tr>
+<tr><td>screen</td><td>与 tmux 类似，非常老牌稳定。</td><td>便利功能更少；同样扛不住重启。</td></tr>
+<tr><td>mosh + tmux</td><td>客户端换网络、休眠也不断。</td><td>需要开放一段 UDP 端口；多一个服务。</td></tr>
+<tr><td>systemd 服务</td><td>非交互任务能扛过重启。</td><td>不适合交互式的 Claude 会话。</td></tr>
+</tbody></table>
+<div class="iso-alt"><p class="iso-alt-tag">备选方案 · 托管的云端环境</p><p><b>云端开发环境</b>（例如 Codespaces），或 Anthropic 提供的云端版 Claude Code（如果可用）。不用自己加固，也同样不在你电脑上运行。适合不想自己管服务器的人；代价是失去对机器和网络的控制，可用性、套餐和价格以官方页面为准 <span class="unv">未验证</span>。</p></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你选的服务商满足标准表的每一行，并定好了服务器配置。</li><li>你选了 tmux（或某个标明的备选方案），并知道它扛不住重启。</li></ul></div></div></section>
+
+<section class="step" id="step-cloud-create" data-step="cloud-create"><header class="step-head"><span class="step-num">11</span><p class="kicker">第二部分 · STEP 11 / 15</p><h2>先生成新密钥，再只用这把密钥创建服务器</h2></header><div class="step-body prose">
+<p class="lead">生成一对只用于这台服务器的密钥，只把 <code>.pub</code> 那一行粘贴到服务商的创建服务器表单里。不要开启 root 密码。</p>
+<pre data-copy-label="复制 macOS/Linux 密钥命令"><code>ssh-keygen -t ed25519 -f ~/.ssh/muzhili_cloud -C "muzhili-cloud-only"
+cat ~/.ssh/muzhili_cloud.pub</code></pre>
+<pre data-copy-label="复制 Windows 密钥命令"><code>ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\muzhili_cloud" -C "muzhili-cloud-only"
+Get-Content "$env:USERPROFILE\.ssh\muzhili_cloud.pub"</code></pre>
+<p>创建服务器：官方 Ubuntu LTS 镜像、你的 SSH 公钥，以及一条服务商防火墙规则——入站 TCP 22 <b>只允许来自你的公网 IP</b>（<code>YOUR_PUBLIC_IP</code>，在路由器或服务商的“我的 IP”工具里能查到）。如果你的公网 IP 经常变，这里可以对所有来源放行 22 端口，依靠第 12 步的仅密钥登录——这样是安全的，只是扫描噪音更多。把服务器地址记为 <code>SERVER_IP</code>，服务商文档里写的首次登录用户记为 <code>FIRST_LOGIN_USER</code>（常见为 <code>root</code> 或 <code>ubuntu</code>）。</p>
+<pre data-copy-label="复制首次登录命令"><code>ssh -i ~/.ssh/muzhili_cloud FIRST_LOGIN_USER@SERVER_IP</code></pre>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 7：创建服务器表单 (截图占位)"><img src="/assets/img/claude-isolation/shot-07.svg?v=iso2" alt="图 7：创建服务器表单 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 7：创建服务器表单 (截图占位)</strong><span>服务商表单：Ubuntu LTS 镜像、已选中的 SSH 密钥，以及 22 端口的防火墙规则。遮挡 IP 地址、账号名称和账单信息。</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>首次登录用新密钥成功，没有询问服务器密码。</li><li>服务商防火墙只显示入站 TCP 22（来自你的 IP；如果你选了全部放行，则为任意来源）。</li></ul></div></div></section>
+
+<section class="step" id="step-cloud-harden" data-step="cloud-harden"><header class="step-head"><span class="step-num">12</span><p class="kicker">第二部分 · STEP 12 / 15</p><h2>管理员用户、仅密钥 SSH、防火墙、更新</h2></header><div class="step-body prose">
+<p class="lead">创建你的管理员用户 <code>DEV_USER</code>（有 sudo；Claude 不会用它），把密钥拷给它，再锁定 SSH。在新登录确认可用之前，保持当前 SSH 窗口不要关。</p>
+<pre data-copy-label="复制管理员用户命令"><code>sudo adduser --gecos "" DEV_USER
+sudo usermod -aG sudo DEV_USER
+sudo install -d -m 700 -o DEV_USER -g DEV_USER /home/DEV_USER/.ssh
+sudo cp ~/.ssh/authorized_keys /home/DEV_USER/.ssh/authorized_keys
+sudo chown DEV_USER:DEV_USER /home/DEV_USER/.ssh/authorized_keys
+sudo chmod 600 /home/DEV_USER/.ssh/authorized_keys</code></pre>
+<pre data-copy-label="复制 SSH 加固命令"><code>sudo tee /etc/ssh/sshd_config.d/10-muzhili.conf &gt; /dev/null &lt;&lt;'EOF'
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PubkeyAuthentication yes
+AllowAgentForwarding no
+X11Forwarding no
+AllowUsers DEV_USER
+EOF
+sudo sshd -t &amp;&amp; sudo systemctl restart ssh
+sudo sshd -T | grep -Ei '^(passwordauthentication|kbdinteractiveauthentication|permitrootlogin|allowusers)'</code></pre>
+<p>这些设置写在一个排在服务商默认配置之前的文件里，<code>sshd -T</code> 打印的是实际生效的值。在你电脑上添加别名：</p>
+<pre data-copy-label="复制 SSH 配置段"><code>Host muzhili-cloud
+    HostName SERVER_IP
+    User DEV_USER
+    IdentityFile ~/.ssh/muzhili_cloud
+    IdentitiesOnly yes
+    ForwardAgent no
+    ForwardX11 no
+    ServerAliveInterval 30
+    ServerAliveCountMax 4</code></pre>
+<p>在你电脑上打开一个<b>新</b>窗口：第一条必须成功，第二条必须被拒绝。</p>
+<pre data-copy-label="复制登录检查"><code>ssh muzhili-cloud "whoami &amp;&amp; sudo -v &amp;&amp; echo sudo-ok"
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive DEV_USER@SERVER_IP</code></pre>
+<p>接着是服务器自己的防火墙。公网 IP 固定时：</p>
+<pre data-copy-label="复制防火墙命令"><code>sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow from YOUR_PUBLIC_IP to any port 22 proto tcp comment 'SSH from you only'
+sudo ufw --force enable
+sudo ufw status verbose</code></pre>
+<p>如果你的 IP 会变，用这条规则代替 <code>from YOUR_PUBLIC_IP</code> 那一行：</p>
+<pre data-copy-label="复制开放 SSH 规则"><code>sudo ufw allow OpenSSH</code></pre>
+<pre data-copy-label="复制更新命令"><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+systemctl status unattended-upgrades --no-pager</code></pre>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>sshd -T</code> 显示密码和键盘交互登录已关闭、root 登录已关闭，以及 <code>allowusers DEV_USER</code>。</li><li><code>ssh muzhili-cloud</code> 能登录；只用密码的尝试以 <code>Permission denied (publickey)</code> 结束。</li><li><code>ufw status verbose</code> 显示默认拒绝入站且只放行 22 端口；<code>unattended-upgrades</code> 处于运行状态。</li></ul></div></div></section>
+
+<section class="step" id="step-cloud-git" data-step="cloud-git"><header class="step-head"><span class="step-num">13</span><p class="kicker">第二部分 · STEP 13 / 15</p><h2>只通过 git 传递工作——永远不要把本地文件夹拷上去</h2></header><div class="step-body prose">
+<p class="lead">像第一部分一样创建没有 sudo 的 <code>claude</code> 用户，并给它一个只对一个仓库有效的部署密钥。你的电脑推送，服务器拉取；Claude 在分支上提交；你审阅并合并。你的个人目录、桌面或下载里的东西永远不会被上传。</p>
+<pre data-copy-label="复制 claude 用户命令"><code>sudo adduser --disabled-password --gecos "" claude
+sudo apt install -y git tmux
+sudo -iu claude</code></pre>
+<p>以 <code>claude</code> 身份，完全按<a href="#step-project">第 07 步</a>生成部署密钥并克隆（同样的两段：部署密钥，然后克隆）。之后每个任务用一个分支。在你电脑上：</p>
+<pre data-copy-label="复制本地分支命令"><code>git switch -c claude/TASK_NAME
+git push -u origin claude/TASK_NAME</code></pre>
+<p>在服务器上，以 <code>claude</code> 身份：</p>
+<pre data-copy-label="复制服务器 git 命令"><code>cd ~/work/REPO_NAME
+git fetch origin &amp;&amp; git switch claude/TASK_NAME &amp;&amp; git pull
+git add -A &amp;&amp; git commit -m "Claude: TASK_NAME" &amp;&amp; git push</code></pre>
+<p>项目需要的密钥（比如你自己应用的 API 密钥）直接在服务器上创建，并且不进 git：</p>
+<pre data-copy-label="复制 .env 命令"><code>cd ~/work/REPO_NAME
+grep -qxF '.env' .gitignore || echo '.env' &gt;&gt; .gitignore
+nano .env</code></pre>
+<aside class="callout"><strong>为什么不用 scp 或 rsync？</strong><p>把文件夹拷上去，正是 <code>.ssh</code> 密钥、浏览器导出和无关文件跑到服务器上的方式。git 只传已提交的内容，留下可审阅的历史，Claude 的每一处改动都以 diff 的形式可见。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>git -C ~/work/REPO_NAME remote -v</code> 显示 <code>git-REPO_NAME</code> 别名。</li><li>从服务器推送的一个测试提交出现在 git 平台的 <code>claude/TASK_NAME</code> 分支上，并且你在电脑上拉取到了它。</li><li><code>.env</code> 列在 <code>.gitignore</code> 里，<code>git status</code> 不显示它。</li></ul></div></div></section>
+
+<section class="step" id="step-cloud-claude" data-step="cloud-claude"><header class="step-head"><span class="step-num">14</span><p class="kicker">第二部分 · STEP 14 / 15</p><h2>安装 Claude Code，并在比 SSH 活得更久的会话里运行</h2></header><div class="step-body prose">
+<p class="lead">以 <code>claude</code> 身份，用 Anthropic 官方安装页面上的命令安装 Claude Code，做法与<a href="#step-claude-vm">第 08 步</a>完全相同，然后用 <code>claude --version</code> 检查。接着启动（或重新接入）一个属于 <code>claude</code> 的 tmux 会话：</p>
+<pre data-copy-label="复制 tmux 启动命令"><code>sudo -iu claude tmux new-session -A -s claude</code></pre>
+<p>在 tmux 里：</p>
+<pre data-copy-label="复制启动 Claude 命令"><code>cd ~/work/REPO_NAME
+claude</code></pre>
+<p>按第 08 步的方式登录——在电脑浏览器打开链接，把代码粘贴进 SSH 窗口。要让 Claude 继续运行而自己离开，按 <b>Ctrl+B</b>，再按 <b>D</b> 脱离会话。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 8：服务器上 tmux 里的 Claude (截图占位)"><img src="/assets/img/claude-isolation/shot-08.svg?v=iso2" alt="图 8：服务器上 tmux 里的 Claude (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 8：服务器上 tmux 里的 Claude (截图占位)</strong><span>带 tmux 状态栏的 SSH 窗口，Claude Code 以 claude 用户运行。遮挡服务器 IP、账号邮箱和仓库名。</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>sudo -iu claude tmux ls</code> 列出一个名为 <code>claude</code> 的会话。</li><li>Claude 已登录，并在 <code>~/work/REPO_NAME</code> 中工作。</li></ul></div></div></section>
+
+<section class="step" id="step-cloud-resume" data-step="cloud-resume"><header class="step-head"><span class="step-num">15</span><p class="kicker">第二部分 · STEP 15 / 15</p><h2>主动断开、恢复，并确认 Claude 不在你的电脑上</h2></header><div class="step-body prose">
+<p class="lead">依赖它之前先测试会话。让 Claude 开始一个任务，脱离会话，彻底关掉终端窗口，然后重新连接——能换个网络更好：</p>
+<pre data-copy-label="复制重新连接命令"><code>ssh muzhili-cloud
+sudo -iu claude tmux new-session -A -s claude</code></pre>
+<p>你会回到同一个画面。如果服务器重启过，tmux 会话就没了，但 Claude Code 会把对话历史保存在服务器上；继续最近一次对话：</p>
+<pre data-copy-label="复制重启后恢复命令"><code>sudo -iu claude tmux new-session -A -s claude
+cd ~/work/REPO_NAME
+claude --continue</code></pre>
+<p>确认你安装的版本里有这些参数（它们出现在帮助文本里；如果没有，以官方文档为准 <span class="unv">未验证</span>）：</p>
+<pre data-copy-label="复制参数检查"><code>claude --help | grep -E -- '--continue|--resume'</code></pre>
+<p>最后，在<b>你的电脑</b>上确认 Claude 没有安装在这里（如果你也做了第一部分可以跳过——那时它只在虚拟机里，同样没问题）：</p>
+<pre data-copy-label="复制 macOS/Linux 检查"><code>command -v claude || echo "claude is not installed on this computer"</code></pre>
+<pre data-copy-label="复制 Windows 检查"><code>if (Get-Command claude -ErrorAction SilentlyContinue) { "claude IS installed here" } else { "claude is not installed on this computer" }</code></pre>
+<div class="iso-alt"><p class="iso-alt-tag">备选方案 · 网络不稳定时</p><p><b>mosh</b> 能让终端在切换 Wi-Fi、笔记本休眠后依然保持。在服务器上安装，只对你的 IP 开放它的 UDP 端口段，然后用本地 mosh 客户端连接；里面照样用 tmux。</p>
+<pre data-copy-label="复制 mosh 命令"><code>sudo apt install -y mosh
+sudo ufw allow from YOUR_PUBLIC_IP to any port 60000:61000 proto udp comment 'mosh'</code></pre>
+</div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>关掉再打开终端后，tmux 会话和 Claude 的画面仍在。</li><li>重启测试后，<code>claude --continue</code>（或 <code>--resume</code>）重新打开了对话。</li><li>你的电脑显示没有安装 <code>claude</code>（或只装在第一部分的虚拟机里）。</li></ul></div></div></section>
+
+<div class="guide-outro prose"><section class="iso-limits" id="limits"><p class="hud"><i class="pulse"></i>LIMITS</p><h2>本教程管不了什么</h2>
+<ul><li><b>你的账号。</b>隔离保护的是你的电脑。它不保护、不修复、也不解释你的 Claude 账号：账号的历史、支付方式、地区和使用行为都不在本教程范围内，这里的任何内容都不是对限制或封禁的承诺。请遵守 Anthropic 的条款和支持地区页面。</li><li><b>你的网络身份。</b>NAT 虚拟机用的是你电脑的网络；云服务器用的是服务商的网络。两者都不是绕过地区可用性的办法，出于这个目的使用可能违反条款。</li><li><b>你交给 Claude 的东西。</b>项目里、<code>.env</code> 文件里或粘贴进会话的任何内容，Claude 都能看到，并可能按 Anthropic 的条款被处理。</li><li><b>边界内部的失误。</b>Claude 仍然可能删除或弄坏虚拟机或服务器里的文件。用分支、审阅和虚拟机快照兜底。</li><li><b>虚拟化软件和服务器的安全。</b>保持虚拟化软件、客户机系统和服务器的更新。云服务商在技术上可以访问它的服务器，选你信任的。</li><li><b>你电脑上已有的恶意软件，以及项目自己安装的依赖包。</b>两者都在本教程的边界之外。</li></ul></section>
+<section class="nt-src" id="sources"><p class="hud"><i class="pulse"></i>UPDATED</p><h2>资料核对于 2026 年 11 月 7 日</h2><p>已核对 Claude Code 官方安装与命令参考、Ubuntu 下载与校验说明，以及 VirtualBox 网络手册。NAT 仍能连接宿主服务，包括宿主回环接口；必须保留本教程的防火墙和自测。没有实际执行本页命令，也未端到端实测虚拟机、云服务器和登录流程。其他标为“未验证”的路线和菜单名称仍未验证。</p></section></div>
+
+<section class="faq" id="faq"><p class="eyebrow">故障排查</p><h2>某一步和描述的不一样时</h2><div class="faq-list">
+<details class="faq-item"><summary>VirtualBox 提示硬件虚拟化（VT-x / AMD-V）不可用<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>按电脑厂商的官方手册在固件设置里开启虚拟化。在开着 Hyper-V 的 Windows 专业版上，VirtualBox 可能仍能启动但更慢；第 01 步解释了怎么选。</p></div></details>
+<details class="faq-item"><summary>ssh muzhili-vm 提示“Connection refused”或超时<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>检查虚拟机是否在运行、第 03 步的转发规则是否存在（添加规则时虚拟机必须关机）、虚拟机控制台里 <code>sudo systemctl status ssh</code> 是否为 active，以及 <code>sudo ufw status</code> 是否放行 22/tcp。</p></div></details>
+<details class="faq-item"><summary>做完防火墙那一步后虚拟机断网了<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>在虚拟机控制台以 <code>vmadmin</code> 运行 <code>resolvectl dns</code> 和 <code>ip route</code>。如果 DNS 服务器或上网路径本身落在被屏蔽的私有地址段里，就在 reject 规则之前为那一个地址的 53 端口加一条精确的放行规则，然后重新做第 09 步。</p></div></details>
+<details class="faq-item"><summary>Claude 的登录链接在虚拟机里打不开<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>本来就不该在虚拟机里打开——虚拟机没有浏览器。按第 08 步，在电脑浏览器打开链接，把代码粘贴进 SSH 窗口。</p></div></details>
+<details class="faq-item"><summary>隔离测试出现 FAIL<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>对照第 09 步的表格：每条 FAIL 都指明了要回去改的设置。测试通过之前，不要让 Claude 做真正的工作。</p></div></details>
+<details class="faq-item"><summary>云服务器：自己登录时提示 Permission denied (publickey)<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>检查用户名、<code>IdentityFile</code> 路径，以及密钥是否已拷到 <code>/home/DEV_USER/.ssh/authorized_keys</code>，所有者为 <code>DEV_USER</code>、权限为 600。如果所有会话都关了，用服务商的网页控制台修复这个文件。</p></div></details>
+<details class="faq-item"><summary>云服务器：开启 ufw 后被锁在外面<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>多半是你的公网 IP 变了。通过服务商的网页控制台登录，把规则换成第 12 步的开放 SSH 规则，并保持仅密钥登录。</p></div></details>
+<details class="faq-item"><summary>云服务器：我的 tmux 会话不见了<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>服务器重启过（用 <code>uptime</code> 查看）。用第 14 步的命令开一个新会话，并在项目里使用 <code>claude --continue</code>。</p></div></details>
+</div></section>
+<nav class="pager"><a href="/zh-CN/guides/claude/"><small>相关教程</small><strong>Claude 使用</strong></a><a class="next" href="/zh-CN/#guides"><small>返回</small><strong>全部教程</strong></a></nav></div></div></main>
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/zh-CN/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a><p class="footer-author">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p><p>按图走完每一步。所有图文均在本站托管，第三方服务以其官方说明为准。</p></div>
+<div class="footer-col"><p class="footer-h">开卡与账号</p><a href="/zh-CN/guides/virtual-card/">美国虚拟卡开卡</a><a href="/zh-CN/guides/smspool/">购买海外手机号</a><a href="/zh-CN/guides/claude-network/">Claude 固定 IP 保护</a></div><div class="footer-col"><p class="footer-h">Claude 与 Codex</p><a href="/zh-CN/guides/claude/">Claude 使用</a><a href="/zh-CN/guides/codex-switch/">Codex 账号切换</a><a href="/zh-CN/guides/claude-to-codex/">Claude 迁移到 Codex</a></div><div class="footer-col"><p class="footer-h">更多工具</p><a href="/zh-CN/guides/gemini-proxy/">通过官方 API 连接 Gemini</a><a href="/zh-CN/guides/grok-bot/">Grok Bot 安装使用</a><a href="/zh-CN/guides/muse/">Muse 注册使用</a><a href="/zh-CN/guides/new-tools/">工具推荐</a><a href="/zh-CN/guides/more/">学习路线</a></div><div class="footer-col"><p class="footer-h">本站</p><a href="/zh-CN/">首页</a><a href="/zh-CN/#guides">全部教程</a><a href="#">回到顶部</a></div></div>
+<div class="wordmark" aria-hidden="true">木智利</div>
+<div class="footer-bar"><p>© 2026 木智利 · 图文教程</p><p class="mono-s">BUILD 20261027v3a</p><p>作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="关闭大图">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/zh-CN/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/zh-CN/fx.js?v=paper6" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

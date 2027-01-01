@@ -1,0 +1,336 @@
+<!doctype html><html lang="zh-CN"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Craft Anything 实战：先研究软件，再做出自己的版本 · 木智利</title><meta name="description" content="在 Windows 或 Mac 上安装 Craft Anything 0.6.1，连接 Claude Code，根据描述制作游戏、重建自己的网站，并探索 323 种检查工具。已在 Windows 实测，适用于你拥有或获准检查的软件。"><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Craft Anything 实战：先研究软件，再做出自己的版本 · 木智利"><meta property="og:description" content="在 Windows 或 Mac 上安装 Craft Anything 0.6.1，连接 Claude Code，根据描述制作游戏、重建自己的网站，并探索 323 种检查工具。已在 Windows 实测，适用于你拥有或获准检查的软件。"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta name="author" content="小佛爷"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="木智利"><meta name="application-name" content="木智利">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/claude-isolation.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/craft-anything/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/craft-anything/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/craft-anything/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/craft-anything/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/zh-CN/" aria-label="木智利 首页"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a>
+<nav class="topnav" id="topnav"><a href="/zh-CN/">首页</a><a href="/zh-CN/guides/virtual-card/">虚拟卡教程</a><a href="/zh-CN/#guides">全部教程</a><a href="/zh-CN/guides/claude/">Claude</a><a href="/zh-CN/guides/more/">路线</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">语言</span><select id="site-language" aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>简体中文</option></select></label><span class="sys"><i></i>28 篇在线</span><a class="btn btn-primary btn-sm mag" href="/zh-CN/#guides">开始阅读</a><button class="menu-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide vultr-guide iso-guide omb-guide rea-guide craft-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/zh-CN/">首页</a><span>/</span><a href="/zh-CN/#guides">全部教程</a><span>/</span><span>Craft Anything 实战</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>研究 · 构建 · 检查 · 免费 · 本地运行</span><h1 data-scramble>先看懂它如何运作。<br>再动手做出自己的版本。</h1><p class="hero-desc">Craft Anything 用 300 多种检查工具研究网站、桌面应用、手机应用、游戏或文件，再让你的编程智能体按指定的语言构建新项目，与原作比较并不断改进，直到匹配。本教程涵盖功能介绍、从本页安装 Windows 或 Mac 版、连接 Claude Code、首个项目、进阶工作台、命令行，以及安全合规的使用方法。</p><div class="meta"><span class="author-chip">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></span><span><b>11</b> 步</span><span>版本 0.6.1</span><span>本页提供安装包</span><span>每一步都有完成检查</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>FIG 20 · CRAFT.LOOP</span><span class="live-dot">教程</span></div><div class="cover" aria-hidden="true"><img src="/assets/img/craft-anything/cover.svg?v=ca1" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div><div class="gf-bot"><span>研究 → 构建 → 检查 → 就绪</span><span>11 步</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section>
+<div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>目录</span><span class="side-count"><b class="cur">1</b> / 11</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-what" data-step="what"><span class="n">01</span><span class="t">它能做什么</span></a></li>
+<li><a href="#step-features" data-step="features"><span class="n">02</span><span class="t">核心功能</span></a></li>
+<li><a href="#step-rules" data-step="rules"><span class="n">03</span><span class="t">哪些对象可以研究与重建</span></a></li>
+<li><a href="#step-need" data-step="need"><span class="n">04</span><span class="t">准备事项</span></a></li>
+<li><a href="#step-install" data-step="install"><span class="n">05</span><span class="t">下载与安装</span></a></li>
+<li><a href="#step-agent" data-step="agent"><span class="n">06</span><span class="t">连接 Claude Code</span></a></li>
+<li><a href="#step-first" data-step="first"><span class="n">07</span><span class="t">首个项目</span></a></li>
+<li><a href="#step-site" data-step="site"><span class="n">08</span><span class="t">重建你自己的网站</span></a></li>
+<li><a href="#step-advanced" data-step="advanced"><span class="n">09</span><span class="t">进阶工作台</span></a></li>
+<li><a href="#step-cli" data-step="cli"><span class="n">10</span><span class="t">命令行、MCP 与 Codex</span></a></li>
+<li><a href="#step-maintain" data-step="maintain"><span class="n">11</span><span class="t">安全、更新与故障排查</span></a></li>
+</ol><a class="side-faq" href="#faq">常见问题</a><a class="side-faq" href="#limits">能力边界</a></div></aside><div class="steps">
+
+<div class="guide-intro prose"><p><b>一句话说明：</b> 指定一个对象并描述需求，Craft Anything 就会研究原作，让你的 AI 智能体从零构建属于你的新项目，再与原作反复核对，直到足够接近。</p>
+<div class="nt-pick n3"><div><b>免费使用</b><p>Craft Anything 本身免费，也不需要单独注册账号。构建时使用你自己的编程智能体，因此这部分仍按你的 Claude 或其他 AI 方案正常计费。</p></div><div><b>在你的电脑上运行</b><p>单纯研究对象完全不需要 AI。之后智能体会接收研究结果，所以你所用模型服务商的数据政策仍然适用。</p></div><div><b>默认使用 Clean room</b><p>默认只使用普通访客能看到的信息：截图、可见文字、布局、颜色和字体，不读取原作内部内容。</p></div></div>
+<aside class="callout"><strong>本教程的编写依据</strong><p>本教程依据 Craft Anything 0.6.1 官方文档与发行说明（0.6.1 发布于 2026-11-12），以及本页提供并已对照官方校验值核验的安装包编写。我们还在一台真实的 Windows 11 电脑上运行了 Windows 便携版：文中的版本信息、健康检查、完整工具列表和帮助文字均来自这次实测。软件仍处于早期 alpha 阶段，几乎每天都在变化，因此，比起包括本教程在内的任何教程，应优先相信你自己电脑上的 <code>craft-anything-cli --help</code> 和 <code>craft-anything-cli doctor</code> 的实际输出。</p></aside></div>
+
+<section class="step" id="step-what" data-step="what"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 11</p><h2>它能做什么：读懂软件，再做出自己的版本</h2></header><div class="step-body prose">
+<p class="lead"><b>Craft Anything</b> 是一款桌面应用、命令行工具，也是一个 MCP 服务（MCP 是 AI 智能体连接外部工具的标准方式）。它主要做两件事： <b>研究</b> 软件，以证据报告发现；再以研究结果为基础， <b>构建</b> 属于你的新项目，代码由你的编程智能体编写。</p>
+<h3>常见用途</h3>
+<ul><li><b>重建自己的旧网站</b> ：采用现代技术栈，例如纯 HTML 与 CSS，并按手机、平板和桌面的屏幕宽度与旧站核对。</li>
+<li><b>根据描述制作游戏。</b> 无需原作：输入“用 Rust 做一款贪吃蛇游戏”，它就会规划、构建并测试。也支持 Unity、Unreal 和 Godot 项目。</li>
+<li><b>参考获准研究的对象，制作外观与交互相似的应用原型</b>，再逐步改为自己的设计。</li>
+<li><b>理解程序如何运作</b> ：在集成、调试或审计之前，了解函数、文件、界面、网络流量和存储数据。</li>
+<li><b>学习。</b> 观察真实应用的构成，再亲手实现一个自己的版本，是快速学习新框架的好方法。</li></ul>
+<h3>四个阶段</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>阶段</th><th>会发生什么</th></tr></thead><tbody>
+<tr><td><b>1 · Study（研究）</b></td><td>检查原作：各屏幕宽度下的页面、外观和交互；Deep 模式还会读取代码与文件。</td></tr>
+<tr><td><b>2 · Build（构建）</b></td><td>你的编程智能体（目前为 Claude Code）按指定的语言或框架编写全新项目。</td></tr>
+<tr><td><b>3 · Check（检查）</b></td><td>将构建结果与原作比较，列出每处不匹配之处，再交给智能体修正。应用默认最多进行 6 轮改进。</td></tr>
+<tr><td><b>4 · Ready（就绪）</b></td><td>打开、试玩或预览结果，打开项目文件夹，也可在底部输入框中提出修改。</td></tr>
+</tbody></table></div>
+<h3>它不是什么</h3>
+<ul><li><b>不是复印机。</b> 构建结果是智能体重新编写的代码。除非你确认拥有或获准使用，否则不会复制标志、照片和文字。</li>
+<li><b>不是 AI 模型。</b> 它没有自己的模型，而是使用你已有的编程智能体。</li>
+<li><b>不是破解工具。</b> 不会绕过 DRM、登录或反作弊机制，详见步骤 03。</li>
+<li><b>尚未完成。</b> 它是早期 alpha 版本，难免有粗糙之处，也会频繁更新。</li></ul>
+<aside class="callout"><strong>选 Craft Anything 还是 REA？</strong><p>如果只想让智能体解释程序的工作原理，并提供文件与行号作为依据，那么我们 <a href="/zh-CN/guides/rea/">REA 实战</a> 教程中的轻量工具就够了。Craft Anything 则增加了构建与比较的循环流程，以及完整的可视化工作台。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你能说出四个阶段：Study、Build、Check、Ready。</li><li>你已想好第一个项目：自己的网站、根据描述制作的游戏，或你获准研究的软件。</li></ul></div></div></section>
+
+<section class="step" id="step-features" data-step="features"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 11</p><h2>核心功能与背后的技术</h2></header><div class="step-body prose">
+<p class="lead">以下功能均属于 0.6.1 版本。应用、命令行和 MCP 服务共用同一引擎，因此每种工具都能在三种入口中使用。</p>
+<dl>
+<dt><b>研究、构建、比较、改进</b></dt><dd>这是核心循环。网站会按三种屏幕宽度比较截图与布局，游戏运行自测，应用则启动后接受检查。发现的差异会作为待办清单交回智能体。</dd>
+<dt><b>Clean room 与 Deep 模式</b></dt><dd>Clean room（默认）只使用访客可见的信息，拒绝读取原作内部的工具。Deep 会使用全部工具，包括代码、文件和网页源代码，适用于你拥有或获准全面检查的软件。</dd>
+<dt><b>300 多种检查工具</b></dt><dd>在 0.6.1 版本中通过 <code>craft-anything-cli commands</code>统计得到 17 组工具集、共 323 种工具。每种工具既是应用中的按钮，也是终端命令，还能供智能体调用。</dd>
+<dt><b>以证据为依据</b></dt><dd>每项发现都会保存为证据记录，附有置信度、覆盖范围和未能检查的部分。结果过大时，会以可翻页的摘要返回。</dd>
+<dt><b>Simple 与 Advanced 模式</b></dt><dd>Simple：选择网站、应用或游戏，描述需求后按 Start。Advanced：完整工作台，提供函数、伪 C 代码、反汇编、十六进制、调用图、证据与智能体控制台。</dd>
+<dt><b>使用你自己的编程智能体</b></dt><dd>它运行你已安装的 Claude Code，且不会接触登录信息。也可连接 Codex、Copilot、Grok Build、Gemini CLI、Qwen Code、OpenCode 等，但各自的测试程度不同（步骤 10）。</dd>
+<dt><b>由你掌控审批</b></dt><dd>每个项目都可按操作类型设置：允许直接执行、必须询问或拒绝。需要询问时会显示卡片，可选 Allow once、Always for this project 或 Don't allow。</dd>
+<dt><b>可选扩展</b></dt><dd>可用 Ghidra 在 Deep 模式中深入分析原生代码；也可使用自己的 fal.ai 密钥生成图片和 3D 模型（仅在你启用后），并支持插件。</dd>
+</dl>
+<h3>可研究的对象</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>对象类型</th><th>可读取的信息示例</th></tr></thead><tbody>
+<tr><td>网站</td><td>各宽度的页面、截图、可见文字、布局与字体；Deep 模式还包括网站的 JavaScript 和录制的网络会话</td></tr>
+<tr><td>桌面程序</td><td>Windows（PE）、Linux（ELF）与 Mac（Mach-O）程序，以及 .NET、Java、Electron、JavaScript 应用、已编译 Python 和 WebAssembly</td></tr>
+<tr><td>手机应用</td><td>Android 安装包（包括 Flutter）、Apple 应用（Objective-C、Swift、设置文件、图像目录），以及已连接的 Android 手机</td></tr>
+<tr><td>游戏</td><td>Unity 资源与资源包、Unreal 包、Godot 包</td></tr>
+<tr><td>运行中的程序</td><td>窗口截图、读取屏幕界面、调试会话与实时插桩</td></tr>
+<tr><td>数据与文件</td><td>SQLite 数据库、抓包与 DNS、崩溃转储、固件镜像、AI 模型文件、智能合约接口与无线电录音</td></tr>
+</tbody></table></div>
+<h3>17 组工具集（基于 0.6.1 统计）</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>工具集</th><th>工具数</th><th>用途</th></tr></thead><tbody>
+<tr><td>原生代码</td><td>55</td><td>函数、伪代码、反汇编与调试</td></tr>
+<tr><td>基础工具</td><td>37</td><td>打开对象、会话状态、证据与向你提问</td></tr>
+<tr><td>文件格式</td><td>36</td><td>游戏文件、抓包与固件</td></tr>
+<tr><td>项目</td><td>29</td><td>启动与跟踪重建、试玩及审批</td></tr>
+<tr><td>已连接手机</td><td>24</td><td>通过 adb 读取应用、日志与截图</td></tr>
+<tr><td>网站</td><td>22</td><td>网站采集与页面截图</td></tr>
+<tr><td>配置</td><td>20</td><td>设置、引擎与智能体连接</td></tr>
+<tr><td>比较与重建</td><td>17</td><td>核对相对于原作的覆盖范围</td></tr>
+<tr><td>Apple · Android · 运行中程序</td><td>各 14 种</td><td>手机应用与运行中程序</td></tr>
+<tr><td>JavaScript / Electron</td><td>11</td><td>应用结构图与 Electron 设置</td></tr>
+<tr><td>插桩 · .NET</td><td>9 · 8</td><td>实时挂钩与 .NET 程序集</td></tr>
+<tr><td>Java · 构建 · 数据库</td><td>6 · 6 · 1</td><td>Java 归档、文件编写与构建、SQLite</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你已了解 Clean room 与 Deep 的区别，并知道默认是 Clean room。</li><li>你已在“可研究的对象”表中找到自己的目标类型。</li></ul></div></div></section>
+
+<section class="step" id="step-rules" data-step="rules"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 11</p><h2>开始之前：哪些对象可以研究与重建</h2></header><div class="step-body prose">
+<p class="lead">Craft Anything 面向你拥有或获准检查的软件。研究与重建软件是否合法、受到哪些限制，取决于所在地和软件许可；持有文件副本本身并不代表获得授权。</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>适合的用途</th><th>不支持的用途</th></tr></thead><tbody>
+<tr><td>用新技术栈重建自己的网站、应用或游戏</td><td>绕过 DRM、登录、许可检查或反作弊机制</td></tr>
+<tr><td>按自己的描述制作游戏或应用</td><td>复制他人的标志、照片、文字或受保护代码</td></tr>
+<tr><td>为互操作、调试或审计研究获准检查的软件</td><td>将重建结果冒充原产品或品牌</td></tr>
+<tr><td>学习框架或设计的原理，再实现自己的版本</td><td>篡改在线服务或他人的账号</td></tr>
+</tbody></table></div>
+<h3>Clean room 的作用与边界</h3>
+<ul><li>在 Clean room 中，读取原作内部（代码、文件或网页源代码）的工具会被拒绝，Claude Code 对话也会在关闭文件读取与网页工具的状态下启动。</li>
+<li>Clean room 只规定 Craft Anything 提供哪些工具，它 <b>不是</b> 沙箱：你运行的编程智能体仍以你的身份执行操作，其他智能体（Codex、Gemini CLI 等）也不受上述对话限制约束。</li>
+<li>Deep 模式标有“供个人私用”。只对你拥有或获准全面检查的软件使用 Deep，不要把其产物当作自己的原创设计发布。</li></ul>
+<aside class="callout"><strong>本教程建议的安全起点</strong><p>先根据描述制作游戏（步骤 07），再重建自己的网站（步骤 08）。只有具备相应权利或许可后，再研究其他对象。本教程不构成法律建议，本站也不协助右栏所列用途。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>首个对象是你自己拥有的作品，或完全不需要原作的一段描述。</li><li>你已知道 Clean room 限制的是可用工具，而不是沙箱。</li></ul></div></div></section>
+
+<section class="step" id="step-need" data-step="need"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 11</p><h2>准备事项</h2></header><div class="step-body prose">
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
+<tr><td>电脑</td><td>Windows 10 或 11（64 位），或 Mac（Intel 或 Apple Silicon）。另有 Linux 与 FreeBSD 版本，本教程只介绍 Windows 和 Mac。</td></tr>
+<tr><td>已登录的编程智能体</td><td><b>Claude Code</b> 是目前受支持且实际可用的路径。先安装并用你的 Claude 账号登录（步骤 06）。仅做研究不需要智能体。</td></tr>
+<tr><td>Claude 方案或 API 计费</td><td>构建使用你自己的 Claude Code，按你与 Anthropic 的协议计费。多轮改进可能消耗相当一部分额度。</td></tr>
+<tr><td>浏览器</td><td>网站项目需要浏览器，正常安装的 Chrome 或 Edge 即可。</td></tr>
+<tr><td>Node.js（网站项目需要）</td><td>生成的项目往往需要运行 <code>npm install</code> 和 <code>npm run build</code>。没有 Node.js 时，构建会停止并提示原因。</td></tr>
+<tr><td>磁盘空间</td><td>应用约需 200 MB，另需为以下位置的项目预留空间： <code>Documents\Craft Anything</code>。</td></tr>
+</tbody></table></div>
+<p>刚开始使用 Claude？我们的 <a href="/zh-CN/guides/claude/">Claude 入门</a> 教程介绍了账号、方案与官方规则，也包括第三方工具的要求：Craft Anything 运行你自己未修改的 Claude Code，不提供独立的 Claude 登录入口，符合 Anthropic 指引所描述的方式。</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你已有可用于 Claude Code 的 Claude 方案或 API 计费方式。</li><li>你的电脑是 64 位 Windows 10/11 或 Mac。</li></ul></div></div></section>
+
+<section class="step" id="step-install" data-step="install"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 11</p><h2>下载并安装 Craft Anything 0.6.1</h2></header><div class="step-body prose">
+<p class="lead">本页提供官方安装包，请选择适合你电脑的版本。</p>
+<h3>1. 下载</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>电脑</th><th>文件</th><th>下载</th></tr></thead><tbody>
+<tr><td>Windows 安装版（推荐）</td><td><code>craft-anything-0.6.1-windows-x64.msi</code></td><td><a class="btn btn-primary" style="height:auto;min-height:36px;padding:6px 14px;white-space:normal" href="https://pub-5cf32b194266407b84e99b3fb85b593c.r2.dev/craft-anything/craft-anything-0.6.1-windows-x64.msi" download>Windows · 56 MB</a></td></tr>
+<tr><td>Windows 便携版（免安装）</td><td><code>craft-anything-0.6.1-windows-x64-portable.zip</code></td><td><a class="btn btn-primary" style="height:auto;min-height:36px;padding:6px 14px;white-space:normal" href="https://pub-5cf32b194266407b84e99b3fb85b593c.r2.dev/craft-anything/craft-anything-0.6.1-windows-x64-portable.zip" download>便携版 · 67 MB</a></td></tr>
+<tr><td>Mac（Intel 与 Apple Silicon）</td><td><code>craft-anything-0.6.1-macos-universal.dmg</code></td><td><a class="btn btn-primary" style="height:auto;min-height:36px;padding:6px 14px;white-space:normal" href="https://pub-5cf32b194266407b84e99b3fb85b593c.r2.dev/craft-anything/craft-anything-0.6.1-macos-universal.dmg" download>Mac · 129 MB</a></td></tr>
+</tbody></table></div>
+<h3>2. 核对下载是否完整（推荐）</h3>
+<p>Windows PowerShell：</p>
+<pre data-copy-label="核对 Windows 安装包（PowerShell）"><code>Get-FileHash "$HOME\Downloads\craft-anything-0.6.1-windows-x64.msi" -Algorithm SHA256</code></pre>
+<p>Mac 终端：</p>
+<pre data-copy-label="核对 Mac 磁盘映像（终端）"><code>shasum -a 256 ~/Downloads/craft-anything-0.6.1-macos-universal.dmg</code></pre>
+<p>结果必须与下表中的官方校验值一致。Windows 会以大写显示，不影响比对。</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>文件</th><th>SHA-256</th></tr></thead><tbody>
+<tr><td><code>…windows-x64.msi</code></td><td><code>e0d4daf96d657f98efda7348b20d399b183f2411cde00aea0116a685e6af2cdd</code></td></tr>
+<tr><td><code>…windows-x64-portable.zip</code></td><td><code>bd370fbaa2b44dbc13581db5ffd2bf66924ed40e433c7902212aa17ca781de54</code></td></tr>
+<tr><td><code>…macos-universal.dmg</code></td><td><code>bbb777d221a4ffe693323c1b6e625f02e71bfa04d74d32a5d50c4542655ed664</code></td></tr>
+</tbody></table></div>
+<h3>3. 安装</h3>
+<ul><li><b>Windows 安装版：</b> 双击 <code>.msi</code> 并按提示操作。若出现 SmartScreen，先核对文件校验值，再选择 More info → Run anyway（更多信息 → 仍要运行）。</li>
+<li><b>Windows 便携版：</b> 右键单击 zip → 全部解压，打开文件夹后运行 <code>craft-anything.exe</code> （应用）或 <code>craft-anything-cli.exe</code> （命令行）。无需安装：只要文件 <code>portable.txt</code> 与它们放在一起，设置、日志和项目列表就会保存在应用旁的 <code>CraftAnythingData</code> 文件夹中，整个文件夹可以直接搬到另一台电脑。</li>
+<li><b>Mac：</b> 打开 <code>.dmg</code>，将 Craft Anything 拖入 Applications（应用程序）。从 0.2.0 起，命令行工具已包含在 Mac 应用中。</li></ul>
+<h3>4. 仅 Mac：检查签名（可选）</h3>
+<pre data-copy-label="检查 Mac 签名（终端）"><code>spctl --assess --type open --context context:primary-signature -v ~/Downloads/craft-anything-0.6.1-macos-universal.dmg
+xcrun stapler validate ~/Downloads/craft-anything-0.6.1-macos-universal.dmg</code></pre>
+<p>出现“accepted”且“source=Notarized Developer ID”，以及“The validate action worked!”，表示检查通过。</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>下载文件的校验值与表格完全一致。</li><li>Craft Anything 能打开并显示起始画面。</li></ul></div></div></section>
+
+<section class="step" id="step-agent" data-step="agent"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 11</p><h2>连接 Claude Code 并全面检查</h2></header><div class="step-body prose">
+<p class="lead">Craft Anything 会在电脑上查找 <code>claude</code> 程序，并在每次构建时于后台运行它。Claude Code 由你自行登录；Craft Anything 不会读取、存储或转发登录信息。</p>
+<h3>1. 若尚未安装，先安装 Claude Code</h3>
+<p>Windows PowerShell：</p>
+<pre data-copy-label="安装 Claude Code（PowerShell）"><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<p>Mac 终端：</p>
+<pre data-copy-label="安装 Claude Code（终端）"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<aside class="callout"><strong>只有 Claude 桌面应用还不够</strong><p>若只装了 Claude 桌面应用，Craft Anything 会提示另行安装 Claude Code。它需要的是 <code>claude</code> 命令行程序。</p></aside>
+<h3>2. 登录并确认</h3>
+<pre data-copy-label="登录 Claude Code"><code>claude auth login
+claude auth status</code></pre>
+<p>跳过这一步，首轮构建会停止并提示“Sign in to Claude Code: open a terminal and run <code>claude auth login</code>”。</p>
+<h3>3. 运行健康检查</h3>
+<pre data-copy-label="检查安装状态"><code>craft-anything-cli --version
+craft-anything-cli --format text doctor</code></pre>
+<p>第一行应显示 <code>craft-anything-cli 0.6.1</code>。<code>doctor</code> 会检查安装状态、可找到的编程智能体、可选引擎以及自己的 MCP 服务。不加 <code>--format text</code> 时会输出 JSON。下面是我们测试电脑的输出（已缩短）：</p>
+<pre data-copy-label="doctor 输出示例"><code>[ok] binary: craft-anything-cli is at …\craft-anything-cli.exe
+[info] registration:claude_code: Claude Code is installed but not connected.
+       → craft-anything-cli setup --client claude_code
+[info] engine:ghidra: Ghidra not found (optional; Deep mode: richer decompiled code).
+[ok] engine:chromium: a Chromium-based browser: …\chrome.exe
+[ok] mcp:self-test: MCP server answered (protocol 2025-06-18, 30 tools listed).
+[info] ai: No AI backend is set up (optional).</code></pre>
+<ul><li><b>[ok]</b> 表示正常。 <b>[info]</b> 是提示而非错误：缺少可选引擎只会影响括号内列出的任务。</li>
+<li>“Claude Code is installed but not connected”不影响从应用内构建，因为应用会自行启动 Claude Code。只有要在你自己的 Claude Code 对话中调用 Craft Anything 工具时，才需要下面的连接操作。</li>
+<li>在 Windows 上，若无法识别 <code>craft-anything-cli</code>，请在安装后新开一个 PowerShell 窗口，或从便携版文件夹运行 <code>.\craft-anything-cli.exe</code>。</li></ul>
+<h3>可选：在 Claude Code 内使用这些工具</h3>
+<pre data-copy-label="将 Craft Anything 连接到 Claude Code"><code>craft-anything-cli setup --client claude_code --dry-run
+craft-anything-cli setup --client claude_code --yes</code></pre>
+<p><code>--dry-run</code> 只显示将发生的改动，不写入文件。正式执行时，会向 Claude Code 注册 Craft Anything MCP 服务及其技能； <code>craft-anything-cli uninstall</code> 可以将它们移除。</p>
+<h3>4. 在应用中检查</h3>
+<p>打开 <b>Settings → AI</b>，点击 Claude Code 旁的 <b>Check</b>。此检查只运行程序的版本查询与登录状态查询，不发送提示词。</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>claude auth status</code> 显示你已登录。</li><li><code>craft-anything-cli doctor</code> 显示已找到 Claude Code。</li></ul></div></div></section>
+
+<section class="step" id="step-first" data-step="first"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 11</p><h2>首个项目：根据描述制作游戏</h2></header><div class="step-body prose">
+<p class="lead">最安全的首次尝试完全不需要原作。描述一款小游戏，Craft Anything 就会规划，让 Claude Code 构建，随后测试并打开它。</p>
+<h3>在应用中（Simple 模式）</h3>
+<ol><li>点击 <b>Make</b>，然后选择 <b>Game</b>。</li>
+<li>地址留空，输入简短描述，例如： <i>用 Rust 制作贪吃蛇游戏，方向键移动，角落显示分数。</i></li>
+<li>点击 <b>Start</b>。计划中会显示四个阶段：Study、Build、Check、Ready。</li>
+<li>若智能体需要回答，会显示问题卡；若要执行新的命令类型，会显示审批卡（步骤 11）。</li>
+<li>进入 <b>Ready</b>后，点击 <b>Play</b> 试玩，或点击 <b>Open folder</b> 查看代码。想修改时，在底部输入框提出要求，例如 <i>把蛇改成绿色，并添加暂停键</i>。</li></ol>
+<h3>在终端中执行同一操作</h3>
+<pre data-copy-label="根据描述制作游戏"><code>craft-anything-cli rebuild - "A snake game in Rust" --rounds 1</code></pre>
+<p>其中， <code>-</code> 表示“没有原作”。 <code>--rounds 1</code> 将范围限制为首次构建加一轮改进，方便学习时控制用量。问题会直接在终端中询问。</p>
+<h3>项目存放在哪里</h3>
+<p>新项目保存在 <code>Documents\Craft Anything</code> （可在 Settings → General 中修改）。每个项目文件夹包含：</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>项目</th><th>包含内容</th></tr></thead><tbody>
+<tr><td><code>craft.json</code></td><td>你的需求、目标对象、状态与历史记录</td></tr>
+<tr><td><code>capture/</code></td><td>从原作采集的内容</td></tr>
+<tr><td><code>app/</code></td><td>构建出的项目，也就是你的成果</td></tr>
+<tr><td><code>checks/</code></td><td>与原作进行的每一次比较</td></tr>
+<tr><td><code>investigation.cany/</code></td><td>证据记录</td></tr>
+<tr><td><code>inbox/</code></td><td>仍等待你回答的问题</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>游戏已进入 Ready，且能够试玩。</li><li>你已在项目的 <code>app/</code> 文件夹中找到代码。</li></ul></div></div></section>
+
+<section class="step" id="step-site" data-step="site"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 11</p><h2>重建你自己的网站</h2></header><div class="step-body prose">
+<p class="lead">Check 阶段在这里发挥作用：新网站会按三种屏幕宽度与你的网站比较，每个差异都反馈给智能体，直到匹配。</p>
+<h3>在应用中</h3>
+<ol><li><b>Make → Website</b>，然后粘贴你的网站地址。</li>
+<li>保持 <b>Clean room</b> 开启。视觉重建用它就够了，不会读取原作内部内容。</li>
+<li>描述预期结果，例如： <i>用纯 HTML 和 CSS 重建这个网站，保留布局，使用文件夹中我自己的标志。</i></li>
+<li>点击 <b>Start</b>，观察 Study 采集页面、Build 编写项目、Check 进行比较。</li>
+<li>进入 <b>Ready</b>后预览结果，并在底部输入框提出修改。</li></ol>
+<h3>在终端中</h3>
+<pre data-copy-label="重建网站"><code>craft-anything-cli rebuild https://example.com "Recreate this website"</code></pre>
+<p>将 <code>https://example.com</code> 替换为你自己的网站。命令行默认最多进行 2 轮改进，应用内则最多 6 轮。</p>
+<h3>继续处理同一个项目</h3>
+<pre data-copy-label="继续或编辑项目"><code>craft-anything-cli rebuild https://example.com "Make the header blue" --continue-in "&lt;project folder&gt;"
+craft-anything-cli rebuild - "Add a contact form" --project-folder "&lt;your folder&gt;" --existing edit</code></pre>
+<ul><li><code>--continue-in</code> 可从先前项目停止的地方继续。</li>
+<li><code>--project-folder</code> 配合 <code>--existing edit</code> 会直接编辑已有文件夹。若不使用 <code>edit</code>，已有文件会作为起始素材，应用则构建在它们旁边的 <code>app/</code> 目录中。</li>
+<li><code>--clean-room</code> 或 <code>--deep</code> 可指定单次运行使用的模式。</li></ul>
+<aside class="callout"><strong>图片与文字</strong><p>智能体会被告知：除非你确认拥有相关内容，否则不要复制标志、照片或文字。对于自己的网站，请在描述中说明，或把素材放进项目文件夹。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>其中， <code>checks/</code> 文件夹中有三种宽度的比较结果。</li><li>你已完成一次后续修改，使用底部输入框或 <code>--continue-in</code>。</li></ul></div></div></section>
+
+<section class="step" id="step-advanced" data-step="advanced"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 11</p><h2>进阶工作台：深入研究软件</h2></header><div class="step-body prose">
+<p class="lead">从 Simple 切换到 <b>Advanced</b>，即可进入完整工作台。无论有无智能体，你都可以在这里自行研究程序。</p>
+<ul><li><b>一个快捷键调用所有工具：</b> 按 <code>Ctrl+K</code>（<code>Cmd+K</code>，Mac 上使用后者），然后输入要找的内容，如“functions”“screenshot”或“strings”。</li>
+<li><b>视图：</b> 函数、伪 C 代码、反汇编、十六进制、调用图、证据与智能体控制台。</li>
+<li><b>证据面板：</b> 每项结果都会标注置信度、覆盖范围与未能检查的部分。空结果不能证明某项内容不存在，应先核对覆盖范围。</li>
+<li><b>提问：</b> 在 Settings → AI 中配置 AI 后端后，就能就研究结果提问。研究过程本身不需要 AI。</li></ul>
+<h3>开启 Deep 模式</h3>
+<p>使用标题栏或 Settings 中的模式开关，也可采用以下命令之一：</p>
+<pre data-copy-label="Deep 模式"><code>craft-anything-cli settings-set --key deep_mode --value true
+craft-anything-cli rebuild https://example.com "Recreate this website" --deep</code></pre>
+<p>第一行会持续开启 Deep 模式（<code>--value false</code> 可关闭）； <code>--deep</code> 则只在单次运行中使用。Deep 模式增加了读取代码、文件与网页源代码的工具，仅用于你拥有或获准全面检查的软件（步骤 03）。</p>
+<h3>可选引擎</h3>
+<p>Craft Anything 可以独立运行；若安装了以下免费程序，它也会调用。 <code>doctor</code> 会列出已找到的引擎； <code>craft-anything-cli capabilities</code> 会显示哪些引擎能安装到你的电脑。</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>引擎</th><th>增加的能力</th></tr></thead><tbody>
+<tr><td>Chrome 或 Edge 浏览器</td><td>网站采集与截图（网站项目需要）</td></tr>
+<tr><td>Ghidra</td><td>在 Deep 模式中获得更丰富的反编译代码；关闭应用会停止正在进行的分析</td></tr>
+<tr><td>Java, JADX, Apktool, Vineflower</td><td>Android 应用与 Java 程序</td></tr>
+<tr><td>adb（Android 平台工具）</td><td>连接的 Android 手机：应用、日志与截图</td></tr>
+<tr><td>GDB, LLDB, Frida</td><td>在程序运行时调试与跟踪</td></tr>
+<tr><td>mitmproxy, Wireshark (tshark)</td><td>记录与读取网络流量</td></tr>
+<tr><td>ILSpy, Rizin, objdump, Binwalk, Unblob</td><td>为 .NET、反汇编与固件分析提供交叉参考</td></tr>
+</tbody></table></div>
+<h3>连接 Android 手机</h3>
+<p>启用 USB 调试并安装 adb 后，已连接手机工具集可以列出应用并截图，便于在真实设备上研究你自己的应用。</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你已通过以下快捷键打开工具面板： <code>Ctrl+K</code> / <code>Cmd+K</code>。</li><li>你能找到证据记录并阅读其覆盖范围。</li></ul></div></div></section>
+
+<section class="step" id="step-cli" data-step="cli"><header class="step-head"><span class="step-num">10</span><p class="kicker">STEP 10 / 11</p><h2>命令行、MCP 与其他智能体</h2></header><div class="step-body prose">
+<p class="lead">应用中的每种工具也是终端命令，整套工具还能提供给任意 MCP 客户端，让你惯用的智能体直接调用。</p>
+<h3>最常用的命令</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>命令</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>rebuild</code></td><td>研究目标，让编程智能体构建新项目</td></tr>
+<tr><td><code>triage</code></td><td>打开文件并进行初步检查</td></tr>
+<tr><td><code>report</code></td><td>将研究结果写成易读报告（<code>report --html</code> 用于 HTML）</td></tr>
+<tr><td><code>chat</code></td><td>向 AI 提出关于目标的问题</td></tr>
+<tr><td><code>commands</code> · <code>capabilities</code></td><td>全部工具 · 当前安装可用的能力</td></tr>
+<tr><td><code>doctor</code></td><td>检查安装、智能体、引擎与 MCP 服务</td></tr>
+<tr><td><code>setup</code> · <code>uninstall</code></td><td>与编程智能体应用建立或解除连接</td></tr>
+<tr><td><code>mcp</code></td><td>向任意 MCP 客户端提供工具</td></tr>
+<tr><td><code>ai</code></td><td>管理用于提问的 AI 后端（<code>ai detect</code>、<code>ai add</code>）</td></tr>
+</tbody></table></div>
+<p>每种工具也是一个命令：将名称中的下划线换成连字符即可，例如工具 <code>core_target_open</code> 对应 <code>craft-anything-cli core-target-open</code>，而 <code>craft-anything-cli &lt;tool&gt; --help</code> 会显示其选项。在命令前加上 <code>--format text</code> 或 <code>--format md</code>，即可得到易读输出，而不是 JSON。</p>
+<h3>rebuild 的实用选项</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>选项</th><th>效果</th></tr></thead><tbody>
+<tr><td><code>--rounds N</code></td><td>首次构建后的改进轮数（默认 2）</td></tr>
+<tr><td><code>--build-with</code></td><td>为新项目选择引擎或技术栈： <code>unity</code>、<code>unreal</code>、<code>godot</code>、<code>rust</code>，或完整技术栈名称</td></tr>
+<tr><td><code>--backend</code></td><td>指定负责构建的编程智能体，例如 <code>"Claude Code"</code></td></tr>
+<tr><td><code>--resume</code></td><td>配合 <code>--continue-in</code>：从暂停或中断的位置继续运行</td></tr>
+<tr><td><code>--unattended</code></td><td>不再询问：问题选择第一项，审批全部拒绝</td></tr>
+<tr><td><code>--projects-dir</code></td><td>将新项目文件夹放到其他位置</td></tr>
+<tr><td><code>--allow-run</code></td><td>允许工具不经询问运行代码或修改设备。除非信任该项目，否则不要使用</td></tr>
+</tbody></table></div>
+<h3>连接 Codex</h3>
+<pre data-copy-label="连接 Codex"><code>craft-anything-cli setup --client codex --yes</code></pre>
+<p>这会向 Codex 的 <code>config.toml</code> 中添加 Craft Anything 条目，并将旧文件保存为 <code>config.toml.craft-anything.backup</code>。Codex 需单独登录。从 Craft Anything 应用内构建也能直接使用 Codex，无需任何配置。</p>
+<h3>各智能体的测试程度</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>智能体</th><th>0.6.1 中的状态</th></tr></thead><tbody>
+<tr><td>Claude Code</td><td>优先支持；目前实际可用的路径</td></tr>
+<tr><td>Codex</td><td>已有适配器，使用测试模型检查过，但尚未在真实账号上验证</td></tr>
+<tr><td>Copilot, Grok Build</td><td>通过各自的命令行工具连接</td></tr>
+<tr><td>Gemini CLI、Qwen Code、OpenCode、goose、Hermes 等</td><td>可以连接；测试程度因智能体而异</td></tr>
+<tr><td>API 密钥（Anthropic、OpenAI、OpenRouter、xAI、本地服务）</td><td>用于提问与分析；通过它们构建尚未实测</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>craft-anything-cli commands</code> 能列出各工具集。</li><li>你已知道目前应使用 Claude Code 进行构建。</li></ul></div></div></section>
+
+<section class="step" id="step-maintain" data-step="maintain"><header class="step-head"><span class="step-num">11</span><p class="kicker">STEP 11 / 11</p><h2>安全使用、更新、卸载与故障排查</h2></header><div class="step-body prose">
+<h3>审批：最重要的安全设置</h3>
+<p class="lead">智能体安装项目依赖时，相关命令会在你的电脑上运行，软件包也可能在安装过程中执行自身代码。对于项目中每一种新的命令类型，Craft Anything 都会先询问。</p>
+<ul><li>在提示词框下方的审批菜单中，按操作类型设置允许、询问或拒绝，也可输入 <code>/approvals</code>。</li>
+<li>选择 <b>Always</b> 用于 <code>npm</code> 后，所有后续 npm 命令都无需询问。建议先选择 <b>Allow once</b>，直到你信任该项目。</li>
+<li>若要在安装 npm 包时不执行其安装脚本，请在项目的 <code>app</code> 文件夹中运行： <code>npm install --ignore-scripts</code></li>
+<li>学习时保留默认轮数。每一轮都会让智能体完整再执行一遍，并消耗你的 Claude 额度。</li></ul>
+<h3>隐私：数据会去哪里</h3>
+<ul><li>研究在你的电脑上进行。提供给智能体的内容会发送给它的服务商，例如 Claude Code 对应 Anthropic，并适用该服务商的政策。</li>
+<li>只有你开启生成图片与 3D 模型功能并填入自己的密钥时，相关请求才会发送到 fal.ai。</li></ul>
+<h3>更新与卸载</h3>
+<ul><li><b>更新：</b> 下载新版安装包，覆盖安装。存放在 <code>Documents\Craft Anything</code> 的项目会保留。本页将在核验新版本后更新。</li>
+<li><b>Windows 卸载：</b> 设置 → 应用 → 已安装的应用 → Craft Anything → 卸载（便携版直接删除文件夹）。</li>
+<li><b>Mac 卸载：</b> 从 Applications 中将 Craft Anything 拖入废纸篓。</li>
+<li>从项目列表中移除项目不会删除其文件夹。</li></ul>
+<h3>常见故障</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>遇到的情况</th><th>处理方法</th></tr></thead><tbody>
+<tr><td>“Sign in to Claude Code: open a terminal and run claude auth login”</td><td>运行 <code>claude auth login</code>，再运行 <code>claude auth status</code>。</td></tr>
+<tr><td>“MCP tool … core_action_approve … not found”</td><td>Craft Anything 命令未启动。请运行 <code>craft-anything-cli doctor</code>，必要时重新安装。</td></tr>
+<tr><td>提示必须另行安装 Claude Code</td><td>目前只找到了桌面应用，请安装 Claude Code（步骤 06）。</td></tr>
+<tr><td>网站项目在此处停止： <code>npm</code></td><td>安装 Node.js，再次点击 Start。</td></tr>
+<tr><td>Codex：“requires approval, but approval policy is never”</td><td>运行 <code>craft-anything-cli setup --client codex --yes</code>，再试一次。</td></tr>
+<tr><td>Mac：“Apple could not verify craft-anything-cli”</td><td>使用应用内置的命令行工具，或在系统设置 → 隐私与安全性 → 仍要打开中允许。</td></tr>
+<tr><td>从 Dock 启动 Mac 应用时找不到 Codex</td><td>使用 Settings → AI → Check；应用也会检查常见的 ChatGPT 与 Codex 应用文件夹。</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你已将尚未信任的操作设为先询问。</li><li>你已知道项目位置，并了解更新会保留项目。</li></ul></div></div></section>
+
+<div class="guide-outro prose"><section class="iso-limits" id="limits"><p class="hud"><i class="pulse"></i>LIMITS</p><h2>能力边界：对早期 alpha 应有什么预期</h2>
+<ul><li><b>相似不等于同一个程序。</b> Check 阶段只能比较它看得到、测得到的部分。任何重建结果仍需你亲自测试。</li><li><b>Clean room 不是沙箱。</b> 编程智能体仍以你的身份、按自身权限执行操作。</li><li><b>只有 Claude Code 的构建路径已经验证。</b> Codex 与使用 API 密钥构建尚未在真实账号上验证。</li><li><b>用量会累积。</b> 每轮改进都会让智能体用你自己的方案完整再执行一遍。</li><li><b>空结果不能证明不存在。</b> 请查看每项证据附带的覆盖范围。</li><li><b>变化很快。</b> 0.6.1 发布于 2026-11-12，之后每隔几天就会有新版本。比起任何教程，应更相信 <code>--help</code> 和 <code>doctor</code> 的实际输出。</li><li><b>我们测试了什么。</b> 安装包已对照官方校验值核验，Windows 便携版的版本查询、健康检查、工具列表与帮助文字也实际运行过。没有在每种系统上运行完整重建和全部工具集，这些内容依据官方文档说明。</li></ul></section></div>
+
+<section class="faq" id="faq"><p class="eyebrow">常见问题</p><h2>最常问的问题</h2><div class="faq-list">
+<details class="faq-item"><summary>需要付费吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Craft Anything 本身免费，不需要账号。构建使用你自己的 Claude Code，按你的 Claude 方案或 API 协议计费，多轮改进可能消耗不少额度。</p></div></details>
+<details class="faq-item"><summary>必须有 AI 才能使用吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>研究不需要。所有检查工具都能在没有 AI 的情况下运行。构建需要编程智能体；只有想就研究结果提问时，才需要 AI 后端。</p></div></details>
+<details class="faq-item"><summary>连接 Claude Code 会导致 Claude 账号被封吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>Craft Anything 运行你自己未修改的 Claude Code，且不接触登录信息，这符合 Anthropic 对本地工具的使用指引。你要求 Claude 做的事仍须遵守 Anthropic 使用政策，因此不要用于步骤 03 中禁止的用途。官方规则请看 <a href="/zh-CN/guides/claude/">Claude 入门</a> 的步骤 07。</p></div></details>
+<details class="faq-item"><summary>会上传我研究的软件吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>研究在你的电脑上进行。智能体会接收所需的研究结果和截图，由模型服务商按自己的政策处理。涉及敏感内容时，请开启 Clean room，并限制让智能体查看的内容。</p></div></details>
+<details class="faq-item"><summary>能用来复制应用出售，或破解程序吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>不能。它不会绕过 DRM、登录或反作弊机制，也被要求不复制你不拥有的标志、照片与文字，本站不支持这些用途。请重建自己的软件、实现自己的创意，或研究获准检查的软件。</p></div></details>
+<details class="faq-item"><summary>Craft Anything 与 REA 该选哪个？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>REA 是更轻量的命令行工具，帮助智能体解释程序原理。Craft Anything 增加了完整应用、可视化工作台与构建比较循环。许多人用 REA 理解软件，再用 Craft Anything 动手制作。</p></div></details>
+</div></section>
+<nav class="pager"><a href="/zh-CN/guides/rea/"><small>相关教程</small><strong>REA 实战：让 AI 智能体讲清软件如何运作</strong></a><a class="next" href="/zh-CN/#guides"><small>返回</small><strong>全部教程</strong></a></nav></div></div></main>
+
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/zh-CN/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a><p class="footer-author">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p><p>按图走完每一步。所有图文均在本站托管，第三方服务以其官方说明为准。</p></div>
+<div class="footer-col"><p class="footer-h">开卡与账号</p><a href="/zh-CN/guides/virtual-card/">美国虚拟卡开卡</a><a href="/zh-CN/guides/smspool/">购买海外手机号</a><a href="/zh-CN/guides/saily-us-number/">Saily 美国号码</a><a href="/zh-CN/guides/claude-network/">Claude 固定 IP 保护</a></div><div class="footer-col"><p class="footer-h">Claude 与 Codex</p><a href="/zh-CN/guides/claude/">Claude 使用</a><a href="/zh-CN/guides/codex-switch/">Codex 账号切换</a><a href="/zh-CN/guides/claude-to-codex/">Claude 迁移到 Codex</a></div><div class="footer-col"><p class="footer-h">更多工具</p><a href="/zh-CN/guides/gemini-proxy/">通过官方 API 连接 Gemini</a><a href="/zh-CN/guides/grok-bot/">Grok Bot 安装使用</a><a href="/zh-CN/guides/openmausbot/">OpenMausBot 实战</a><a href="/zh-CN/guides/rea/">REA 实战</a><a href="/zh-CN/guides/craft-anything/">Craft Anything 实战</a><a href="/zh-CN/guides/muse/">Muse 注册使用</a><a href="/zh-CN/guides/new-tools/">工具推荐</a><a href="/zh-CN/guides/more/">学习路线</a></div><div class="footer-col"><p class="footer-h">本站</p><a href="/zh-CN/">首页</a><a href="/zh-CN/#guides">全部教程</a><a href="#">回到顶部</a></div></div>
+<div class="wordmark" aria-hidden="true">木智利</div>
+<div class="footer-bar"><p>© 2026 木智利 · 图文教程</p><p class="mono-s">BUILD 20261027v3a</p><p>作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="关闭大图">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/zh-CN/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/zh-CN/fx.js?v=paper6" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>

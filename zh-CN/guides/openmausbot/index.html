@@ -1,0 +1,503 @@
+<!doctype html><html lang="zh-CN"><head><script>(()=>{const a=['zh-CN'],l=document.documentElement.lang;try{if(l!=='en'){localStorage.setItem('mzl-language',l);return}const s=localStorage.getItem('mzl-language');if(a.includes(s))location.replace('/'+s+location.pathname+location.search+location.hash)}catch(_){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpenMausBot 实战：组一支机器人团队，替代 Grok Bot · 木智利</title><meta name="description" content="免费的 Grok Bot 替代品：一个聊天应用里放一整队机器人，每个都有自己的模型、电脑和连接的应用。从安装、登录 Claude / Codex / Grok，到组队分工、云电脑、自动化和审批，一篇讲完。"><meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="OpenMausBot 实战：组一支机器人团队，替代 Grok Bot · 木智利"><meta property="og:description" content="免费的 Grok Bot 替代品：一个聊天应用里放一整队机器人，每个都有自己的模型、电脑和连接的应用。从安装、登录 Claude / Codex / Grok，到组队分工、云电脑、自动化和审批，一篇讲完。"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta name="author" content="小佛爷"><link rel="icon" href="/assets/brand/favicon-v3.svg?v=20261027v3a" type="image/svg+xml"><link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=paper4"><link rel="stylesheet" href="/assets/css/covers.css?v=paper4"><meta property="og:site_name" content="木智利"><meta name="application-name" content="木智利">
+<link rel="stylesheet" href="/assets/css/vultr-guide.css?v=paper4"><link rel="stylesheet" href="/assets/css/claude-isolation.css?v=paper4"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/assets/css/i18n-selector-v1.css?v=paper4"><link rel="canonical" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/openmausbot/"><link rel="alternate" hreflang="en" href="https://muzhili.toolstudio-global.workers.dev/guides/openmausbot/"><link rel="alternate" hreflang="zh-CN" href="https://muzhili.toolstudio-global.workers.dev/zh-CN/guides/openmausbot/"><link rel="alternate" hreflang="x-default" href="https://muzhili.toolstudio-global.workers.dev/guides/openmausbot/"><script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation&&navigation.activation.from,f=a?a.url:document.referrer;if(!f||/\/guides\//.test(new URL(f).pathname))return;document.documentElement.classList.add('vt-in');var g=document.querySelector('.g-fig'),h=document.querySelector('.g-hero h1');if(g)g.style.viewTransitionName='guide-cover';if(h)h.style.viewTransitionName='guide-title';e.viewTransition.finished.finally(function(){if(g)g.style.viewTransitionName='';if(h)h.style.viewTransitionName='';});});</script></head><body><div class="grain" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="t-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="t-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg><header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/zh-CN/" aria-label="木智利 首页"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a>
+<nav class="topnav" id="topnav"><a href="/zh-CN/">首页</a><a href="/zh-CN/guides/virtual-card/">虚拟卡教程</a><a href="/zh-CN/#guides">全部教程</a><a href="/zh-CN/guides/claude/">Claude</a><a href="/zh-CN/guides/more/">路线</a></nav><div class="top-right"><label class="language-picker"><span class="language-picker__label">语言</span><select id="site-language" aria-label="语言"><option value="en">English</option><option value="zh-CN" selected>简体中文</option></select></label><span class="sys"><i></i>28 篇在线</span><a class="btn btn-primary btn-sm mag" href="/zh-CN/#guides">开始阅读</a><button class="menu-btn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="topnav"><i></i><i></i></button></div></div><div class="read-progress" aria-hidden="true"><i></i></div></header>
+<main class="guide nt-guide vultr-guide iso-guide omb-guide"><section class="g-hero"><canvas class="field" data-int=".62" data-cx=".55" data-cy=".05" aria-hidden="true"></canvas><div class="g-hero-mask"></div><div class="wrap"><nav class="crumbs"><a href="/zh-CN/">首页</a><span>/</span><a href="/zh-CN/#guides">全部教程</a><span>/</span><span>OpenMausBot 实战</span></nav><div class="g-grid"><div><span class="hud"><i class="pulse"></i>机器人团队 · 免费使用 · 本地优先</span><h1 data-scramble>一个人，<br>就是一整支团队。</h1><p class="hero-desc">OpenMausBot 是免费的 Grok Bot 替代品：一个聊天应用里放一整队 AI 机器人，写代码的、审代码的、理邮件的、查资料的，各用各的模型、各用各的电脑，同时开工，需要你拍板时才来找你。从安装、登录到组队、云电脑、自动化和审批，一篇讲完。</p><div class="meta"><span class="author-chip">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></span><span><b>11</b> 步</span><span>命令可复制</span><span>每步有完成标志</span><span>12 处截图占位</span></div></div><div class="g-fig" data-tilt="5"><div class="gf-top"><span>FIG 17 · BOT.TEAM</span><span class="live-dot">GUIDE</span></div><div class="cover" aria-hidden="true"><img src="/assets/img/openmausbot/cover.svg?v=omb1" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div><div class="gf-bot"><span>一个聊天应用 · 一整队机器人</span><span>11 步</span></div><i class="tk t1"></i><i class="tk t2"></i><i class="tk t3"></i><i class="tk t4"></i></div></div></div></section>
+<div class="wrap guide-layout"><aside class="sidebar"><div class="side-card"><div class="side-top"><span>目录</span><span class="side-count"><b class="cur">1</b> / 11</span></div><div class="side-bar"><i></i></div><ol class="side-nav">
+<li><a href="#step-what" data-step="what"><span class="n">01</span><span class="t">它是什么，为什么值得写</span></a></li>
+<li><a href="#step-cost" data-step="cost"><span class="n">02</span><span class="t">先算账：别被“免费”误导</span></a></li>
+<li><a href="#step-install" data-step="install"><span class="n">03</span><span class="t">安装：所有方式一个不落</span></a></li>
+<li><a href="#step-engines" data-step="engines"><span class="n">04</span><span class="t">登录每一个引擎</span></a></li>
+<li><a href="#step-first-bot" data-step="first-bot"><span class="n">05</span><span class="t">第一个机器人</span></a></li>
+<li><a href="#step-team" data-step="team"><span class="n">06</span><span class="t">组队：核心玩法</span></a></li>
+<li><a href="#step-computers" data-step="computers"><span class="n">07</span><span class="t">给每个机器人一台电脑</span></a></li>
+<li><a href="#step-automate" data-step="automate"><span class="n">08</span><span class="t">连应用、设例程、语音</span></a></li>
+<li><a href="#step-safety" data-step="safety"><span class="n">09</span><span class="t">审批、安全与隐私</span></a></li>
+<li><a href="#step-advanced" data-step="advanced"><span class="n">10</span><span class="t">进阶：MCP、CLI、自定义</span></a></li>
+<li><a href="#step-fix" data-step="fix"><span class="n">11</span><span class="t">排错表与限制</span></a></li>
+</ol><a class="side-faq" href="#faq">常见问题</a><a class="side-faq" href="#limits">限制清单</a></div></aside><div class="steps">
+
+<div class="guide-intro prose"><p><b>一句话：</b>你不再和“一个 AI”聊天，而是管理一支 AI 团队——每个机器人一份差事、一个模型、一台电脑，你只负责派活和拍板。</p>
+<div class="nt-pick n3"><div><b>免费使用</b><p>应用本身免费。模型用你自己已有的 Claude、ChatGPT 或 Grok 账号。</p></div><div><b>本地优先</b><p>一个只监听 127.0.0.1 的本地服务管理所有机器人，对话记录存在你磁盘上的 <code>~/.openmausbot</code>。</p></div><div><b>你来拍板</b><p>执行命令、修改文件、机器人之间互相派活，都可以设成先弹卡片问你。</p></div></div>
+<aside class="callout"><strong>这篇教程是怎么写的</strong><p>2026 年 11 月 15 日核对了官方下载、发布记录和价格页。桌面版最新发布为 v0.1.160：改进手机配对和连接诊断，支持暂停机器人或整个部门、自定义应用主题，并新增 Devin 和 Mistral Vibe 引擎。内置浏览器可与云电脑同时使用。下方固定的 0.1.139 Linux 命令仍是历史示例。本次未重新测试安装或登录；12 张截图仍为占位图。</p></aside></div>
+
+<section class="step" id="step-what" data-step="what"><header class="step-head"><span class="step-num">01</span><p class="kicker">STEP 01 / 11</p><h2>它到底是什么：一个聊天应用，里面是一整队机器人</h2></header><div class="step-body prose">
+<p class="lead"><b>OpenMausBot</b>（官网 mausbot.com，也叫 MausBot，曾用名 OpenGrokBot）是免费的 Grok Bot 替代品：侧边栏里的每个联系人都是一个真正干活的 AI 机器人，有自己的性格（常驻指令）、模型、记忆、电脑和连接的应用。你像发消息一样派活，看着它干，关键动作由你批准。</p>
+<h3>先说清楚它不是什么</h3>
+<ul><li><b>不是 Grok Bot 的官方产品。</b>它是受 Grok Bot 启发的独立项目，与 xAI、Meta、OpenAI、Manus 都没有关联。</li>
+<li><b>不自带模型。</b>每个机器人底层运行的是你电脑上已经安装并登录的 agent 命令行：<code>claude</code>、<code>codex</code>、<code>grok</code>，另外支持 Cursor、Copilot、Command Code、Kimi、OpenCode 等更多引擎（第 04 步）。</li>
+<li><b>不是 IDE。</b>官方明确写着：没有 diff 面板、没有 PR 审查、没有 worktree 管理器。重度写代码时，Codex 和 Claude Code 本身仍是主场；OpenMausBot 管的是“一队机器人怎么分工”。</li></ul>
+<h3>为什么值得专门写一篇</h3>
+<p>Grok Bot 让“AI 是一个消息应用，里面有一队机器人”这个形态流行起来，但模型、电脑和数据都在厂商那边。OpenMausBot 把同一个形态做成免费使用、本地优先，每个卖点背后都有具体机制：</p>
+<ul><li><b>模型能换：</b>模型是每个机器人自己的设置，同一个对话中途也能从 Codex 换成 Claude，因为对话记录由 OpenMausBot 自己保存。</li>
+<li><b>电脑能选：</b>每个机器人单独选择用你的电脑、本地虚拟机、Boat 云电脑还是你自己的 VPS（第 07 步）。</li>
+<li><b>动作能拦：</b>命令、改文件、提问、机器人之间的沟通都能变成聊天里的审批卡片（第 09 步）。</li>
+<li><b>记录能查：</b>对话、密钥和事件存在本机的 <code>~/.openmausbot</code>，可在本机查看活动与审批记录。</li></ul>
+<h3>五款产品对比</h3>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>产品</th><th>运行在哪</th><th>模型选择</th><th>电脑归谁</th><th>数据在哪</th><th>应用入口</th><th>是否必须订阅</th></tr></thead><tbody>
+<tr><th><b>Grok Bot</b><small>xAI</small></th><td>xAI 云端</td><td>由平台自动选择模型，没有模型选择器</td><td>同一账户的所有机器人共用一台云电脑</td><td>xAI 云端</td><td>托管服务</td><td>需要符合条件的套餐（如 X 订阅 Premium / Super / Ultra、SuperGrok、Grok Business）</td></tr>
+<tr><th><b>Muse</b><small>Meta</small></th><td>Meta 云端的 Muse Secure VM</td><td>Muse Spark</td><td>Meta 提供的专属云端虚拟机</td><td>该虚拟机内（Meta 云端）</td><td>托管服务</td><td>大部分功能免费，另有付费订阅；先在美国推出</td></tr>
+<tr><th><b>dots</b><small>OpenAI</small></th><td>ChatGPT 内的常驻 agent</td><td>由 ChatGPT 提供</td><td>自带 OpenAI 云电脑；连接本机可选，默认关闭</td><td>OpenAI（ChatGPT）</td><td>托管服务</td><td>ChatGPT Pro（不含欧洲经济区、瑞士、英国）或 Business Premium</td></tr>
+<tr><th><b>Cue</b><small>Manus</small></th><td>Manus 的应用（Windows、macOS、移动端）</td><td>官方页面未说明</td><td>每个 agent 有自己的电脑，另有电话、邮箱、钱包</td><td>Manus 平台</td><td>托管服务</td><td>以 Manus 官方为准</td></tr>
+<tr><th><b>OpenMausBot</b><small>免费使用</small></th><td>你的电脑；也可以是你自己的服务器或付费的 MausBot Cloud</td><td>每个机器人单独选引擎和模型，对话中可切换</td><td>你的电脑 / 本地虚拟机 / Boat 云电脑 / 你的 VPS，逐个机器人选择</td><td>你磁盘上的 <code>~/.openmausbot</code></td><td>应用免费；<code>enterprise/</code> 生产功能另有条款</td><td>应用免费；模型用你自己的订阅登录或 API key</td></tr>
+</tbody></table></div>
+<p>表中只写各家官方页面写明的内容；价格、地区和套餐变化很快，以各家官网为准。</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你能用一句话说出 OpenMausBot 是什么，以及它和 Grok Bot 在模型、电脑、数据归属上的三处差别。</li><li>你知道它要靠你自己的 Claude / ChatGPT / Grok 登录或 API key 才能干活。</li></ul></div></div></section>
+<section class="step" id="step-cost" data-step="cost"><header class="step-head"><span class="step-num">02</span><p class="kicker">STEP 02 / 11</p><h2>先算账：应用免费，模型不免费</h2></header><div class="step-body prose">
+<p class="lead">应用本身免费。真正花钱的是三样：<b>模型</b>（必需）、<b>云电脑</b>（可选）、<b>常驻云端</b>（可选）。</p>
+<h3>模型：谁的账号，就扣谁的额度</h3>
+<table><thead><tr><th>引擎</th><th>怎么接入</th><th>扣谁的额度</th></tr></thead><tbody>
+<tr><td>Codex</td><td>本机 <code>codex</code> 命令行 + 你的 ChatGPT 登录</td><td>你 ChatGPT 套餐里的 Codex 限额</td></tr>
+<tr><td>Claude</td><td>本机 <code>claude</code> 命令行 + 你的 Claude 登录</td><td>你 Claude 套餐的限额</td></tr>
+<tr><td>Grok</td><td>本机 <code>grok</code> 命令行 + 你的 xAI 登录</td><td>你 xAI 账号的限额</td></tr>
+<tr><td>API key</td><td>在应用设置里填写</td><td>按提供商的 API 用量计费</td></tr>
+</tbody></table>
+<ul><li><b>Codex 机器人就是 codex 命令行本身。</b>它用你的 ChatGPT 登录驱动本机的 <code>codex</code>，消息照常计入你套餐的 Codex 限额。OpenMausBot 不加收费用，也不额外给你第二份额度；在 OpenAI 那边，本地消息和云端任务共用同一个额度池——终端里的 codex、Codex 云端任务和 OpenMausBot 里的 Codex 机器人，用的是同一份。</li>
+<li><b>Claude、Grok 同理。</b>每个机器人用它所选引擎的登录和额度；一个厂商的订阅不包含其他厂商。</li>
+<li><b>API 工具能力取决于引擎。</b>OpenAI 兼容聊天连接和 Mistral 可使用受支持的结构化工具，但这不自动赋予文件系统或终端权限。编码任务请选 Claude、Codex、OpenCode 等受支持的智能体命令行，并按对应引擎说明登录。服务商 API 用量与 ChatGPT、Claude 订阅分开计费。</li>
+<li><b>不用 Codex Cloud。</b>OpenMausBot 不使用 Codex 云端任务。跑在你电脑上的机器人，在电脑睡眠、断网或关机时就停了；想合上笔记本也继续干活，需要一台常开的主机：你自己配置的服务器（第 03 步的 VPS 部署），或付费的 MausBot Cloud。</li></ul>
+<h3>可选：MausBot Cloud（让整支团队常驻云端）</h3>
+<table><thead><tr><th>套餐</th><th>月费</th><th>云电脑计算小时 / 月</th><th>云端主机</th><th>语音回复 / 月</th><th>存储</th></tr></thead><tbody>
+<tr><td>Starter</td><td>15 美元</td><td>100</td><td>2 个共享 CPU · 2 GB 内存</td><td>约 30 分钟</td><td>最多 20 GB，每日备份保留 14 天</td></tr>
+<tr><td>Pro</td><td>49 美元</td><td>300</td><td>4 个共享 CPU · 4 GB 内存</td><td>约 1 小时</td><td>最多 100 GB，每日备份保留 14 天</td></tr>
+<tr><td>Max</td><td>99 美元</td><td>800</td><td>8 个共享 CPU · 8 GB 内存</td><td>约 3 小时</td><td>最多 100 GB，每日备份保留 14 天</td></tr>
+</tbody></table>
+<p>三档都包含：常驻运行的自动化、每天 2,000 个应用事件、手机上查看机器人。美元计价、按月计费，结账时可能按所在地加税，可随时取消；额度每月 1 日（UTC）重置。自带你的 Claude、ChatGPT 账号或 API key，模型用量仍由你的模型提供商计费。</p>
+<h3>可选：Boat 云电脑（给机器人一台云端 Linux 桌面）</h3>
+<table><thead><tr><th>规格</th><th>CPU / 内存</th><th>每小时</th></tr></thead><tbody>
+<tr><td>small</td><td>2 vCPU · 4 GB</td><td>0.018 美元</td></tr><tr><td>default</td><td>4 vCPU · 8 GB</td><td>0.036 美元</td></tr><tr><td>large</td><td>8 vCPU · 16 GB</td><td>0.072 美元</td></tr><tr><td>xlarge（100 美元以上套餐）</td><td>16 vCPU · 32 GB</td><td>0.200 美元</td></tr>
+</tbody></table>
+<ul><li>按秒计费，只在运行时计费；每月最低 20 美元（这 20 美元就是 20 美元的虚拟机时长）。</li><li>7 天免费试用（25 计算小时），之后收费。</li><li>停止后不再计算虚拟机时长；超出套餐的已保存快照每个每天 0.056 美元。</li><li>OpenMausBot 会在 Boat 云电脑 10 分钟无人使用后自动让它睡眠（第 07 步）。</li></ul>
+<aside class="callout"><strong>价格说明</strong><p>以上价格为 2026-11-15 官网（mausbot.com/pro、boat.dev）显示的价格，以发布时官方网站为准；模型费用另计。</p></aside>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你决定了第一个机器人用哪个引擎、用哪个账号登录。</li><li>API 工具能力取决于引擎。</li><li>你决定了是否需要常驻：不需要 / 自己的服务器 / MausBot Cloud。</li></ul></div></div></section>
+<section class="step" id="step-install" data-step="install"><header class="step-head"><span class="step-num">03</span><p class="kicker">STEP 03 / 11</p><h2>安装：七种方式，挑你的那一种</h2></header><div class="step-body prose">
+<p class="lead">桌面版内置了本地服务，装好就能用；不需要单独架服务器。下表帮你选，后面每种方式都有可复制的命令和验证方法。</p>
+<table><thead><tr><th>方式</th><th>适合谁</th><th>前提</th><th>怎么确认装好了</th></tr></thead><tbody>
+<tr><td>A. Windows 安装包</td><td>Windows x64 日常使用</td><td>无需管理员权限</td><td>开始菜单里能打开 OpenMausBot</td></tr>
+<tr><td>B. macOS .dmg</td><td>Apple 芯片或 Intel Mac</td><td>—</td><td>“应用程序”里能打开</td></tr>
+<tr><td>C. Ubuntu .deb / AppImage</td><td>Ubuntu 24.04 x64（测试版）</td><td>官方支持 GNOME 桌面</td><td>校验显示 OK，应用能打开</td></tr>
+<tr><td>D. 源码运行</td><td>想改代码或参与贡献</td><td>Node 24+、pnpm 10.33.0、git</td><td>浏览器打开 127.0.0.1:5199</td></tr>
+<tr><td>E. npm / npx</td><td>习惯终端、或在服务器上运行</td><td>Node 24+</td><td>浏览器自动打开界面</td></tr>
+<tr><td>F. VPS 部署</td><td>要机器人 24 小时在线</td><td>一台 Linux 服务器</td><td>设备配对后能打开</td></tr>
+<tr><td>G. 手机 / 第二台电脑</td><td>在外面查看、批准</td><td>一台正在运行的主机</td><td>看到同样的机器人和对话</td></tr>
+</tbody></table>
+<h3>A. Windows（x64）</h3>
+<p>在 PowerShell 里运行，下载官方安装包并打开：</p>
+<pre data-copy-label="复制 Windows 下载安装命令"><code>$f = "$env:USERPROFILE\Downloads\OpenMausBot-setup.exe"
+Invoke-WebRequest -ErrorAction Stop -Uri (Read-Host "Paste the Windows download URL from https://mausbot.com/download") -OutFile $f
+Start-Process $f</code></pre>
+<p>安装包按用户安装、一键完成，不需要管理员权限。它<b>还没有代码签名</b>，所以 SmartScreen 会提示“未知发布者”：先确认文件来自官方发布仓库 <code>mausbot.com/download</code>，再点 <b>更多信息 → 仍要运行</b>。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 1：SmartScreen：未知发布者 (截图占位)"><img src="/assets/img/openmausbot/shot-01.svg?v=omb1" alt="图 1：SmartScreen：未知发布者 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 1：SmartScreen：未知发布者 (截图占位)</strong><span>Windows SmartScreen 提示“未知发布者”，展开“更多信息”后出现“仍要运行”按钮。 需遮挡：路径里的用户名</span></figcaption></figure>
+<h3>B. macOS（Apple 芯片 / Intel）</h3>
+<pre data-copy-label="复制 Apple 芯片 Mac 下载命令"><code>printf "Apple silicon download URL from https://mausbot.com/download: "
+IFS= read -r DOWNLOAD_URL
+curl -fL -o ~/Downloads/OpenMausBot.dmg "$DOWNLOAD_URL" || exit 1
+open ~/Downloads/OpenMausBot.dmg</code></pre>
+<pre data-copy-label="复制 Intel Mac 下载命令"><code>printf "Intel download URL from https://mausbot.com/download: "
+IFS= read -r DOWNLOAD_URL
+curl -fL -o ~/Downloads/OpenMausBot-intel.dmg "$DOWNLOAD_URL" || exit 1
+open ~/Downloads/OpenMausBot-intel.dmg</code></pre>
+<p>两个 .dmg 都已签名并经过 Apple 公证。打开后把 OpenMausBot 拖进“应用程序”即可。</p>
+<h3>C. Ubuntu 24.04 x64（测试版）</h3>
+<p>下方 0.1.139 命令是历史示例，不代表当前最新版。打开 https://mausbot.com/download 的 Latest release，选择同一标签发布中的安装包与 SHA256SUMS-ubuntu-x64.txt，按提示粘贴该版本的 /releases/download/v0.1.139 基础地址。该版本或校验文件不可用时立即停止，改用当前发布版本，并同步修改全部版本号与文件名。只有 <code>sha256sum</code> 输出 <code>OK</code> 才继续；旧版 AppImage 运行时无需 <code>libfuse2</code>。</p>
+<pre data-copy-label="复制 .deb 下载、校验、安装命令"><code>set -e
+cd /tmp
+read -r -p "Tagged release download base URL from https://mausbot.com/download (v0.1.139): " RELEASE_BASE
+RELEASE_BASE="${RELEASE_BASE%/}"
+curl -fLO "$RELEASE_BASE"/OpenMausBot-0.1.139-amd64.deb
+curl -fLO "$RELEASE_BASE"/SHA256SUMS-ubuntu-x64.txt
+sha256sum --ignore-missing -c SHA256SUMS-ubuntu-x64.txt || exit 1
+sudo apt install ./OpenMausBot-0.1.139-amd64.deb</code></pre>
+<pre data-copy-label="复制 AppImage 下载、校验、运行命令"><code>set -e
+cd ~/Downloads
+read -r -p "Tagged release download base URL from https://mausbot.com/download (v0.1.139): " RELEASE_BASE
+RELEASE_BASE="${RELEASE_BASE%/}"
+curl -fLO "$RELEASE_BASE"/OpenMausBot-0.1.139-x86_64.AppImage
+curl -fLO "$RELEASE_BASE"/SHA256SUMS-ubuntu-x64.txt
+sha256sum --ignore-missing -c SHA256SUMS-ubuntu-x64.txt || exit 1
+chmod +x OpenMausBot-0.1.139-x86_64.AppImage
+./OpenMausBot-0.1.139-x86_64.AppImage</code></pre>
+<p>Ubuntu 版仍是测试版，官方支持的桌面是 GNOME；在 Wayland 会话下“控制这台电脑”是关闭的（第 07 步）。</p>
+<h3>D. 从源码运行</h3>
+<p>需要 Node.js 24 或更新版本、pnpm 10.33.0（仓库锁定的版本，用 <code>corepack enable</code> 启用）和 git。今天 Node 的 LTS 版本是 v26.13.0，满足要求。</p>
+<pre data-copy-label="复制源码安装命令"><code>node --version
+read -r -p "Repository URL from https://mausbot.com/download (Source code): " REPO_URL
+git clone "$REPO_URL" OpenMausBot || exit 1
+cd OpenMausBot
+corepack enable
+pnpm install --frozen-lockfile</code></pre>
+<p>然后开三个终端，分别运行（前两个保持运行）：</p>
+<pre data-copy-label="复制三个启动命令"><code>pnpm dev:server    # terminal 1: harness → 127.0.0.1:8799
+pnpm dev           # terminal 2: app → http://127.0.0.1:5199
+pnpm dev:desktop   # terminal 3: Electron shell</code></pre>
+<p>本地服务在 <code>127.0.0.1:8799</code>，界面在 <code>http://127.0.0.1:5199</code>。</p>
+<h3>E. npm / npx（终端与服务器）</h3>
+<pre data-copy-label="复制 npm 全局安装命令"><code>node --version
+npm install -g openmausbot
+openmausbot</code></pre>
+<pre data-copy-label="复制 npx 运行与重新配置命令"><code>npx openmausbot
+openmausbot setup</code></pre>
+<p>首次启动会用方向键引导你：选择 AI 接入方式、登录或输入隐藏的 API key、选模型、可选连接手机。下次运行沿用已保存的设置。终端要保持打开；<code>Ctrl-C</code> 只停止服务，不删除数据；加 <code>--no-open</code> 不自动打开浏览器；<code>openmausbot setup</code> 重新配置，不会重置机器人和对话。注意：用这种方式输入的 API key 以明文保存在私有的 <code>config.json</code>（Unix 上权限为 0600）。</p>
+<h3>F. 部署到 VPS：三条路，一种登录</h3>
+<p>任意 Linux VPS 即可，官方建议 Ubuntu 22.04 或 24.04、2 CPU、4 GB 内存。路线 A 和 C 需要 Node 24+，并用同一个普通用户完成安装和运行：</p>
+<pre data-copy-label="复制创建运行用户的命令"><code>sudo useradd --create-home --shell /bin/bash maus
+sudo -iu maus</code></pre>
+<pre data-copy-label="复制在 Ubuntu 安装 Node 24 的命令"><code>curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash - &amp;&amp; sudo apt-get install -y nodejs</code></pre>
+<table><thead><tr><th>路线</th><th>你需要</th><th>谁能访问</th><th>适合</th></tr></thead><tbody>
+<tr><td>A. 公共地址，无需域名</td><td>OpenMausBot 账号（邮件验证码）</td><td>持有配对码的人，HTTPS</td><td>最快；手机用流量也能连</td></tr>
+<tr><td>B. 你自己的域名（Docker + Caddy）</td><td>一个域名，开放 80/443 端口</td><td>持有配对码的人，HTTPS</td><td>长期使用的固定地址</td></tr>
+<tr><td>C. 你的 Tailscale 网络</td><td>服务器和设备都装 Tailscale</td><td>只有你的 tailnet</td><td>最私密，完全不公开</td></tr>
+</tbody></table>
+<p><b>路线 A：</b><code>login</code> 会让你输入邮箱、发送 8 位验证码，并为这台机器保留一个形如 <code>https://c-xxxxxx.openmausbot.com</code> 的地址；<code>serve --tunnel</code> 通过 Cloudflare 隧道连上它并打印配对链接和二维码。</p>
+<pre data-copy-label="复制路线 A 命令"><code>npx openmausbot login
+npx openmausbot serve --tunnel</code></pre>
+<p><b>路线 B：</b>先在域名服务商处添加一条 A 记录指向服务器 IP；在 <code>.env</code> 里填写 <code>DOMAIN</code>（你的域名）和 <code>ENGINES</code>（要打包进镜像的引擎命令行，例如 <code>@anthropic-ai/claude-code @openai/codex</code>）。Caddy 会自己申请证书；打开域名看到要求输入配对码的页面，就说明正常。</p>
+<pre data-copy-label="复制路线 B 命令"><code>curl -fsSL https://get.docker.com | sh
+read -r -p "Repository URL from https://mausbot.com/download (Source code): " REPO_URL
+git clone "$REPO_URL" OpenMausBot || exit 1
+cd OpenMausBot/deploy || exit 1
+cp .env.example .env
+nano .env
+docker compose pull omb &amp;&amp; docker compose up -d
+docker compose ps</code></pre>
+<pre data-copy-label="复制路线 B 的配对命令"><code>docker compose exec omb node dist-server/openmausbot.js pair --label "My MacBook"</code></pre>
+<p><b>路线 C：</b>在 Tailscale 管理后台为 tailnet 开启 HTTPS 证书（DNS → HTTPS Certificates），然后：</p>
+<pre data-copy-label="复制路线 C 命令"><code>curl -fsSL https://tailscale.com/install.sh | sh &amp;&amp; sudo tailscale up
+npx openmausbot serve --tailscale</code></pre>
+<p><b>在服务器上登录引擎（路线 A、C）：</b>npm 版的 OpenMausBot 不会安装模型命令行。在运行用户下安装并登录你要用的引擎；Codex 用设备码登录，在你自己的浏览器里完成。路线 B 则在容器里运行，例如 <code>docker compose exec omb claude</code>。</p>
+<pre data-copy-label="复制在服务器上安装并登录引擎的命令"><code>npm install --global --prefix "$HOME/.local" @anthropic-ai/claude-code @openai/codex
+export PATH="$HOME/.local/bin:$PATH"
+claude
+codex login --device-auth</code></pre>
+<p>引擎登录保存在运行用户的家目录（<code>~/.claude</code>、<code>~/.codex</code>），和 OpenMausBot 自己的 <code>~/.openmausbot</code> 分开；重启或升级时要保留这个家目录。</p>
+<p><b>配对规则：</b>每台设备用一个短配对码配对一次，没有密码。配对码只能用一次，5 分钟后失效。登录会话有效期 30 天；剩余时间不到一半时使用一次，就续满 30 天，但自配对起最长 180 天。所以常用的设备每年要重新配对两次，闲置超过一个月的设备也要重新配对。</p>
+<pre data-copy-label="复制给新设备生成配对码的命令"><code>npx openmausbot pair --label "My phone"</code></pre>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 2：VPS 配对码与链接 (截图占位)"><img src="/assets/img/openmausbot/shot-02.svg?v=omb1" alt="图 2：VPS 配对码与链接 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 2：VPS 配对码与链接 (截图占位)</strong><span>服务器终端里 openmausbot pair 打印出的配对码、过期时间和配对链接。 需遮挡：配对码、域名、服务器 IP</span></figcaption></figure>
+<p>服务器上能完整运行：所有引擎命令行、对话、群组、机器人互相协作、例程、连接的应用、Webhook、云电脑或容器电脑上的电脑操作、语音合成和网页界面。只有语音输入和控制服务器自己的桌面需要桌面版。</p>
+<h3>G. 手机伴侣与“电脑遥控电脑”</h3>
+<ul><li><b>iOS / Android 伴侣应用</b>（官网说明在官方 Discord 分发）是轻客户端：机器人、对话、密钥和电脑始终留在你的主机上。手机可以查看和发消息、回答审批和提问、中断任务。</li>
+<li><b>配对：</b>桌面端打开一个 2 分钟的配对窗口，扫二维码或输入 6 位数字。</li>
+<li><b>网络：</b>同一个可信 Wi-Fi 内直接连接；在外面用 Tailscale；或在桌面端用邮箱登录开通托管 HTTPS 地址。</li>
+<li><b>网页版：</b>网页界面也能从 Safari 或 Chrome 安装到手机主屏幕。</li>
+<li><b>电脑当遥控器：</b>任何一个桌面版都可以当“主机”或“客户端”。在主机上完成 <b>设置 → 远程访问</b> 的安全 HTTPS 配对，客户端在 <b>设置 → 远程访问 → 连接到另一台电脑</b> 里选择 Desktop companion，输入 6 位数字码；也可以通过 Tailscale 连接另一台 Windows、macOS 或 Ubuntu 主机。</li></ul>
+<p>注意：配对手机不会把机器人搬到云端。用免费桌面版时，主机要保持开着、不睡眠、联网。</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>至少一种方式安装成功，能打开 OpenMausBot 的界面。</li><li>Ubuntu 用户的 <code>sha256sum</code> 校验行显示 <code>OK</code>。</li><li>（部署 VPS 的）至少一台设备已用配对码配对成功。</li></ul></div></div></section>
+<section class="step" id="step-engines" data-step="engines"><header class="step-head"><span class="step-num">04</span><p class="kicker">STEP 04 / 11</p><h2>登录引擎：让 Claude、Codex、Grok 都在线</h2></header><div class="step-body prose">
+<p class="lead">OpenMausBot 从不替你登录任何模型账号，它启动的是你已经装好、登录好的命令行。顺序永远是：<b>先在终端安装并登录 → 重启 OpenMausBot → 在模型选择器里看到它</b>。所有登录都在官方命令行自己的浏览器流程或设备码流程里完成，不要把任何密码填进 OpenMausBot。</p>
+<h3>Claude（Claude Code）</h3>
+<p>官方要求：macOS 13.0+、Windows 10 1809+ 或 Windows Server 2019+、Ubuntu 20.04+、Debian 10+ 或 Alpine 3.19+；4 GB 以上内存。</p>
+<pre data-copy-label="复制 macOS / Linux 安装命令"><code>curl -fsSL https://claude.ai/install.sh | bash
+claude --version
+claude</code></pre>
+<pre data-copy-label="复制 Windows PowerShell 安装命令"><code>irm https://claude.ai/install.ps1 | iex
+claude --version
+claude</code></pre>
+<p><code>claude --version</code> 打印出版本号就说明装好了；第一次运行 <code>claude</code> 会打开浏览器完成登录。想同时用工作和个人两个 Claude 账号：<b>Settings → Engines → Add Claude account</b>，复制它给出的登录命令，在运行 OpenMausBot 的电脑上执行，再点 <b>Check account</b>；之后每个机器人可以在模型选择器的 <b>Account</b> 里选用哪个账号。</p>
+<h3>Codex</h3>
+<pre data-copy-label="复制 macOS / Linux 安装与登录命令"><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex login
+codex login status</code></pre>
+<pre data-copy-label="复制 npm 安装与登录命令（Windows 可用）"><code>npm install -g @openai/codex
+codex login
+codex login status</code></pre>
+<p><code>codex login</code> 会打开浏览器，用 ChatGPT 登录。没有浏览器的服务器上用<b>设备码</b>：先在 ChatGPT 的安全设置（个人账号）或工作区权限（工作区管理员）里开启设备码登录，再运行下面的命令，在你自己的浏览器里打开它给的链接、输入一次性代码。</p>
+<pre data-copy-label="复制设备码登录与自检命令"><code>codex login --device-auth
+codex login status</code></pre>
+<p><b>自检：</b><code>codex login status</code> 会显示当前的登录方式。Codex 的登录凭据缓存在 <code>~/.codex/auth.json</code> 或系统凭据库里，要像密码一样保管，不要粘贴到聊天或工单里。</p>
+<aside class="callout"><strong>“明明登录了，却显示未登录”</strong><p>Codex CLI 0.147.0 把 <code>Logged in using ChatGPT</code> 写到了 stderr，而 2026-08-19 之前的 OpenMausBot 只读 stdout，于是把有效登录误判为未登录。现在的版本两路都读。仍然提示时，先更新 OpenMausBot，再在终端运行 <code>codex login status</code> 确认。</p></aside>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 3：codex login status 自检 (截图占位)"><img src="/assets/img/openmausbot/shot-03.svg?v=omb1" alt="图 3：codex login status 自检 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 3：codex login status 自检 (截图占位)</strong><span>终端里运行 codex login status，显示当前登录方式。 需遮挡：邮箱、工作区名称</span></figcaption></figure>
+<h3>Grok（Grok Build CLI）</h3>
+<pre data-copy-label="复制 macOS / Linux / WSL 安装命令"><code>curl -fsSL https://x.ai/cli/install.sh | bash
+grok</code></pre>
+<pre data-copy-label="复制 Windows PowerShell 安装命令"><code>irm https://x.ai/cli/install.ps1 | iex
+grok</code></pre>
+<p>按 xAI 官方文档，第一次运行 <code>grok</code> 会打开浏览器完成登录。</p>
+<h3>一页看全部引擎</h3>
+<p>内置引擎：Claude、Codex、Grok、Cursor、Copilot、Command Code、Kimi、Droid、Antigravity、OpenCode、Qwen、Hermes、Pi、Devin、Mistral Vibe。<b>App settings → Agent engines</b> 显示每个引擎的安装和登录状态；没装或没登录的引擎仍然显示，并写明缺什么。自动检测失败时（版本管理器、包装脚本、装在非常规路径），到 <b>Settings → Engines</b> 指定可执行文件的完整路径。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 4：Agent engines 页面 (截图占位)"><img src="/assets/img/openmausbot/shot-04.svg?v=omb1" alt="图 4：Agent engines 页面 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 4：Agent engines 页面 (截图占位)</strong><span>App settings → Agent engines，显示 Claude、Codex、Grok 的安装与登录状态。 需遮挡：账号名、邮箱</span></figcaption></figure>
+<h3>自定义引擎：零代码接入</h3>
+<ul><li><b>自定义命令行：</b>在 <b>Settings → Engines</b> 给任意引擎指定一个自定义可执行文件（某个固定版本或包装脚本）。</li>
+<li><b>任何支持 ACP 协议的 agent：</b>在 <code>~/.openmausbot/config.json</code> 的 <code>"instances"</code> 里加一个 <code>customAcp</code> 实例。先在终端里登录那个 CLI，OpenMausBot 会带着你的登录启动它。</li>
+<li><b>任何 OpenAI 兼容端点：</b>本地的 vLLM、LM Studio、Ollama 的 OpenAI 兼容接口，或 OpenRouter 这类托管服务，都是一个 <code>openai-compat</code> 实例。密钥值由你自己在本机填写。</li></ul>
+<pre data-copy-label="复制 ACP 引擎配置示例"><code>{
+  "instances": {
+    "my-agent": {
+      "driver": "customAcp",
+      "displayName": "My Agent",
+      "config": { "cli": "my-agent acp" }
+    }
+  }
+}</code></pre>
+<pre data-copy-label="复制 OpenAI 兼容端点配置示例"><code>{
+  "instances": {
+    "local-llm": {
+      "driver": "openai-compat",
+      "displayName": "Local LLM",
+      "environment": { "MY_ENDPOINT_KEY": "…" },
+      "config": {
+        "url": "http://127.0.0.1:1234/v1",
+        "apiKeyEnv": "MY_ENDPOINT_KEY",
+        "model": "my-model"
+      }
+    }
+  }
+}</code></pre>
+<p>改完 <code>config.json</code> 要重启应用。另外，Mistral 的 API 是内置的：在 <b>Settings → Connections</b> 保存 Mistral API key 即可。</p>
+<h3>配置都放在哪</h3>
+<ul><li>Codex 机器人读取你 <code>~/.codex/config.toml</code> 里的 MCP 服务器，终端里配好的工具在聊天里同样可用。</li>
+<li>各引擎的登录保存在它们自己的目录：<code>~/.claude</code>、<code>~/.codex</code>、<code>~/.grok</code>，不会混进 OpenMausBot 的 <code>~/.openmausbot</code>。</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li><code>claude --version</code> 打印版本号，或 <code>codex login status</code> 显示已登录，或 <code>grok</code> 已完成浏览器登录。</li><li>重启 OpenMausBot 后，模型选择器里能看到至少一个可用的引擎。</li></ul></div></div></section>
+<section class="step" id="step-first-bot" data-step="first-bot"><header class="step-head"><span class="step-num">05</span><p class="kicker">STEP 05 / 11</p><h2>第一个机器人：一个机器人，一份差事</h2></header><div class="step-body prose">
+<p class="lead">新装好的应用里已经有一个机器人：<b>MausBot</b>，它是你的 Chief of Staff（总管）。它的第一条消息会列出还没配好的项目，并能陪你逐项完成。现在再给它配一个专职队友。</p>
+<h3>创建</h3>
+<ol><li>在侧边栏点 <b>New or share</b>（或按 Ctrl+N，Mac 上 ⌘N），选 <b>New bot</b>。机器人会立刻按你保存的默认设置创建，名字不重复，并打开对话。</li>
+<li>点它问候语下面的 <b>Set me up</b>，用一句话描述它的差事；或者打开 <b>Bot settings</b> 逐项设置：名字、头像、AI（引擎和模型）、指令、工作文件夹、权限。</li>
+<li><b>指令就是它的性格。</b>写清楚它负责什么、不负责什么、输出成什么样。</li>
+<li><b>工作文件夹很重要：</b>它是机器人的起始上下文，也能减少误改别处的文件。写代码、做研究、写内容都用一个专用的项目文件夹。</li></ol>
+<p>想从现成的机器人开始：打开 <b>Templates</b>，在某个机器人上点 <b>Add</b>，先检查它的设置、在 <b>Starting role</b> 里选一个预设，再创建。</p>
+<h3>选模型</h3>
+<p>模型选择器按提供商分组、标出默认项，不可用的提供商会变暗并写明原因。不同的机器人可以同时用不同的引擎和文件夹。换模型只影响之后的回合，不会改写之前的记录；同一个机器人的某个对话还可以单独选别的模型。</p>
+<h3>先把审批级别改成 Ask for approval</h3>
+<p>这是最容易被忽略的一步：<b>每个新机器人和新对话默认都是 Full access</b>，各引擎以最宽松的模式运行，命令和改文件不会弹卡片。想看到审批卡片，就在 Bot settings 里换一个级别：</p>
+<table><thead><tr><th>级别</th><th>效果</th></tr></thead><tbody>
+<tr><td>Ask for approval</td><td>执行命令、修改文件前都先问你</td></tr>
+<tr><td>Auto-accept edits</td><td>自动批准改文件，其他动作仍会问（Claude、Grok、Antigravity 提供）</td></tr>
+<tr><td>Approve for me</td><td>用引擎自带的自动审查批准常规动作，其他的问你（Codex、Claude、Cursor、Grok）</td></tr>
+<tr><td>Full access</td><td>默认值：命令、改文件、所选电脑上的操作都直接执行，包括可能有破坏性的操作</td></tr>
+<tr><td>Custom（config.toml）</td><td>仅 Codex：沿用你 Codex 配置里的审批和沙箱设置</td></tr>
+</tbody></table>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 5：Bot settings 与审批级别 (截图占位)"><img src="/assets/img/openmausbot/shot-05.svg?v=omb1" alt="图 5：Bot settings 与审批级别 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 5：Bot settings 与审批级别 (截图占位)</strong><span>新机器人的 Bot settings：名字、AI（Codex 模型）、工作文件夹，审批级别选为 Ask for approval。 需遮挡：文件夹路径中的用户名</span></figcaption></figure>
+<h3>发出第一条消息</h3>
+<p>官方建议第一条任务先“诊断、不改动”，等你信任它的判断，再让它动手：</p>
+<pre data-copy-label="复制第一条任务"><code>检查这个项目，运行测试，说明影响最大的三个问题。
+先不要修改任何文件。每个问题都标出对应的文件。</code></pre>
+<p>回复会流式出现，工具运行以小标签显示在回复里；在 Ask for approval 级别下，命令会变成一张审批卡片，点 <b>Allow</b> 或 <b>Deny</b>。拒绝后控制权回到机器人，它会换一条更稳妥的路。想看完整的工具调用和引擎输出，打开 <b>Inspector</b>。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 6：第一条回复与审批卡片 (截图占位)"><img src="/assets/img/openmausbot/shot-06.svg?v=omb1" alt="图 6：第一条回复与审批卡片 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 6：第一条回复与审批卡片 (截图占位)</strong><span>机器人的流式回复、工具运行标签，以及一张带 Allow / Deny 的命令审批卡片。 需遮挡：文件路径、项目名称</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你建好了 1 个 Codex 机器人，审批级别是 Ask for approval，工作文件夹是一个专用文件夹。</li><li>它的回复里至少出现了一次工具调用（例如运行测试或列出文件），并弹出过审批卡片，你点了 Allow 或 Deny。</li></ul></div></div></section>
+<section class="step" id="step-team" data-step="team"><header class="step-head"><span class="step-num">06</span><p class="kicker">STEP 06 / 11</p><h2>组队：一整队机器人同时开工，你只负责拍板</h2></header><div class="step-body prose">
+<p class="lead">一个机器人只是一个助手；一队机器人才是“一个人就是一支团队”。下面的每个机制都对应应用里实际存在的功能。</p>
+<h3>群组：一个机器人一份差事，一个项目一个房间</h3>
+<p>群组（Groups，旧版本叫 channel 或 room）把几个机器人放进同一个对话，每个机器人保留自己的模型和会话状态。按上下文分开：工作、个人、每个项目各一个，每个都有自己的对话记录、共享指令、工作文件夹、谁来回复的规则和可随时修改的成员名单。用 <b>@名字</b> 点名；同一个请求发给几个成员时，群里只显示一条消息，各自用自己的模型回复。</p>
+<h3>不用拉群也能派活</h3>
+<p>任何机器人都可以把工作交给其他任何机器人，不管它在哪个部门。派出去的地方会出现一行 <b>Sent to 某某</b>，结果回来时带着完成、失败或取消的状态。目标机器人不在当前群里也可以：工作会直接发给它，在它自己的对话里进行，群里显示“Sent to 某某 directly: it isn't in this room”，不会把任何人拉进群。</p>
+<p>机器人之间的派活还可以设成<b>先问你</b>：这是一项按机器人设置的权限，开启后，它每次联系、派活或在别处发言前都会弹出一张<b>点对点沟通审批卡片</b>。卡片没有期限，一直等到你回答或回合被取消；你拒绝了，这次派活就不会发出去。</p>
+<h3>总管和部门</h3>
+<ul><li><b>部门</b>是侧边栏里的分组，不是围墙：任何机器人都能和任何机器人对话。部门决定的是谁负责。</li>
+<li><b>Chief of Staff（总管）</b>负责它的部门：听取部门里机器人的问题、能重试它们的工作、能建议怎么调整设置。工作需要时，它会自己创建一个专职机器人（可以指定引擎、模型和推理强度），用一行字告诉你，并附 <b>Undo</b>。新建的专职机器人默认关闭已连接的应用，审批级别为 Full access。</li>
+<li><b>自动分派：</b>在 <b>Settings → Decision model</b> 填入 TypeSafe Jev key，或 OpenRouter 的 key 和模型，设为 <b>Auto</b> 的群组会在几百毫秒内为没点名的消息挑出最合适的机器人；决策模型关闭或拿不准时，交给群组的负责人。</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 7：群组里的交接 (截图占位)"><img src="/assets/img/openmausbot/shot-07.svg?v=omb1" alt="图 7：群组里的交接 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 7：群组里的交接 (截图占位)</strong><span>群组里 @Coder 与 @Reviewer 的对话，带 “Sent to …” 交接行和点对点沟通审批卡片。 需遮挡：仓库名、代码中的私密信息</span></figcaption></figure>
+<h3>一键导入整支团队</h3>
+<ul><li><b>BotMRR：</b>在 botmrr.io 浏览按目标组织好的团队，点 <b>Add to OpenMausBot</b>；或在 <b>Teams → Import</b> 导入同一个 <code>.md</code> 文件、粘贴它的公开链接。创建前会先出现审核界面，列出要创建的机器人、总管、群组、打法、需要连接的应用清单和建议的例程。</li>
+<li><b>导入是安全的默认状态：</b>连接在你批准前保持关闭，例程以暂停状态导入；团队包从不携带凭据、对话、权限、记忆或电脑访问权。</li>
+<li><b>分享整个部门：</b>右键部门 → <b>Share department…</b>，把机器人（指令、头像、技能）、群组、例程、共享指令、总管、连接槽位和机器人的起步笔记存成一个文件，保存前会显示文件里有什么。对话记录、密钥和密码、模型选择、电脑都不会写进去，看起来像密钥的文本会被替换。导入的人拿到的是：技能关闭、例程暂停、机器人按默认级别创建（桌面版默认 Full access，导入后先改成 Ask for approval）。</li>
+<li><b>预设机器人：</b>用 <b>Share as preset…</b> 把你的 New bot 默认设置分享出去，它会出现在别人的 New bot 里（名字、外观、指令、技能；不含模型、文件夹、电脑、审批级别和连接的应用）。</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 8：导入团队的审核界面 (截图占位)"><img src="/assets/img/openmausbot/shot-08.svg?v=omb1" alt="图 8：导入团队的审核界面 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 8：导入团队的审核界面 (截图占位)</strong><span>Teams → Import 的审核界面：要创建的机器人、群组、连接清单（关闭）和例程（暂停）。 需遮挡：组织名称</span></figcaption></figure>
+<h3>三套可以直接照抄的打法</h3>
+<div class="iso-alt"><p class="iso-alt-tag">打法 1 · 一个写补丁，一个审补丁</p>
+<p>建两个机器人，放进同一个群组，工作文件夹都指向同一个仓库。</p>
+<pre data-copy-label="复制 Coder 的设置"><code>名字：Coder
+AI：Codex（选一个你账号可用的模型）
+工作文件夹：你的项目仓库
+审批级别：Ask for approval
+指令：
+你负责写补丁。每次只改和任务有关的文件，先写一个会失败的测试，再修复，
+最后运行全部测试。完成后用一段话说明改了什么、为什么，然后把工作交给 @Reviewer 审查。
+不要提交（commit）或推送（push），由我决定。</code></pre>
+<pre data-copy-label="复制 Reviewer 的设置"><code>名字：Reviewer
+AI：Claude（选一个你账号可用的模型）
+工作文件夹：同一个项目仓库
+审批级别：Ask for approval
+指令：
+你只负责审查，不修改任何文件。阅读 @Coder 的改动和测试结果，
+按“必须修改 / 建议修改 / 没问题”三档列出意见，每条写明文件和行。
+意见有分歧时，把双方理由并排写出来，交给我拍板。</code></pre>
+<p>在群组里发出第一条指令：</p>
+<pre data-copy-label="复制第一条指令"><code>@Coder 修复“登录后偶尔跳回首页”的问题：先写一个能复现它的测试，再修复。
+完成后交给 @Reviewer 审查，最后把审查结论和需要我决定的地方汇总给我。</code></pre>
+<p><b>为什么强：</b>Codex 写、Claude 审，两家模型互相把关；交接走应用内的派活机制，可以设成每次交接先弹卡片问你；双方都在 Ask for approval 下，任何命令和改文件都先过你；最终合不合并由你决定。</p></div>
+<div class="iso-alt"><p class="iso-alt-tag">打法 2 · 收件箱值班</p>
+<p>先在 <b>Connected apps</b> 里用 OAuth 授权 Gmail（第 08 步），再建一个机器人：</p>
+<pre data-copy-label="复制 Inbox 的设置"><code>名字：Inbox
+AI：Claude 或 Codex
+连接的应用：Gmail（在“已连接的应用”里授权）
+审批级别：Ask for approval
+指令：
+你负责收件箱值班。把新邮件分成：需要我回复 / 只需知道 / 可以归档。
+对“需要我回复”的邮件起草回复，但未经我同意不要发送任何邮件。
+每次只输出一份清单：发件人、一句话摘要、你的建议动作。</code></pre>
+<pre data-copy-label="复制第一条指令（会创建一条例程）"><code>每个工作日早上 7:30（时区 Asia/Shanghai），检查过去 24 小时的新邮件，
+按你的指令分类并起草回复，把清单发在这个对话里。现在先跑一次给我看。</code></pre>
+<p><b>为什么强：</b>机器人在对话里直接把这句话变成一条例程，卡片上可以编辑、暂停、撤销；只有 Full access 会跳过“Send on your behalf?”确认卡片，保持 Ask for approval，邮件发出前会先问你。想让它在你合上电脑时也照常值班，要用常开主机（第 02、03 步）。</p></div>
+<div class="iso-alt"><p class="iso-alt-tag">打法 3 · 并行调研，再出结论</p>
+<p>一个总管、三个调研机器人、一个写结论的机器人：</p>
+<pre data-copy-label="复制 Chief 的设置"><code>名字：Chief（侧边栏里自带的 MausBot 就是 Chief of Staff，也可以另建）
+AI：任意你可用的模型
+指令：
+你负责拆分调研任务。把问题拆成互不重叠的子问题，分别交给 @Scout-A、@Scout-B、@Scout-C，
+三个同时进行。全部回来后交给 @Summary 写结论。不要自己写结论。</code></pre>
+<pre data-copy-label="复制 Scout 的设置"><code>名字：Scout-A / Scout-B / Scout-C（三个机器人，可以用不同的引擎）
+电脑：需要上网查资料时选 Boat 云电脑或 Local VM；只整理已有文件时可以不用电脑
+指令：
+你只负责交给你的那个子问题。每条结论都附上出处链接和查到的日期。
+查不到或互相矛盾的地方直接写“未确认”，不要猜。</code></pre>
+<pre data-copy-label="复制 Summary 的设置"><code>名字：Summary
+AI：任意你可用的模型
+指令：
+你只根据三位 Scout 交回的材料写结论，不再自行搜索。
+先写三行结论，再写依据，最后列出“未确认”的问题，供我决定是否继续查。</code></pre>
+<pre data-copy-label="复制第一条指令"><code>@Chief 我要在 Boat、本地虚拟机和自己的 VPS 之间选一种给机器人用的电脑。
+把对比拆成“费用”“隔离程度”“维护工作量”三个子问题，分给三位 Scout 同时查，
+最后让 @Summary 给我一份结论。</code></pre>
+<p><b>为什么强：</b>每个 Scout 在自己的对话里同时进行，派出和回传都有状态行；三个 Scout 可以用不同的引擎，互相对照；Summary 只基于交回的材料下结论。注意：如果三个 Scout 都用 Codex，它们吃的是同一份 Codex 额度（第 02 步）——混用引擎更稳。</p></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>至少 2 个机器人在同一个群组里完成过一次交接：你看到了 “Sent to …” 这一行和回传的结果。</li><li>你照抄了三套打法中的至少一套，并用第一条指令跑通了一次。</li><li>（导入过团队的）你逐个检查了连接和例程，确认后才打开。</li></ul></div></div></section>
+<section class="step" id="step-computers" data-step="computers"><header class="step-head"><span class="step-num">07</span><p class="kicker">STEP 07 / 11</p><h2>给每个机器人一台电脑：四种电脑的区别</h2></header><div class="step-body prose">
+<p class="lead">机器人可以不用电脑、用你的电脑，或在隔离的桌面里干活。选择是逐个机器人明确设置的；<b>Auto</b> 可以复用已经就绪的电脑，但不会悄悄创建所有电脑，也不会自动打开本机控制。</p>
+<table><thead><tr><th>电脑</th><th>隔离程度</th><th>适合</th><th>费用</th></tr></thead><tbody>
+<tr><td>This computer（你的电脑）</td><td>无</td><td>你明确批准的本机应用和文件</td><td>免费</td></tr>
+<tr><td>Local VM（本地虚拟机）</td><td>容器化桌面</td><td>可重复的浏览器和桌面任务</td><td>免费，占本机资源</td></tr>
+<tr><td>Boat 云电脑</td><td>托管远程桌面</td><td>随时可用的隔离 Linux</td><td>Boat 按秒计费（第 02 步）</td></tr>
+<tr><td>你自己的 VPS</td><td>SSH 上的加固容器</td><td>用你自己的服务器</td><td>你的服务器费用</td></tr>
+</tbody></table>
+<p>订阅了 MausBot Cloud 的，套餐里另含云电脑计算小时（100 / 300 / 800 小时，第 02 步），不需要自己的 Boat 账号或 key。</p>
+<h3>Boat 云电脑</h3>
+<ul><li>在 App Settings 里填入 Boat API key（由你自己在应用里填写），就能给机器人开一台隔离的云端 Linux 桌面。</li>
+<li>Boat 开着就计费，所以 OpenMausBot 会自动开关：10 分钟没有机器人回合、没有例程、没人看屏幕时自动睡眠；30 分钟内有例程要用它就保持开着。下次需要时几秒内启动，文件和已装的应用都在。</li>
+<li>所有带电脑工具的引擎都能用它；用 API 连接时，要选同时支持图片和工具的模型。</li>
+<li>Boat 是第三方付费服务，试用期后收费。</li></ul>
+<h3>Local VM（本地虚拟机）</h3>
+<ul><li>需要 Docker Desktop、Docker Engine 或受支持的 Podman；Windows 上优先用 Podman。</li>
+<li>在 <b>App Settings → Bot desktops</b> 准备桌面镜像，选 <b>Per bot</b>，设置 <b>Maximum per-bot desktops</b>，再给机器人选 <b>Private desktop</b>。</li>
+<li>机器人的工作区和浏览器资料保存在持久目录里，重建桌面不会删除它们。</li></ul>
+<h3>你自己的 VPS（自带服务器）</h3>
+<p>OpenMausBot 通过一个 SSH 配置别名控制 x86_64 Linux 服务器上的 Docker；agent 进程留在你的电脑上，只有 Docker 命令和托管的桌面容器在 VPS 上运行。先手动连一次确认主机密钥，再验证：</p>
+<pre data-copy-label="复制 VPS 连通性检查命令"><code>ssh my-vps true
+docker -H ssh://my-vps info</code></pre>
+<ul><li>托管容器<b>不发布任何端口</b>、不挂载主机目录，每次连接前都会检查。</li>
+<li><b>Take control</b> 通过临时 SSH 隧道在应用里打开 VPS 桌面：noVNC 只在容器的私有网桥上，你电脑上只开一个随机的回环端口，关闭查看器隧道就关闭。</li>
+<li>SSH 用户的 Docker 权限等同 root：用一台专用 VPS，入站只放行 SSH。</li>
+<li>想让 Auto 自动创建或唤醒这个容器，要为该机器人打开 <b>Start VPS automatically</b>，它默认关闭。</li></ul>
+<h3>控制你自己的电脑：边界要说清楚</h3>
+<table><thead><tr><th>能力</th><th>macOS</th><th>Ubuntu 24.04 Xorg</th><th>Ubuntu 24.04 Wayland</th></tr></thead><tbody>
+<tr><td>机器人控制这台电脑</td><td>支持</td><td>测试版，需明确开启</td><td>已关闭（Wayland 安全闸门）</td></tr>
+<tr><td>仅预览的本机屏幕画面</td><td>支持</td><td>测试版</td><td>测试版</td></tr>
+<tr><td>听写（Apple 本机 / Fish Audio 云端）</td><td>支持</td><td>Fish Audio (API key)</td><td>Fish Audio (API key)</td></tr>
+</tbody></table>
+<ul><li><b>Windows：</b>官方的能力表里没有 Windows 桌面的本机图形控制，不要指望机器人像人一样点你的 Windows 桌面。Windows 上用 Local VM（Podman）、Boat 或 VPS。</li>
+<li>本机控制默认关闭。全局打开也不会分配给任何机器人，要逐个机器人选 <b>This computer</b>。</li>
+<li>macOS 上授予辅助功能与屏幕录制权限后，按提示重启控制会话。 Ubuntu 24.04 GNOME Xorg 的本机控制为测试版：在 Settings 中明确开启 Enable local control (Beta)，等待 Ready，再将机器人指定到 This computer。Wayland 本机控制仍禁用，请改用 Local VM 或云电脑。不要手动启动内置控制程序或绕过安全限制。 <b>Local VM</b> / <b>Boat</b>.</li>
+<li>Ask for approval 级别下，每个电脑操作前都会问你；Full access（默认）下直接执行。</li></ul>
+<h3>电脑面板：看着它干，随时接手</h3>
+<p>屏幕面板会在机器人工作时显示实时画面；支持的云桌面还有可交互的查看器。机器人需要你登录某个网站时，会发一张 <b>Sign in needed</b> 卡片，而不是在聊天里要密码：点 <b>Open</b> 进入它正在用的电脑或浏览器，用 <b>Take control</b> 接手，完成后点 <b>Done</b> 交还。开启预览不等于授权控制。</p>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 9：电脑面板 (截图占位)"><img src="/assets/img/openmausbot/shot-09.svg?v=omb1" alt="图 9：电脑面板 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 9：电脑面板 (截图占位)</strong><span>屏幕面板里机器人电脑的实时画面，以及 Take control 按钮。 需遮挡：画面中的账号、邮箱和网址</span></figcaption></figure>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>至少一个机器人选定了电脑，并在屏幕面板里看到了实时画面。</li><li>你知道这台电脑的费用和睡眠规则（Boat 无人使用 10 分钟后自动睡眠）。</li><li>Windows 用户：你选的是 Local VM、Boat 或 VPS，而不是本机图形控制。</li></ul></div></div></section>
+<section class="step" id="step-automate" data-step="automate"><header class="step-head"><span class="step-num">08</span><p class="kicker">STEP 08 / 11</p><h2>连接应用、设定例程：让机器人自己跑起来</h2></header><div class="step-body prose">
+<p class="lead">机器人有了脑子（模型）和手（电脑），还需要钥匙（应用）和闹钟（例程）。</p>
+<h3>连接的应用：OAuth 一次，所有机器人都能用</h3>
+<p>应用市场基于 Composio：Gmail、Slack、Notion、Linear，以及另外 500 多个应用。用 OAuth 授权一次，每个机器人都能把它们当工具用；你不需要给机器人任何密码。</p>
+<ul><li><b>应用事件：</b>“我一收到 Acme 的邮件就起草回复”这类自动化。Gmail 每 15 分钟检查一次；Slack 等推送型应用即时到达。桌面版每天最多处理 500 个事件，付费 Cloud 为 2,000 个；被跳过的会显示在该自动化上。</li>
+<li>事件由 OpenMausBot 的连接服务排队，桌面端通过长轮询取回，所以桌面不需要公网地址，关着的时候事件会等着。用自己 Composio key 的服务器暂时不能监听应用事件。</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 10：已连接的应用 (截图占位)"><img src="/assets/img/openmausbot/shot-10.svg?v=omb1" alt="图 10：已连接的应用 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 10：已连接的应用 (截图占位)</strong><span>Connected apps 页面，显示通过 Composio 已授权的 Gmail、Notion 等应用。 需遮挡：账号邮箱</span></figcaption></figure>
+<h3>触发器：定时、Webhook、应用事件</h3>
+<p>直接对机器人说“每个工作日 9 点，把收件箱摘要发给我”，它会在这一回合用 <code>trigger</code> 工具建好，聊天里出现一张带 <b>Edit</b>、<b>Pause</b>、<b>Undo</b> 的卡片。侧边栏第一项 <b>Triggers</b> 列出所有定时和 Webhook，带日历和运行记录。</p>
+<ul><li><b>定时（例程）：</b>运行一次、选定的工作日，或每 5–1,440 分钟一次。时区可以写 IANA 名称，例如 <code>America/New_York</code>、<code>Asia/Shanghai</code>、<code>UTC</code>，新建时默认用你浏览器的时区。上一次还没跑完时会跳过这一次，慢任务不会越堆越多。</li>
+<li>电脑经常在例程该跑时关着：在例程的 <b>Advanced</b> 里打开 <b>Also run when OpenMausBot starts</b>，每次打开应用时补跑一次。</li>
+<li><b>Webhook：</b>默认在 <code>127.0.0.1:8800</code> 上运行一个只收 Webhook 的接收器；密钥只在创建或轮换时显示一次，建议用 Bearer 认证。应用必须在运行才能收到投递；要从公网接收，只把这个接收器通过中转或 Tailscale Funnel 之类的工具代理出去，不要暴露主服务端口。</li>
+<li>本地例程和 Webhook 不是托管任务：关掉桌面应用，它们就停了。</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 11：例程卡片 (截图占位)"><img src="/assets/img/openmausbot/shot-11.svg?v=omb1" alt="图 11：例程卡片 (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 11：例程卡片 (截图占位)</strong><span>聊天里的例程卡片：规则、时区，以及 Edit、Pause、Undo 按钮。 需遮挡：邮箱、收件人</span></figcaption></figure>
+<h3>语音：让机器人开口说话</h3>
+<ul><li>点任何回复上的扬声器朗读，或让某个机器人每条回复都自动读出来。</li>
+<li>声音提供方：ElevenLabs、Fish Audio、Grok（xAI）、Mac 内置语音，或本地的 Chatterbox 服务。云端语音需要你在应用里填一次对应的 key；Mac 内置语音和本地 Chatterbox 不需要。用 Grok 语音：在 <b>Settings → Connections</b> 保存 xAI API key，再在机器人的 <b>Voice &amp; alerts</b> 里选 <b>Grok (xAI)</b> 和声音。</li>
+<li><b>通话：</b>Live 通话用你自己的 OpenAI API key（需要有 GPT-Live 访问权限的项目），在有麦克风的任何桌面版、浏览器或手机上都能用，一次和一个机器人通话；OpenAI 按约每分钟 0.05 美元计费 Live 音频，你的声音和最近的聊天内容会发给 OpenAI。 macOS 输入框听写使用 Apple 本机识别。Windows、Linux 现可在 Settings → API keys 保存 Fish Audio 密钥后使用听写和 Take turns 轮流通话；每次裁去静音的录音会发给 Fish Audio。浏览器中的服务器页面没有输入框听写。</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>至少连接了 1 个应用（例如 Gmail 或 Notion）。</li><li>聊天里出现过一张例程卡片，你试过 Pause 或 Undo。</li><li>（可选）听到一次机器人朗读回复。</li></ul></div></div></section>
+<section class="step" id="step-safety" data-step="safety"><header class="step-head"><span class="step-num">09</span><p class="kicker">STEP 09 / 11</p><h2>审批、安全与隐私：强，但始终在你手里</h2></header><div class="step-body prose">
+<p class="lead">一队能动手的机器人，最怕失控。OpenMausBot 的控制点都是具体机制，下面逐个说清楚，也说清楚它管不到的地方。</p>
+<h3>本地优先，但模型请求会离开你的电脑</h3>
+<ul><li>本地服务只监听 <code>127.0.0.1</code>（默认端口 8799，Webhook 接收器 8800），它管理所有 agent 进程。</li>
+<li>对话记录、密钥和事件存在 <code>~/.openmausbot</code>，不在厂商云端。</li>
+<li>但“本地存储”不等于“模型请求留在本机”：你的提示和相关上下文会发给你选的模型提供商；连接的应用会收到它执行动作所需的数据；用 Cloud 工作区时，数据在托管服务器上存储和处理。</li></ul>
+<h3>审批卡片：每个有风险的动作都变成你的决定</h3>
+<ul><li>命令、改文件、提问以内联卡片出现在聊天里：Allow / Deny，或直接回答。一个“权限代理”（permission broker）把这些请求统一交给你，本机和云电脑都一样。</li>
+<li>机器人之间的沟通也有审批卡片（第 06 步）。在打开的卡片上点 👍 等于允许，👎 等于拒绝。</li>
+<li>有没有卡片取决于审批级别（第 05 步）和引擎、工具本身；官方明确说明这不是“每个动作都一定会暂停”的保证。从小任务和专用工作文件夹开始。</li>
+<li>机器人改自己的技能、资料、工作文件夹或默认模型，总管调整队友或搭建团队时，会立即生效，在对话里显示一行说明并附 <b>Undo</b>；删除机器人没有 Undo。</li></ul>
+<h3>密钥：只写不读</h3>
+<ul><li>在 App Settings 里粘贴的凭据只写不读：界面只会看到“已配置”这样的状态，不会回显密钥本身。打包的桌面版在系统支持时使用系统级加密。</li>
+<li>例外要知道：用 npm 版的终端引导或服务器设置输入的 API key 以明文保存在私有的 <code>config.json</code>（Unix 上权限 0600）。</li>
+<li>网站登录走 <b>Sign in needed</b> 卡片，由你自己在它的浏览器里登录；保存的登录由应用直接填进网页，机器人看不到密码。</li>
+<li>分享的团队文件从不包含密钥、对话或电脑（第 06 步）。</li></ul>
+<figure class="nt-shot"><div class="zoomable" data-zoom role="button" tabindex="0" aria-label="放大查看: 图 12：密钥只显示“已配置” (截图占位)"><img src="/assets/img/openmausbot/shot-12.svg?v=omb1" alt="图 12：密钥只显示“已配置” (截图占位)" loading="lazy" width="1200" height="675"></div><figcaption><strong>图 12：密钥只显示“已配置” (截图占位)</strong><span>App Settings 的密钥区域，各项只显示“已配置”，不回显密钥。 需遮挡：无需遮挡密钥本身；遮挡账号名</span></figcaption></figure>
+<h3>使用与生产环境条款</h3>
+<p>应用免费使用。<code>enterprise/</code> 目录有单独条款：可阅读、构建、评估并用于开发测试；生产环境使用其功能需要组织的许可证密钥。投入生产前请阅读应用随附的 <code>LICENSE*</code> 文件。移除这个可选目录后，其余应用仍可构建。</p>
+<p>使用统计是可选、匿名的：只有产品事件和每天一次的配置计数，从不包含密钥、名字、地址或对话。在 <b>Settings → General → Usage analytics</b> 里关闭。</p>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>你的机器人审批级别是 Ask for approval（或你明确选择的其他级别）。</li><li>你知道数据目录在 <code>~/.openmausbot</code>，也知道哪些内容会发给模型提供商。</li><li>设置里的密钥只显示“已配置”。</li></ul></div></div></section>
+<section class="step" id="step-advanced" data-step="advanced"><header class="step-head"><span class="step-num">10</span><p class="kicker">STEP 10 / 11</p><h2>进阶：让外部工具和脚本指挥你的团队</h2></header><div class="step-body prose">
+<p class="lead">当团队跑顺之后，你可以让 Claude Desktop、Cursor 这类外部工具，或者 CI 脚本，来给团队派活。</p>
+<h3>stdio MCP 服务器：一个刻意收窄的控制面</h3>
+<table><thead><tr><th>能做</th><th>刻意不做</th></tr></thead><tbody>
+<tr><td>列出机器人和群组，包括正在进行的任务和活动</td><td>批准请求、记住权限授予</td></tr>
+<tr><td>读取有限长度的对话页、搜索本地对话（不返回截图像素）</td><td>删除数据</td></tr>
+<tr><td>创建并安全编辑机器人资料、群组和单独的任务对话</td><td>导入团队、修改凭据或任意设置</td></tr>
+<tr><td>给机器人或群组派活、等待完成或需要帮助、中断当前回合</td><td>控制电脑和虚拟机的生命周期</td></tr>
+<tr><td>列出可用模型，把空闲机器人切换到指定模型</td><td>—</td></tr>
+</tbody></table>
+<p>装了 npm 版 <code>openmausbot</code> 后，在 MCP 客户端里这样配置：</p>
+<pre data-copy-label="复制 MCP 客户端配置"><code>{
+  "mcpServers": {
+    "openmausbot": { "command": "openmausbot", "args": ["mcp"], "env": { "OMB_PORT": "8799" } }
+  }
+}</code></pre>
+<p>打包的桌面版中，创建、修改、发送、切换、中断或运行任何东西的工具需要一个已配对的会话；只读工具在本机回环上不需要。配对方法：<b>Settings → Phone → Set up a phone</b> 显示一次性配对码，按官方文档在本机兑换。</p>
+<h3>openmausbot 命令行：脚本和 CI</h3>
+<pre data-copy-label="复制团队与运行命令"><code>openmausbot team apply team.yaml --dry-run
+openmausbot team apply team.yaml
+openmausbot run "Room Lead" "Rehearse the launch of https://example.com" --export ./out
+openmausbot team export --team "Launch Room" --out exported.yaml</code></pre>
+<ul><li><code>team apply</code> 先打印计划再应用；<code>--dry-run</code> 只看计划；<code>--check</code> 在有任何改动时以退出码 6 结束，适合放进 CI。</li>
+<li><code>run</code> 给一个机器人一项工作，等它和它请求过的每个队友都完成，再用 <code>--export</code> 导出成果。</li>
+<li>加 <code>--json</code> 输出一个 JSON 文档；退出码可供脚本判断；打印的内容会去除密钥。</li></ul>
+<h3>自定义 MCP 服务器和引擎</h3>
+<ul><li><b>Apps → MCP servers → Add server</b>：把服务器链接、<code>claude mcp add …</code> 命令、<code>npx</code> / <code>uvx</code> / <code>docker run</code> 行或 <code>mcpServers</code> JSON 粘进一个输入框，应用会自动识别；占位符（例如 <code>YOUR_API_KEY</code>）不会按原样保存。<b>Add</b> 后会连接服务器、完成握手并列出工具。</li>
+<li>自定义引擎（ACP、OpenAI 兼容端点、自定义命令行）同样零代码，见第 04 步。</li></ul>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>（可选）外部 MCP 客户端能列出你的机器人。</li><li>（可选）<code>openmausbot team apply team.yaml --dry-run</code> 打印出了计划。</li><li>你知道 MCP 服务器不能批准请求、不能删除数据、不能控制电脑生命周期。</li></ul></div></div></section>
+<section class="step" id="step-fix" data-step="fix"><header class="step-head"><span class="step-num">11</span><p class="kicker">STEP 11 / 11</p><h2>排错表：遇到问题先查这里</h2></header><div class="step-body prose">
+<p class="lead">每一行都对应官方文档里写明的原因和做法。限制清单在本页下方，常见问题在最后。</p>
+<div class="nt-tw"><table class="nt-table"><thead><tr><th>现象</th><th>原因</th><th>怎么办</th></tr></thead><tbody>
+<tr><th><b>Windows 提示“未知发布者”</b></th><td>安装包还没有代码签名</td><td>确认来自官方发布仓库后，点“更多信息 → 仍要运行”</td></tr>
+<tr><th><b>Ubuntu 上 This computer 用不了</b></th><td>Ubuntu 24.04 GNOME Xorg 的本机控制为测试版：在 Settings 中明确开启 Enable local control (Beta)，等待 Ready，再将机器人指定到 This computer。Wayland 本机控制仍禁用，请改用 Local VM 或云电脑。不要手动启动内置控制程序或绕过安全限制。</td><td>Ubuntu 24.04 GNOME Xorg 的本机控制为测试版：在 Settings 中明确开启 Enable local control (Beta)，等待 Ready，再将机器人指定到 This computer。Wayland 本机控制仍禁用，请改用 Local VM 或云电脑。不要手动启动内置控制程序或绕过安全限制。</td></tr>
+<tr><th><b>Codex 明明登录了却显示未登录</b></th><td>Codex CLI 0.147.0 把登录状态写到 stderr，旧版 OpenMausBot 只读 stdout</td><td>更新 OpenMausBot；在终端运行 <code>codex login status</code> 确认</td></tr>
+<tr><th><b>合上笔记本，机器人就不动了</b></th><td>电脑睡眠、断网或关机时，本机上的机器人无法工作</td><td>用常开主机：自己的服务器（第 03 步）或 MausBot Cloud；例程可开 Also run when OpenMausBot starts</td></tr>
+<tr><th><b>API key 机器人不能改文件、跑命令</b></th><td>API 工具能力取决于引擎。</td><td>OpenAI 兼容聊天连接和 Mistral 可使用受支持的结构化工具，但这不自动赋予文件系统或终端权限。编码任务请选 Claude、Codex、OpenCode 等受支持的智能体命令行，并按对应引擎说明登录。服务商 API 用量与 ChatGPT、Claude 订阅分开计费。</td></tr>
+<tr><th><b>试用结束后云电脑开始扣费</b></th><td>Boat 试用后按秒计费，每月最低 20 美元</td><td>不用时让它睡眠或停止；在 Boat 控制台查看用量；或改用 Local VM</td></tr>
+<tr><th><b>几个机器人一起跑，额度很快见底</b></th><td>同一账号下的所有机器人共用额度；Codex 的终端、云端任务和 OpenMausBot 用同一份</td><td>看聊天头部的用量提示；把并行任务分给不同引擎；减少同时运行的机器人</td></tr>
+<tr><th><b>导入的团队连接是关的、例程是暂停的</b></th><td>导入的设计就是这样，属于正常现象</td><td>逐个检查后再打开连接、恢复例程</td></tr>
+<tr><th><b>“CLI not found”</b></th><td>桌面应用继承的环境和终端不同</td><td>在 Settings → Engines 指定可执行文件路径，然后重启</td></tr>
+<tr><th><b>401 Unauthorized</b></th><td>启动的 Codex 进程没有拿到有效登录</td><td>运行 <code>codex login status</code>，需要时重新登录，再重启 OpenMausBot</td></tr>
+</tbody></table></div>
+<div class="done-box"><div class="done-title"><svg class="icon" aria-hidden="true"><use href="#t-check"></use></svg>完成标志</div><ul><li>遇到问题时，你能在表里找到对应的一行并按它处理。</li><li>你读过下方的限制清单，知道哪些事它做不到。</li></ul></div></div></section>
+
+<div class="guide-outro prose"><section class="iso-limits" id="limits"><p class="hud"><i class="pulse"></i>LIMITS</p><h2>限制清单：它做不到什么</h2>
+<ul><li><b>它不是 IDE。</b>没有 diff 面板、PR 审查和 worktree 管理；重度写代码请用 Codex 或 Claude Code 本身。</li><li><b>本机上的机器人依赖本机开着。</b>电脑睡眠、断网或关机时它们会停，除非你用自己的常开服务器或付费 MausBot Cloud。</li><li><b>本机图形控制有平台边界。</b>macOS 上授予辅助功能与屏幕录制权限后，按提示重启控制会话。 Ubuntu 24.04 GNOME Xorg 的本机控制为测试版：在 Settings 中明确开启 Enable local control (Beta)，等待 Ready，再将机器人指定到 This computer。Wayland 本机控制仍禁用，请改用 Local VM 或云电脑。不要手动启动内置控制程序或绕过安全限制。</li><li><b>API 工具能力取决于引擎。</b>OpenAI 兼容聊天连接和 Mistral 可使用受支持的结构化工具，但这不自动赋予文件系统或终端权限。编码任务请选 Claude、Codex、OpenCode 等受支持的智能体命令行，并按对应引擎说明登录。服务商 API 用量与 ChatGPT、Claude 订阅分开计费。</li><li><b>审批覆盖取决于引擎和工具。</b>它不保证每个动作都会暂停，默认级别是 Full access。</li><li><b>本地存储不等于数据不出门。</b>提示和上下文会发给你选的模型提供商，连接的应用会收到执行所需的数据。</li><li><b>Webhook 依赖本地接收器。</b>应用必须在运行；从公网接收需要你自己代理。</li><li><b>手机应用是遥控器。</b>它不会把机器人搬到云端。</li><li><b><code>enterprise/</code> 有单独的生产使用条款。</b>请阅读应用随附的许可证文件。</li><li><b>本教程按官方文档编写，未逐步实机跑通。</b>按钮名称、价格和版本以你看到的应用和官网为准；截图目前是占位框。</li></ul></section></div>
+
+<section class="faq" id="faq"><p class="eyebrow">常见问题</p><h2>最常被问到的五个问题</h2><div class="faq-list">
+<details class="faq-item"><summary>它能替代 Grok Bot 吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>按联系人管理机器人、群组、交接和例程这一用法可以替代，并可逐个机器人选择模型与电脑、在本机保存数据。Grok Bot 由 xAI 托管，关机后仍可运行；OpenMausBot 默认本机运行，需要自行安装并登录引擎。需要常驻时，用自己的服务器或付费 MausBot Cloud。</p></div></details>
+<details class="faq-item"><summary>云电脑多少钱？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>两种来源。Boat：按秒计费、只在运行时计费，small 每小时 0.018 美元、default 0.036 美元、large 0.072 美元、xlarge 0.200 美元（100 美元以上套餐），每月最低 20 美元，7 天试用含 25 计算小时。MausBot Cloud：Starter 15 美元 / 月含 100 计算小时，Pro 49 美元含 300 小时，Max 99 美元含 800 小时。以上为 2026-11-15 官网显示的价格，以发布时官方网站为准；模型费用另计。</p></div></details>
+<details class="faq-item"><summary>能用我自己的电脑吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>有三种程度：不使用桌面，只聊天和处理工作文件夹；运行隔离的 Local VM；或在受支持的平台开启本机控制。macOS 上授予辅助功能与屏幕录制权限后，按提示重启控制会话。Ubuntu 24.04 GNOME Xorg 的本机控制为测试版：在 Settings 中明确开启 Enable local control (Beta)，等待 Ready，再将机器人指定到 This computer。Wayland 本机控制仍禁用，请改用 Local VM 或云电脑。不要手动启动内置控制程序或绕过安全限制。</p></div></details>
+<details class="faq-item"><summary>我有 Codex 账号，怎么玩？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>安装 Codex 命令行，运行 <code>codex login</code>（服务器上用 <code>codex login --device-auth</code>），用 <code>codex login status</code> 确认后重启 OpenMausBot。新建机器人，在模型选择器里选 Codex 的模型，审批级别改成 Ask for approval。再建一个 Claude 机器人和它放进同一个群组，就是第 06 步的“写补丁 + 审补丁”。 Codex 机器人遵循对应引擎的认证：使用 ChatGPT 登录，或组织提供的可用模型。通用 API 连接是另一种引擎，填入密钥不会自动变成 Codex。</p></div></details>
+<details class="faq-item"><summary>会消耗我的 Codex 额度吗？<svg class="icon" aria-hidden="true"><use href="#t-plus"></use></svg></summary><div class="prose"><p>会，和在 Codex 里用完全一样。Codex 机器人用你的 ChatGPT 登录驱动本机的 codex 命令行，消息计入你套餐的 Codex 限额；OpenMausBot 不加收费用，也不另给一份额度。在 OpenAI 那边，本地消息和云端任务共用一个额度池，几个 Codex 机器人同时跑会更快用完。</p></div></details>
+</div></section>
+<nav class="pager"><a href="/zh-CN/guides/grok-bot/"><small>相关教程</small><strong>Grok Bot 安装使用</strong></a><a class="next" href="/zh-CN/#guides"><small>返回</small><strong>全部教程</strong></a></nav></div></div></main>
+<footer class="footer"><div class="wrap"><div class="footer-in"><div class="footer-brand"><a class="brand" href="/zh-CN/"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff8a3d"/><path d="M5.5 9.5h13M12 4.8v14.4M12 10.2 6.4 17M12 10.2l5.6 6.8" fill="none" stroke="#120a04" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">木智利</span></a><p class="footer-author">作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p><p>按图走完每一步。所有图文均在本站托管，第三方服务以其官方说明为准。</p></div>
+<div class="footer-col"><p class="footer-h">开卡与账号</p><a href="/zh-CN/guides/virtual-card/">美国虚拟卡开卡</a><a href="/zh-CN/guides/smspool/">购买海外手机号</a><a href="/zh-CN/guides/claude-network/">Claude 固定 IP 保护</a></div><div class="footer-col"><p class="footer-h">Claude 与 Codex</p><a href="/zh-CN/guides/claude/">Claude 使用</a><a href="/zh-CN/guides/codex-switch/">Codex 账号切换</a><a href="/zh-CN/guides/claude-to-codex/">Claude 迁移到 Codex</a></div><div class="footer-col"><p class="footer-h">更多工具</p><a href="/zh-CN/guides/gemini-proxy/">通过官方 API 连接 Gemini</a><a href="/zh-CN/guides/grok-bot/">Grok Bot 安装使用</a><a href="/zh-CN/guides/muse/">Muse 注册使用</a><a href="/zh-CN/guides/new-tools/">工具推荐</a><a href="/zh-CN/guides/more/">学习路线</a></div><div class="footer-col"><p class="footer-h">本站</p><a href="/zh-CN/">首页</a><a href="/zh-CN/#guides">全部教程</a><a href="#">回到顶部</a></div></div>
+<div class="wordmark" aria-hidden="true">木智利</div>
+<div class="footer-bar"><p>© 2026 木智利 · 图文教程</p><p class="mono-s">BUILD 20261027v3a</p><p>作者：小佛爷 · <span class="author-tag">智能体先锋队成员</span></p></div></div></footer>
+<div class="lightbox" id="lightbox" hidden><div class="lb-stage" id="lb-stage"></div><p class="lb-cap" id="lb-cap"></p><button class="lb-close" type="button" aria-label="关闭大图">✕</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/i18n/v1/zh-CN/site.js" defer></script><script src="/assets/js/covers.js?v=paper4" defer></script><script src="/assets/i18n/v1/zh-CN/fx.js?v=paper6" defer></script><script src="/assets/js/i18n-selector-v1.js?v=3" defer></script><script src="/assets/js/new-tutorial.js?v=5" defer></script><script src="/assets/js/wall-book.js?v=9" defer></script></body></html>
